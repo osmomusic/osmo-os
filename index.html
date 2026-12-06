@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Osmo OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: serious tech product, network-ops console polish, dark only
+   IDEA: a real operating system — boot, lock screen, desktop, windows, terminal, phone mode
+   PICTURE: the desktop itself, glass windows over a fading tech grid with the Osmo ring
+   COLOUR and TYPE: #05080D ground, cyan #22D3EE + Osmo green #3DDC84; Heebo / Space Grotesk / JetBrains Mono
+   LAYOUT: full-screen desktop + taskbar; under 700px switches to an Android-style phone shell */
+:root{color-scheme:dark;--bg:#05080D;--bg2:#0A0F16;--sf:rgba(14,21,30,.86);--sfs:#111821;--line:rgba(120,160,200,.14);--ls:rgba(120,200,255,.28);--tx:#E6EDF5;--mu:#8A99AB;--so:#B6C3D1;--ac:#22D3EE;--a2:#3DDC84;--wr:#FFB547;--dg:#FF5D73;--he:'Heebo',system-ui,sans-serif;--hd:'Space Grotesk','Heebo',sans-serif;--mo:'JetBrains Mono',Consolas,monospace;--r:12px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 var(--he);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+input,select,textarea{font:16px var(--he);color:var(--tx);background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mono{font-family:var(--mo);direction:ltr;unicode-bidi:isolate}
+.btn{border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--ls);background:rgba(34,211,238,.06)}
+.btn.p{background:var(--ac);color:#04121a;border-color:transparent;font-weight:700}
+.btn.p:hover{box-shadow:0 0 0 1px rgba(34,211,238,.35),0 0 24px rgba(34,211,238,.25)}
+.btn.d{color:var(--dg);border-color:rgba(255,93,115,.35)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#boot,#lock{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;background:var(--bg)}
+#boot .bx{display:grid;justify-items:center;gap:22px}
+#boot h1{font:700 34px/1 var(--hd);margin:0;letter-spacing:.5px}
+#boot .bar{width:220px;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+#boot .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--a2));transition:width .25s}
+#boot p{margin:0;color:var(--mu);font:13px var(--mo)}
+#lock{z-index:8900;cursor:pointer;background:radial-gradient(900px 500px at 70% 10%,rgba(34,211,238,.16),transparent 60%),radial-gradient(700px 500px at 10% 100%,rgba(61,220,132,.12),transparent 60%),var(--bg);transition:transform .45s,opacity .45s}
+#lock.go{transform:translateY(-100%);opacity:0;pointer-events:none}
+#lock .t{font:700 clamp(64px,14vw,120px)/1 var(--hd);font-variant-numeric:tabular-nums;text-align:center}
+#lock .d{text-align:center;color:var(--so);font-size:18px;margin-top:8px}
+#lock .h{position:absolute;bottom:40px;inset-inline:0;text-align:center;color:var(--mu);font-size:14px}
+.logo{width:72px;height:72px}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#3DDC84"/></linearGradient></defs></svg>
+<div id="boot"><div class="bx">
+  <svg class="logo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="url(#lg)" stroke-width="6"/><circle cx="32" cy="32" r="9" fill="url(#lg)"/></svg>
+  <h1>Osmo OS</h1><div class="bar"><i id="bp"></i></div><p id="bm">טוען ליבה…</p>
+</div></div>
+<div id="lock"><div><div class="t mono" id="lt">00:00</div><div class="d" id="ld"></div></div><div class="h">לחץ, הקש על מקש או החלק כדי להיכנס</div></div>
+
+<style>
+#desk{position:fixed;inset:0 0 52px 0;background:radial-gradient(1200px 600px at 80% -10%,rgba(34,211,238,.12),transparent 60%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/32px 32px,var(--bg)}
+#desk::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(closest-side,transparent 60%,var(--bg) 100%)}
+#wm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:.07}
+#wm svg{width:min(46vw,420px);height:auto}
+#icons{position:absolute;top:12px;inset-inline-start:12px;bottom:12px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(auto-fill,96px);gap:6px;align-content:start;z-index:2}
+.di{width:88px;height:92px;border-radius:10px;display:grid;justify-items:center;align-content:center;gap:6px;font-size:12.5px;text-align:center;color:var(--tx);border:1px solid transparent}
+.di:hover,.di.sel{background:rgba(34,211,238,.08);border-color:var(--line)}
+.di .ib{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--sfs);border:1px solid var(--ls);color:var(--ac)}
+.di .ib svg.i{width:24px;height:24px}
+.di span{max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 3px #000}
+</style>
+<div id="desk"><div id="wm"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#22D3EE" stroke-width="5"/><circle cx="32" cy="32" r="9" fill="#3DDC84"/></svg></div><div id="icons"></div></div>
+
+<style>
+.win{position:fixed;display:flex;flex-direction:column;background:var(--sf);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 18px 50px rgba(0,0,0,.55);overflow:hidden;animation:pop .16s ease-out}
+.win.fo{border-color:var(--ls);box-shadow:0 0 0 1px rgba(34,211,238,.18),0 24px 60px rgba(0,0,0,.6)}
+.win.mx{left:0!important;top:0!important;width:100%!important;height:calc(100% - 52px)!important;border-radius:0}
+.win.mn{display:none}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.tb{height:40px;flex:none;display:flex;align-items:center;justify-content:space-between;padding-inline:12px 4px;background:rgba(5,8,13,.55);border-bottom:1px solid var(--line);cursor:grab;touch-action:none}
+.tb .ti{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden}
+.tb .ti svg{color:var(--ac);width:17px;height:17px}
+.wb{display:flex}
+.wb button{width:40px;height:36px;display:grid;place-items:center;border-radius:6px;color:var(--so)}
+.wb button:hover{background:rgba(255,255,255,.07)}
+.wb button[data-a=x]:hover{background:var(--dg);color:#fff}
+.wb svg.i{width:15px;height:15px}
+.bd{flex:1;overflow:auto;position:relative}
+.rs{position:absolute;right:0;bottom:0;width:16px;height:16px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,var(--ls) 50%)}
+</style>
+
+<style>
+#tbar{position:fixed;inset:auto 0 0 0;height:52px;z-index:5000;display:flex;align-items:center;gap:4px;padding:0 8px;background:rgba(10,15,22,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+#stb{width:44px;height:40px;border-radius:8px;display:grid;place-items:center}
+#stb:hover,#stb.on{background:rgba(34,211,238,.12)}
+#stb svg{width:26px;height:26px}
+#tasks{flex:1;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tk{height:40px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:8px;font-size:13.5px;white-space:nowrap;max-width:190px;border-bottom:2px solid transparent;color:var(--so)}
+.tk:hover{background:rgba(255,255,255,.05)}
+.tk.fo{background:rgba(34,211,238,.1);border-bottom-color:var(--ac);color:var(--tx)}
+.tk svg{color:var(--ac);width:17px;height:17px}
+#tray{display:flex;align-items:center;gap:10px;padding-inline:8px;color:var(--so);font-size:12.5px}
+.live{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border:1px solid var(--line);border-radius:99px}
+.live::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--a2);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(61,220,132,0)}0%{box-shadow:0 0 0 0 rgba(61,220,132,.6)}}
+#clk{text-align:center;line-height:1.25;font-variant-numeric:tabular-nums}
+#start{position:fixed;bottom:60px;inset-inline-start:8px;z-index:5100;width:min(400px,calc(100vw - 16px));max-height:min(560px,calc(100vh - 80px));display:none;flex-direction:column;background:var(--sf);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--ls);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6);overflow:hidden}
+#start.on{display:flex;animation:pop .14s}
+#start .sh{padding:14px}
+#start .sh input{width:100%}
+#sapps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:0 10px 10px;overflow:auto}
+#sapps .di{width:auto}
+#start .sf{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-top:1px solid var(--line);background:rgba(5,8,13,.5)}
+#start .us{display:flex;align-items:center;gap:10px;font-weight:500}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac),var(--a2));color:#04121a;font:700 14px var(--hd)}
+#ctx{position:fixed;z-index:6000;display:none;min-width:190px;padding:6px;background:var(--sfs);border:1px solid var(--ls);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+#ctx button{display:flex;width:100%;gap:10px;align-items:center;padding:9px 10px;border-radius:6px;text-align:start}
+#ctx button:hover{background:rgba(34,211,238,.1)}
+#toast{position:fixed;z-index:7000;bottom:64px;inset-inline-end:12px;display:grid;gap:8px}
+.ts{background:var(--sfs);border:1px solid var(--ls);border-radius:10px;padding:10px 14px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:pop .2s}
+</style>
+<div id="tbar">
+  <button id="stb" title="התחל" aria-label="תפריט התחל"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="url(#lg)" stroke-width="7"/><circle cx="32" cy="32" r="9" fill="url(#lg)"/></svg></button>
+  <div id="tasks"></div>
+  <div id="tray"><span class="live">מחובר</span><button id="mbtn" title="מצב טלפון / מחשב" aria-label="החלף מצב"></button><div id="clk" class="mono"></div></div>
+</div>
+<div id="start"><div class="sh"><input id="sq" placeholder="חפש אפליקציה…" autocomplete="off"></div><div id="sapps"></div>
+  <div class="sf"><div class="us"><span class="av">RO</span>Rafi</div><div style="display:flex;gap:4px"><button class="btn" id="lockb">נעילה</button><button class="btn" id="rbt" title="הפעלה מחדש"></button></div></div></div>
+<div id="ctx"></div><div id="toast"></div>
+
+<style>
+/* Android-style phone shell */
+#sbar,#nav{display:none}
+body.ph #tbar,body.ph #start{display:none!important}
+body.ph #desk{inset:28px 0 52px 0}
+body.ph #sbar{display:flex;position:fixed;inset:0 0 auto 0;height:28px;z-index:5000;align-items:center;justify-content:space-between;padding:0 14px;font-size:13px;background:rgba(5,8,13,.9);direction:ltr}
+body.ph #nav{display:flex;position:fixed;inset:auto 0 0 0;height:52px;z-index:5000;justify-content:space-around;align-items:center;background:rgba(5,8,13,.95);border-top:1px solid var(--line)}
+#nav button{width:64px;height:44px;display:grid;place-items:center;border-radius:22px;color:var(--so)}
+#nav button:active{background:rgba(255,255,255,.08)}
+body.ph #icons{inset:20px 12px auto 12px;grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none;row-gap:14px}
+body.ph .di{width:auto;height:auto}
+body.ph .di .ib{width:56px;height:56px;border-radius:18px}
+body.ph .win{left:0!important;top:28px!important;width:100%!important;height:calc(100% - 80px)!important;border-radius:0;border:0;animation:slide .2s ease-out}
+@keyframes slide{from{transform:translateY(30px);opacity:0}}
+body.ph .tb{cursor:default}
+body.ph .wb button[data-a=min],body.ph .wb button[data-a=max],body.ph .rs{display:none}
+#rec{position:fixed;inset:28px 0 52px 0;z-index:4900;display:none;background:rgba(5,8,13,.92);padding:16px;overflow:auto;gap:12px;align-content:start}
+#rec.on{display:grid}
+#rec .rc{display:flex;justify-content:space-between;align-items:center;padding:16px;border-radius:14px;background:var(--sfs);border:1px solid var(--line)}
+#rec .rc b{display:flex;gap:10px;align-items:center;font-weight:500}
+#rec .rc b svg{color:var(--ac)}
+#rec .e{color:var(--mu);text-align:center;margin-top:30vh}
+</style>
+<div id="sbar"><span id="sclk" class="mono"></span><span style="display:flex;gap:8px;align-items:center"><svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg><span class="mono">87%</span></span></div>
+<div id="nav"><button id="nb" aria-label="חזור"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="nh" aria-label="בית"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></svg></button><button id="nr" aria-label="אפליקציות אחרונות"><svg class="i" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button></div>
+<div id="rec"></div>
+
+<style>
+/* apps */
+.tm{height:100%;background:#03060a;padding:10px 12px;font:13.5px/1.55 var(--mo);color:#cfe3f1;overflow:auto;cursor:text;user-select:text;-webkit-user-select:text}
+.tm .o{white-space:pre-wrap;word-break:break-word}
+.tm .ln{display:flex;gap:8px}.tm .ln input{flex:1;background:none;border:0;padding:0;font:inherit;color:inherit;outline:none}
+.tm .g{color:var(--a2)}.tm .c{color:var(--ac)}.tm .e{color:var(--dg)}.tm .m{color:var(--mu)}
+.tool{display:flex;gap:6px;align-items:center;padding:8px;border-bottom:1px solid var(--line);background:rgba(5,8,13,.4);flex-wrap:wrap;position:sticky;top:0;z-index:1}
+.tool .pth{flex:1;min-width:120px}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;padding:10px}
+.fg .di{width:auto}
+.empty{color:var(--mu);padding:30px;text-align:center}
+.np{display:flex;flex-direction:column;height:100%}
+.np textarea{flex:1;resize:none;border:0;border-radius:0;background:transparent;padding:14px;font:15px/1.6 var(--mo);user-select:text;-webkit-user-select:text}
+.calc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:12px;height:100%;grid-template-rows:auto repeat(5,1fr)}
+.calc .scr{grid-column:1/-1;text-align:left;direction:ltr;font:700 clamp(28px,6vw,40px)/1.2 var(--hd);padding:10px 8px;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.calc .scr small{display:block;font:13px var(--mo);color:var(--mu);min-height:18px}
+.calc button{border-radius:10px;background:var(--sfs);border:1px solid var(--line);font:500 18px var(--hd);min-height:44px}
+.calc button:hover{border-color:var(--ls)}
+.calc .op{color:var(--ac)}.calc .eq{background:var(--ac);color:#04121a}
+.cv{display:block;background:#fff;touch-action:none;cursor:crosshair}
+.sn{display:grid;justify-items:center;gap:10px;padding:12px}
+.sn canvas{background:#03060a;border:1px solid var(--ls);border-radius:8px;width:min(100%,360px);aspect-ratio:1;touch-action:none}
+.pad{display:grid;grid-template-columns:repeat(3,52px);gap:4px;direction:ltr}
+.pad button{height:44px;border-radius:8px;background:var(--sfs);border:1px solid var(--line)}
+.kb{position:relative;height:170px;margin:12px;direction:ltr;display:flex}
+.kb .w{flex:1;background:#e9eef4;border:1px solid #0a0f16;border-radius:0 0 6px 6px;color:#556;font:11px var(--mo);display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}
+.kb .w.on{background:var(--ac)}
+.kb .b{position:absolute;top:0;width:5%;height:60%;background:#0a0f16;border-radius:0 0 4px 4px;z-index:1;border:1px solid #223}
+.kb .b.on{background:var(--a2)}
+.set{padding:16px;display:grid;gap:18px}
+.set h3{margin:0 0 8px;font:500 15px var(--he);color:var(--so)}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:84px;height:56px;border-radius:10px;border:2px solid var(--line)}
+.sw button.on{border-color:var(--ac)}
+.sw .cl{width:44px;height:44px;border-radius:50%}
+.meter{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--a2));transition:width .6s}
+.met{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px}
+.met div{background:var(--sfs);border:1px solid var(--line);border-radius:10px;padding:12px}
+.met small{display:block;color:var(--mu);font:12px var(--mo)}
+.met b{font:700 26px var(--hd);font-variant-numeric:tabular-nums}
+.pl{padding:0 12px 12px;display:grid;gap:6px}
+.pl .r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.ab{padding:24px;display:grid;justify-items:center;gap:10px;text-align:center}
+.ab h2{margin:0;font:700 30px var(--hd)}
+.iv{display:grid;place-items:center;height:100%;background:#03060a}
+.iv img{max-width:100%;max-height:100%}
+/* browser */
+.br{display:flex;flex-direction:column;height:100%}
+.btabs{display:flex;gap:2px;padding:6px 6px 0;background:rgba(5,8,13,.6);overflow-x:auto;scrollbar-width:none;flex:none}
+.btab{display:flex;align-items:center;gap:6px;height:34px;padding:0 6px 0 12px;border-radius:8px 8px 0 0;font-size:13px;max-width:200px;min-width:110px;color:var(--so);border:1px solid transparent;border-bottom:0}
+.btab.on{background:var(--sfs);color:var(--tx);border-color:var(--line)}
+.btab span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:start}
+.btab i{width:26px;height:26px;display:grid;place-items:center;border-radius:6px;font-style:normal}
+.btab i:hover{background:rgba(255,255,255,.1)}
+.btab i svg.i{width:13px;height:13px}
+.bnt{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;flex:none}
+.bnav{display:flex;gap:4px;align-items:center;padding:6px 8px;background:var(--sfs);border-bottom:1px solid var(--line);flex:none}
+.bnav>button{width:38px;height:38px;display:grid;place-items:center;border-radius:8px;color:var(--so)}
+.bnav>button:hover:not(:disabled){background:rgba(255,255,255,.07);color:var(--tx)}
+.bnav>button:disabled{opacity:.35;cursor:default}
+.bnav form{flex:1;display:flex}
+.bnav input{flex:1;border-radius:99px;padding:8px 16px;font-size:15px}
+.bnav .st.on{color:var(--wr)}
+.bmb{display:flex;gap:4px;padding:4px 8px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;flex:none;background:var(--sfs)}
+.btab,.bmb button{flex:none}
+.bmb button{white-space:nowrap;font-size:12.5px;padding:5px 10px;border-radius:6px;color:var(--so);display:flex;gap:6px;align-items:center}
+.bmb button:hover{background:rgba(255,255,255,.06)}
+.fav{width:18px;height:18px;border-radius:5px;display:inline-grid;place-items:center;font:700 10px var(--hd);color:#04121a;background:var(--ac);flex:none}
+.bpg{flex:1;overflow:auto;background:var(--bg2);user-select:text;-webkit-user-select:text}
+.bhome{max-width:720px;margin:0 auto;padding:clamp(24px,6vh,60px) 16px;display:grid;gap:22px;justify-items:center}
+.bhome h2{margin:0;font:700 clamp(30px,5vw,44px)/1 var(--hd)}
+.bhome form{display:flex;width:100%;gap:8px}
+.bhome form input{flex:1;border-radius:99px;padding:12px 20px;font-size:16px}
+.dial{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;width:100%}
+.dial button{display:grid;justify-items:center;gap:8px;padding:14px 6px;border-radius:12px;border:1px solid var(--line);background:var(--sfs);font-size:13px}
+.dial button:hover{border-color:var(--ls)}
+.dial .fav{width:40px;height:40px;border-radius:12px;font-size:18px}
+.bpage{max-width:760px;margin:0 auto;padding:24px 16px;display:grid;gap:10px}
+.bpage h3{margin:0 0 6px;font:700 22px var(--hd)}
+.bpage .r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--sfs)}
+.bpage .r a,.bpage .r button.lk{color:var(--ac);text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bpage pre{white-space:pre-wrap;font:14px/1.6 var(--mo);background:#03060a;border:1px solid var(--line);border-radius:10px;padding:14px;margin:0}
+.ext{max-width:560px;margin:8vh auto;padding:28px;text-align:center;display:grid;gap:14px;justify-items:center;background:var(--sfs);border:1px solid var(--line);border-radius:16px}
+.ext .fav{width:64px;height:64px;border-radius:18px;font-size:28px}
+.ext a.btn{text-decoration:none}
+.ext small{color:var(--mu)}
+</style>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P={
+term:'M4 17l6-5-6-5M12 19h8',
+fold:'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+note:'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5',
+calc:'M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01',
+paint:'M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.6 0-.9-.7-1.4-.7-2.2 0-.9.7-1.7 1.7-1.7H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5zM7.5 11h.01M10 7h.01M15 7.5h.01',
+game:'M6 11h4M8 9v4M15 12h.01M18 10h.01M17 6H7a5 5 0 0 0-5 5v1a4 4 0 0 0 7 2.6h6A4 4 0 0 0 22 12v-1a5 5 0 0 0-5-5z',
+music:'M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM21 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
+gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
+pulse:'M3 12h4l3-8 4 16 3-8h4',
+info:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01',
+img:'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM21 15l-5-5L5 21',
+min:'M5 12h14',max:'M5 5h14v14H5z',x:'M6 6l12 12M18 6L6 18',
+up:'M12 19V5M5 12l7-7 7 7',plus:'M12 5v14M5 12h14',trash:'M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14',
+save:'M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM7 3v6h8M7 21v-7h10v7',
+pow:'M12 2v10M18.4 6.6a9 9 0 1 1-12.8 0',phone:'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2',
+pc:'M3 4h18v12H3zM8 20h8M12 16v4',
+globe:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20',
+back:'M19 12H5M12 19l-7-7 7-7',fwd:'M5 12h14M12 5l7 7-7 7',rel:'M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5',
+home:'M3 11l9-8 9 8M5 10v10h14V10',star:'M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z',
+ext:'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'
+};
+const ico=k=>`<svg class="i" viewBox="0 0 24 24"><path d="${P[k]||P.note}"/></svg>`;
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function toast(m){const t=document.createElement('div');t.className='ts';t.textContent=m;$('#toast').appendChild(t);setTimeout(()=>t.remove(),2600)}
+
+/* ---------- virtual file system ---------- */
+const HOME='/home/rafi';
+const D=c=>({t:'d',c:c||{}}),F=d=>({t:'f',d:d||''});
+const freshFS=()=>D({bin:D(),etc:D({hostname:F('osmo'),'os-release':F('NAME="Osmo OS"\nVERSION="1.0"\nVENDOR="Osmo Softwares"')}),tmp:D(),
+ home:D({rafi:D({Desktop:D({'ברוכים הבאים.txt':F('ברוך הבא ל-Osmo OS!\n\nזו מערכת הפעלה וירטואלית שרצה בדפדפן.\nפתח את הטרמינל והקלד help כדי לראות את הפקודות.\nהקבצים שלך נשמרים בדפדפן הזה.')}),
+ Documents:D({'רעיונות לטראקים.txt':F('Undertone 2 — מלודיה ראשית בסולם A מינור\nBPM 124\nלנסות באס ארפ מ-DUALCORE')}),Music:D(),Pictures:D(),Downloads:D()})})});
+let FS=LS.get('osmo-os-fs',null)||freshFS();
+const save=()=>LS.set('osmo-os-fs',FS);
+function norm(p,cwd){if(p==='~'||p.startsWith('~/'))p=HOME+p.slice(1);const st=[];for(const s of (p.startsWith('/')?p:(cwd||HOME)+'/'+p).split('/')){if(!s||s==='.')continue;if(s==='..')st.pop();else st.push(s)}return '/'+st.join('/')}
+function node(p){let n=FS;for(const s of p.split('/').filter(Boolean)){if(!n||n.t!=='d')return null;n=n.c[s]}return n||null}
+function split(p){const i=p.lastIndexOf('/');return [p.slice(0,i)||'/',p.slice(i+1)]}
+function put(p,v){const [d,nm]=split(p),pn=node(d);if(!pn||pn.t!=='d'||!nm)return false;pn.c[nm]=v;save();refreshAll();return true}
+function del(p){const [d,nm]=split(p),pn=node(d);if(!pn||!pn.c[nm])return false;delete pn.c[nm];save();refreshAll();return true}
+const fIcon=(n,v)=>v.t==='d'?'fold':/\.png$/i.test(n)?'img':'note';
+const uniq=(dir,base,ext)=>{let n=base+ext,i=2;while(node(dir+'/'+n))n=`${base} ${i++}${ext}`;return dir+'/'+n};
+function openPath(p){const n=node(p);if(!n)return;if(n.t==='d')openApp('files',p);else if(/\.png$/i.test(p))openApp('img',p);else openApp('notes',p)}
+
+/* ---------- settings ---------- */
+const WALL=[
+ {n:'רשת סייבר',v:'radial-gradient(1200px 600px at 80% -10%,rgba(34,211,238,.12),transparent 60%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/32px 32px,var(--bg)'},
+ {n:'אורורה',v:'radial-gradient(900px 500px at 20% 0%,rgba(61,220,132,.28),transparent 60%),radial-gradient(800px 600px at 90% 30%,rgba(34,211,238,.26),transparent 60%),#05080D'},
+ {n:'לילה כחול',v:'linear-gradient(160deg,#0b1d33 0%,#05080D 70%)'},
+ {n:'שחור נקי',v:'#020305'}];
+const ACC=['#22D3EE','#3DDC84','#FFB547','#FF5D73'];
+let S=Object.assign({wall:0,acc:0,mode:'auto'},LS.get('osmo-os-set',{}));
+function applySet(){$('#desk').style.background=WALL[S.wall].v;document.documentElement.style.setProperty('--ac',ACC[S.acc]);LS.set('osmo-os-set',S);applyMode()}
+function isPh(){return S.mode==='phone'||(S.mode==='auto'&&innerWidth<700)}
+function applyMode(){const ph=isPh();document.body.classList.toggle('ph',ph);$('#mbtn').innerHTML=ico(ph?'pc':'phone');if(!ph)$('#rec').classList.remove('on')}
+
+/* ---------- window manager ---------- */
+let Z=100,WID=0;const W={};
+function openApp(id,arg){
+ const a=APPS[id];if(!a)return;closeStart();$('#rec').classList.remove('on');
+ if(a.one){const ex=Object.values(W).find(w=>w.app===id);if(ex){ex.el.classList.remove('mn');focus(ex.id);return ex}}
+ const wid=++WID,el=document.createElement('div');el.className='win';
+ const n=Object.keys(W).length%6,vw=innerWidth,vh=innerHeight-52;
+ const w=Math.min(a.w||620,vw-20),h=Math.min(a.h||420,vh-20);
+ Object.assign(el.style,{width:w+'px',height:h+'px',left:Math.max(6,(vw-w)/2-80+n*30)+'px',top:Math.max(6,(vh-h)/2-50+n*26)+'px'});
+ el.innerHTML=`<div class="tb"><span class="ti">${ico(a.ic)}<span class="tt">${esc(a.n)}</span></span><div class="wb"><button data-a="min" aria-label="מזער">${ico('min')}</button><button data-a="max" aria-label="הגדל">${ico('max')}</button><button data-a="x" aria-label="סגור">${ico('x')}</button></div></div><div class="bd"></div><i class="rs"></i>`;
+ document.body.appendChild(el);
+ const o={id:wid,app:id,el,bd:el.querySelector('.bd'),title:t=>{el.querySelector('.tt').textContent=t;o.t=t;renderTasks()},t:a.n,off:[]};
+ W[wid]=o;
+ el.addEventListener('pointerdown',()=>focus(wid),true);
+ el.querySelector('.wb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.a;if(k==='x')closeWin(wid);else if(k==='min'){el.classList.add('mn');el.classList.remove('fo');renderTasks()}else el.classList.toggle('mx')});
+ drag(el.querySelector('.tb'),el,'m');drag(el.querySelector('.rs'),el,'r');
+ el.querySelector('.tb').addEventListener('dblclick',e=>{if(!e.target.closest('button'))el.classList.toggle('mx')});
+ a.run(o,arg);focus(wid);return o}
+function drag(h,el,mode){h.addEventListener('pointerdown',e=>{
+ if(e.target.closest('button')||isPh()||(mode==='m'&&el.classList.contains('mx')))return;
+ e.preventDefault();h.setPointerCapture(e.pointerId);const sx=e.clientX,sy=e.clientY,r=el.getBoundingClientRect();
+ const mv=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;if(mode==='m'){el.style.left=Math.min(innerWidth-80,Math.max(-r.width+80,r.left+dx))+'px';el.style.top=Math.min(innerHeight-100,Math.max(0,r.top+dy))+'px'}else{el.style.width=Math.max(300,r.width+dx)+'px';el.style.height=Math.max(200,r.height+dy)+'px'}};
+ const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up)};
+ h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up)})}
+function focus(id){for(const k in W)W[k].el.classList.toggle('fo',+k===id);const w=W[id];if(w){w.el.style.zIndex=++Z;w.el.classList.remove('mn');w.onfocus&&w.onfocus()}renderTasks()}
+function closeWin(id){const w=W[id];if(!w)return;w.off.forEach(f=>f());w.el.remove();delete W[id];const top=Object.values(W).filter(x=>!x.el.classList.contains('mn')).sort((a,b)=>b.el.style.zIndex-a.el.style.zIndex)[0];if(top)focus(top.id);renderTasks();if($('#rec').classList.contains('on'))showRec()}
+const focused=()=>Object.values(W).find(w=>w.el.classList.contains('fo'));
+function renderTasks(){$('#tasks').innerHTML=Object.values(W).map(w=>`<button class="tk${w.el.classList.contains('fo')?' fo':''}" data-w="${w.id}">${ico(APPS[w.app].ic)}<span>${esc(w.t)}</span></button>`).join('')}
+$('#tasks').addEventListener('click',e=>{const b=e.target.closest('.tk');if(!b)return;const w=W[b.dataset.w];if(w.el.classList.contains('fo')&&!w.el.classList.contains('mn')){w.el.classList.add('mn');w.el.classList.remove('fo');renderTasks()}else focus(w.id)});
+function refreshAll(){renderIcons();for(const k in W)W[k].refresh&&W[k].refresh()}
+const onKey=(o,f)=>{const h=e=>{if(o.el.classList.contains('fo'))f(e)};addEventListener('keydown',h);o.off.push(()=>removeEventListener('keydown',h))};
+
+/* ---------- apps ---------- */
+const APPS={
+web:{n:'דפדפן',ic:'globe',w:900,h:600,run:browserApp},
+remote:{n:'מחשב מרוחק',ic:'pc',w:560,h:560,one:1,run:remoteApp},
+term:{n:'טרמינל',ic:'term',w:680,h:420,run:termApp},
+files:{n:'קבצים',ic:'fold',w:640,h:430,run:filesApp},
+notes:{n:'פנקס',ic:'note',w:560,h:420,run:notesApp},
+calc:{n:'מחשבון',ic:'calc',w:320,h:470,one:1,run:calcApp},
+paint:{n:'צייר',ic:'paint',w:640,h:480,run:paintApp},
+snake:{n:'סנייק',ic:'game',w:400,h:560,one:1,run:snakeApp},
+piano:{n:'פסנתר',ic:'music',w:620,h:270,one:1,run:pianoApp},
+task:{n:'מנהל משימות',ic:'pulse',w:520,h:420,one:1,run:taskApp},
+set:{n:'הגדרות',ic:'gear',w:520,h:500,one:1,run:setApp},
+about:{n:'אודות',ic:'info',w:400,h:380,one:1,run:aboutApp},
+img:{n:'תמונה',ic:'img',w:560,h:440,hide:1,run:imgApp}};
+
+function termApp(o,arg){
+ let cwd=arg||HOME,hist=[],hi=0;
+ o.bd.innerHTML=`<div class="tm" dir="ltr"><div class="o"></div><div class="ln"><span class="ps"></span><input spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="פקודה"></div></div>`;
+ const tm=o.bd.firstChild,out=tm.querySelector('.o'),inp=tm.querySelector('input'),ps=tm.querySelector('.ps');
+ const sp=()=>cwd.startsWith(HOME)?'~'+cwd.slice(HOME.length):cwd;
+ const prompt=()=>{ps.innerHTML=`<span class="g">rafi@osmo</span>:<span class="c">${esc(sp())}</span>$`};
+ const pr=(t,c)=>{out.insertAdjacentHTML('beforeend',`<div${c?` class="${c}"`:''}>${t}</div>`)};
+ const p=t=>pr(esc(t));
+ o.onfocus=()=>setTimeout(()=>inp.focus({preventScroll:true}),0);
+ tm.addEventListener('click',()=>{if(!getSelection().toString())inp.focus()});
+ pr(`<span class="c">Osmo OS 1.0</span> <span class="m">(Linux-style shell) — הקלד</span> help <span class="m">לרשימת פקודות</span>`);
+ const C={
+  help:()=>p('ls [-l] [dir]   cd <dir>   pwd   mkdir <dir>   touch <file>\ncat <file>   echo text [> file | >> file]   rm [-r] <path>\nmv <src> <dst>   cp <src> <dst>   tree   nano <file>\nopen <app>  (web term files notes calc paint snake piano task set about)\nbrowse <url>   open https://...\nclear   date   whoami   uname -a   neofetch   history   calc <expr>   reboot'),
+  pwd:()=>p(cwd),whoami:()=>p('rafi'),date:()=>p(new Date().toString()),
+  uname:a=>p(a[0]==='-a'?'OsmoOS osmo 1.0.0-osmo #1 SMP web x86_64 GNU/Osmo':'OsmoOS'),
+  clear:()=>{out.innerHTML=''},history:()=>p(hist.map((h,i)=>`${String(i+1).padStart(4)}  ${h}`).join('\n')),
+  ls:a=>{const l=a[0]==='-l';if(l)a=a.slice(1);const t=norm(a[0]||'.',cwd),n=node(t);if(!n)return p(`ls: ${a[0]}: No such file or directory`);if(n.t==='f')return p(a[0]);
+   const ks=Object.keys(n.c).sort((x,y)=>(n.c[y].t==='d')-(n.c[x].t==='d')||x.localeCompare(y));
+   pr(ks.map(k=>{const v=n.c[k],nm=v.t==='d'?`<span class="c">${esc(k)}/</span>`:esc(k);return l?`${v.t==='d'?'drwxr-xr-x':'-rw-r--r--'} rafi ${String(v.t==='d'?4096:v.d.length).padStart(6)} ${nm}`:nm}).join(l?'\n':'   ')||'<span class="m">(ריק)</span>')},
+  cd:a=>{const t=norm(a[0]||'~',cwd),n=node(t);if(!n||n.t!=='d')return p(`cd: ${a[0]}: No such directory`);cwd=t},
+  mkdir:a=>a.forEach(x=>{const t=norm(x,cwd);if(node(t))return p(`mkdir: ${x}: File exists`);if(!put(t,D()))p(`mkdir: cannot create ${x}`)}),
+  touch:a=>a.forEach(x=>{const t=norm(x,cwd);if(!node(t)&&!put(t,F()))p(`touch: cannot touch ${x}`)}),
+  cat:a=>a.forEach(x=>{const n=node(norm(x,cwd));if(!n)p(`cat: ${x}: No such file`);else if(n.t==='d')p(`cat: ${x}: Is a directory`);else p(/^data:/.test(n.d)?'[binary image data]':n.d)}),
+  echo:(a,raw)=>{const m=raw.match(/^echo\s?(.*?)\s*(>>?)\s*(\S+)\s*$/);if(!m)return p(raw.replace(/^echo\s?/,'').replace(/^["']|["']$/g,''));
+   const txt=m[1].replace(/^["']|["']$/g,''),t=norm(m[3],cwd),n=node(t);if(n&&n.t==='d')return p('echo: is a directory');
+   put(t,F(m[2]==='>>'&&n?n.d+'\n'+txt:txt))},
+  rm:a=>{const r=a[0]==='-r'||a[0]==='-rf';if(r)a=a.slice(1);a.forEach(x=>{const t=norm(x,cwd),n=node(t);if(!n)return p(`rm: ${x}: No such file`);if(t==='/'||t===HOME)return p('rm: refusing to remove that');if(n.t==='d'&&!r)return p(`rm: ${x}: is a directory (use -r)`);del(t)})},
+  mv:a=>{const s=norm(a[0]||'',cwd),n=node(s);if(!n||!a[1])return p('mv: usage mv <src> <dst>');let d=norm(a[1],cwd);const dn=node(d);if(dn&&dn.t==='d')d+='/'+split(s)[1];if(d.startsWith(s+'/'))return p('mv: cannot move into itself');del(s);put(d,n)},
+  cp:a=>{const n=node(norm(a[0]||'',cwd));if(!n||!a[1])return p('cp: usage cp <src> <dst>');let d=norm(a[1],cwd);const dn=node(d);if(dn&&dn.t==='d')d+='/'+split(norm(a[0],cwd))[1];put(d,JSON.parse(JSON.stringify(n)))},
+  tree:()=>{const lines=[sp()];const w=(n,pre)=>{const ks=Object.keys(n.c);ks.forEach((k,i)=>{const last=i===ks.length-1;lines.push(pre+(last?'└── ':'├── ')+k+(n.c[k].t==='d'?'/':''));if(n.c[k].t==='d')w(n.c[k],pre+(last?'    ':'│   '))})};w(node(cwd),'');p(lines.join('\n'))},
+  nano:a=>{if(!a[0])return p('nano: missing file');const t=norm(a[0],cwd);if(!node(t))put(t,F());openApp('notes',t)},
+  browse:a=>openApp('web',a[0]),
+  open:a=>{const k=a[0];if(/^(https?:|osmo:|www\.)/.test(k||''))return openApp('web',k);if(APPS[k]&&!APPS[k].hide)openApp(k);else{const t=k&&norm(k,cwd);if(t&&node(t))openPath(t);else p('open: unknown app — try: '+Object.keys(APPS).filter(k=>!APPS[k].hide).join(' '))}},
+  calc:a=>{const e=a.join('');if(!/^[\d+\-*/().%\s]+$/.test(e))return p('calc: numbers and + - * / ( ) only');try{p(String(Function('return ('+e+')')()))}catch(x){p('calc: syntax error')}},
+  neofetch:()=>pr(`<span class="c">   .-"""-.   </span><span class="g">rafi</span>@<span class="g">osmo</span>
+<span class="c">  /  .-.  \\  </span>-----------
+<span class="c"> |  ( O )  | </span><span class="c">OS</span>: Osmo OS 1.0 (web)
+<span class="c">  \\  '-'  /  </span><span class="c">Kernel</span>: 1.0.0-osmo
+<span class="c">   '-...-'   </span><span class="c">Shell</span>: osh 1.0
+              <span class="c">Resolution</span>: ${innerWidth}x${innerHeight}
+              <span class="c">Uptime</span>: ${upt()}
+              <span class="c">Apps</span>: ${Object.keys(APPS).length}  <span class="c">Windows</span>: ${Object.keys(W).length}
+              <span class="c">Vendor</span>: Osmo Softwares`),
+  reboot:()=>reboot(),sudo:()=>p('rafi is already root here.')
+ };
+ inp.addEventListener('keydown',e=>{
+  if(e.key==='ArrowUp'){if(hi>0)inp.value=hist[--hi];e.preventDefault()}
+  else if(e.key==='ArrowDown'){if(hi<hist.length)inp.value=hist[++hi]||'';e.preventDefault()}
+  else if(e.key==='Tab'){e.preventDefault();const parts=inp.value.split(' '),last=parts.pop(),[d,b]=last.includes('/')?[last.slice(0,last.lastIndexOf('/')+1),last.slice(last.lastIndexOf('/')+1)]:['',last];const n=node(norm(d||'.',cwd));if(n&&n.t==='d'){const m=Object.keys(n.c).filter(k=>k.startsWith(b));if(m.length===1){parts.push(d+m[0]+(n.c[m[0]].t==='d'?'/':''));inp.value=parts.join(' ')}else if(m.length)p(m.join('   '))}}
+  else if(e.key==='Enter'){const raw=inp.value.trim();inp.value='';pr(`${ps.innerHTML} ${esc(raw)}`);
+   if(raw){hist.push(raw);hi=hist.length;const [c,...a]=raw.split(/\s+/);if(C[c])C[c](a,raw);else p(`${c}: command not found — try help`)}
+   prompt();tm.scrollTop=tm.scrollHeight}});
+ prompt()}
+
+function filesApp(o,arg){
+ let cwd=arg&&node(arg)?.t==='d'?arg:HOME,sel=null;
+ o.bd.innerHTML=`<div class="tool"><button class="btn" data-k="up" title="למעלה" aria-label="תיקייה למעלה">${ico('up')}</button><input class="pth mono" aria-label="נתיב"><button class="btn" data-k="nd">${ico('plus')} תיקייה</button><button class="btn" data-k="nf">${ico('note')} קובץ</button><button class="btn d" data-k="rm" aria-label="מחק">${ico('trash')}</button></div><div class="fg"></div>`;
+ const g=o.bd.querySelector('.fg'),pth=o.bd.querySelector('.pth');
+ o.refresh=()=>{const n=node(cwd);if(!n){cwd=HOME;return o.refresh()}pth.value=cwd;o.title('קבצים — '+(split(cwd)[1]||'/'));
+  const ks=Object.keys(n.c).sort((x,y)=>(n.c[y].t==='d')-(n.c[x].t==='d')||x.localeCompare(y));
+  g.innerHTML=ks.length?ks.map(k=>`<button class="di${sel===k?' sel':''}" data-n="${esc(k)}"><span class="ib">${ico(fIcon(k,n.c[k]))}</span><span>${esc(k)}</span></button>`).join(''):'<div class="empty">התיקייה ריקה</div>'};
+ g.addEventListener('click',e=>{const b=e.target.closest('.di');sel=b?b.dataset.n:null;o.refresh();if(b&&isPh())go(b.dataset.n)});
+ g.addEventListener('dblclick',e=>{const b=e.target.closest('.di');if(b)go(b.dataset.n)});
+ const go=k=>{const t=norm(k,cwd),n=node(t);if(n.t==='d'){cwd=t;sel=null;o.refresh()}else openPath(t)};
+ pth.addEventListener('change',()=>{const t=norm(pth.value,'/');if(node(t)?.t==='d'){cwd=t;o.refresh()}else{toast('הנתיב לא קיים');pth.value=cwd}});
+ o.bd.querySelector('.tool').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.k;
+  if(k==='up'){cwd=split(cwd)[0];sel=null;o.refresh()}
+  if(k==='nd')put(uniq(cwd,'תיקייה חדשה',''),D());
+  if(k==='nf')put(uniq(cwd,'מסמך חדש','.txt'),F());
+  if(k==='rm'){if(!sel)return toast('בחר קובץ או תיקייה קודם');del(cwd+(cwd==='/'?'':'/')+sel);toast('נמחק: '+sel);sel=null}});
+ o.refresh()}
+
+function notesApp(o,arg){
+ let path=arg||null;const n=path&&node(path);
+ o.bd.innerHTML=`<div class="np"><div class="tool"><input class="pth mono" aria-label="נתיב שמירה"><button class="btn p" data-k="s">${ico('save')} שמור</button></div><textarea spellcheck="false" aria-label="טקסט"></textarea></div>`;
+ const ta=o.bd.querySelector('textarea'),pth=o.bd.querySelector('.pth');
+ ta.value=n&&n.t==='f'?n.d:'';pth.value=path||uniq(HOME+'/Documents','מסמך','.txt');
+ const t=()=>o.title('פנקס — '+split(pth.value)[1]);t();
+ const sv=()=>{const p=norm(pth.value,HOME),ex=node(p);if(ex&&ex.t==='d')return toast('זו תיקייה');if(!put(p,F(ta.value)))return toast('תיקיית היעד לא קיימת');path=p;pth.value=p;t();toast('נשמר')};
+ o.bd.querySelector('[data-k=s]').onclick=sv;
+ onKey(o,e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();sv()}});
+ o.onfocus=()=>setTimeout(()=>ta.focus({preventScroll:true}),0)}
+
+function calcApp(o){
+ let ex='';const K=['C','(',')','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','⌫','='];
+ o.bd.innerHTML=`<div class="calc"><div class="scr"><small class="mono"></small><span>0</span></div>${K.map(k=>`<button class="${'÷×−+'.includes(k)?'op':k==='='?'eq':''}" data-k="${k}">${k}</button>`).join('')}</div>`;
+ const big=o.bd.querySelector('.scr span'),sm=o.bd.querySelector('.scr small');
+ const show=()=>{big.textContent=ex||'0'};
+ const press=k=>{if(k==='C'){ex='';sm.textContent=''}else if(k==='⌫')ex=ex.slice(0,-1);
+  else if(k==='='){try{const r=Function('return ('+ex.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-')+')')();sm.textContent=ex+' =';ex=String(+r.toFixed(10))}catch(e){sm.textContent='שגיאה'}}
+  else ex+=k;show()};
+ o.bd.querySelector('.calc').addEventListener('click',e=>{const b=e.target.closest('button');if(b)press(b.dataset.k)});
+ onKey(o,e=>{const m={'*':'×','/':'÷','-':'−','+':'+',Enter:'=',Backspace:'⌫',Escape:'C','=':'='}[e.key]||(/^[\d.()]$/.test(e.key)?e.key:null);if(m){e.preventDefault();press(m)}})}
+
+function paintApp(o){
+ o.bd.style.display='flex';o.bd.style.flexDirection='column';
+ o.bd.innerHTML=`<div class="tool"><input type="color" value="#22D3EE" aria-label="צבע" style="width:48px;height:40px;padding:2px"><select aria-label="עובי"><option value="3">דק</option><option value="8" selected>בינוני</option><option value="20">עבה</option></select><button class="btn" data-k="er">מחק</button><button class="btn" data-k="cl">נקה</button><button class="btn p" data-k="sv">${ico('save')} שמור</button></div><div style="flex:1;position:relative"><canvas class="cv" style="position:absolute;inset:0;width:100%;height:100%"></canvas></div>`;
+ const cv=o.bd.querySelector('canvas'),cx=cv.getContext('2d'),col=o.bd.querySelector('input'),sz=o.bd.querySelector('select');let er=false,last=null;
+ const fit=()=>{const r=cv.getBoundingClientRect();if(!r.width)return;const img=cv.width?cx.getImageData(0,0,cv.width,cv.height):null;cv.width=r.width;cv.height=r.height;cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);if(img)cx.putImageData(img,0,0)};
+ const ro=new ResizeObserver(fit);ro.observe(cv);o.off.push(()=>ro.disconnect());
+ const pt=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);last=pt(e)});
+ cv.addEventListener('pointermove',e=>{if(!last)return;const q=pt(e);cx.strokeStyle=er?'#fff':col.value;cx.lineWidth=+sz.value*(er?2:1);cx.lineCap='round';cx.beginPath();cx.moveTo(...last);cx.lineTo(...q);cx.stroke();last=q});
+ cv.addEventListener('pointerup',()=>last=null);
+ o.bd.querySelector('.tool').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
+  if(k==='er'){er=!er;b.classList.toggle('p',er)}
+  if(k==='cl'){cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height)}
+  if(k==='sv'){const p=uniq(HOME+'/Pictures','ציור','.png');put(p,F(cv.toDataURL('image/png')));toast('נשמר ב-Pictures')}})}
+
+function imgApp(o,arg){const n=node(arg);o.title(split(arg)[1]);o.bd.innerHTML='<div class="iv"><img alt=""></div>';if(n&&n.t==='f')o.bd.querySelector('img').src=n.d}
+
+function snakeApp(o){
+ o.bd.innerHTML=`<div class="sn"><div style="display:flex;gap:18px"><span>ניקוד: <b class="mono sc">0</b></span><span>שיא: <b class="mono hs">0</b></span></div><canvas width="400" height="400" aria-label="לוח משחק"></canvas><div class="pad"><span></span><button data-d="0,-1" aria-label="למעלה">▲</button><span></span><button data-d="-1,0" aria-label="שמאלה">◀</button><button data-d="go" aria-label="התחל">●</button><button data-d="1,0" aria-label="ימינה">▶</button><span></span><button data-d="0,1" aria-label="למטה">▼</button><span></span></div><small style="color:var(--mu)">חצים במקלדת או הכפתורים · ● להתחלה</small></div>`;
+ const cv=o.bd.querySelector('canvas'),cx=cv.getContext('2d'),N=20,c=20;let sn,dir,nd,food,sc,run=false,tm;
+ let hs=LS.get('osmo-snake',0);o.bd.querySelector('.hs').textContent=hs;
+ const ac=getComputedStyle(document.documentElement).getPropertyValue('--ac').trim();
+ const place=()=>{do food=[Math.random()*N|0,Math.random()*N|0];while(sn.some(s=>s[0]===food[0]&&s[1]===food[1]))};
+ const draw=(msg)=>{cx.fillStyle='#03060a';cx.fillRect(0,0,400,400);cx.fillStyle='#FF5D73';cx.fillRect(food[0]*c+3,food[1]*c+3,c-6,c-6);
+  sn.forEach((s,i)=>{cx.fillStyle=i?'#3DDC84':ac;cx.fillRect(s[0]*c+1,s[1]*c+1,c-2,c-2)});
+  if(msg){cx.fillStyle='rgba(3,6,10,.7)';cx.fillRect(0,160,400,80);cx.fillStyle='#E6EDF5';cx.font='700 24px Heebo';cx.textAlign='center';cx.fillText(msg,200,208)}};
+ const reset=()=>{sn=[[10,10],[9,10],[8,10]];dir=[1,0];nd=[1,0];sc=0;place();o.bd.querySelector('.sc').textContent=0};
+ const step=()=>{dir=nd;const h=[sn[0][0]+dir[0],sn[0][1]+dir[1]];
+  if(h[0]<0||h[1]<0||h[0]>=N||h[1]>=N||sn.some(s=>s[0]===h[0]&&s[1]===h[1])){run=false;clearInterval(tm);if(sc>hs){hs=sc;LS.set('osmo-snake',hs);o.bd.querySelector('.hs').textContent=hs}return draw('המשחק נגמר · ● שוב')}
+  sn.unshift(h);if(h[0]===food[0]&&h[1]===food[1]){sc++;o.bd.querySelector('.sc').textContent=sc;place()}else sn.pop();draw()};
+ const start=()=>{reset();run=true;clearInterval(tm);tm=setInterval(step,115)};
+ const turn=d=>{if(d==='go'){if(!run)start();return}const [x,y]=d.split(',').map(Number);if(x!==-dir[0]||y!==-dir[1])nd=[x,y];if(!run)start()};
+ o.bd.querySelector('.pad').addEventListener('click',e=>{const b=e.target.closest('button');if(b)turn(b.dataset.d)});
+ onKey(o,e=>{const m={ArrowUp:'0,-1',ArrowDown:'0,1',ArrowLeft:'-1,0',ArrowRight:'1,0',' ':'go'}[e.key];if(m){e.preventDefault();turn(m)}});
+ let ts=null;cv.addEventListener('pointerdown',e=>ts=[e.clientX,e.clientY]);cv.addEventListener('pointerup',e=>{if(!ts)return;const dx=e.clientX-ts[0],dy=e.clientY-ts[1];ts=null;if(Math.abs(dx)+Math.abs(dy)<20)return turn('go');turn(Math.abs(dx)>Math.abs(dy)?(dx>0?'1,0':'-1,0'):(dy>0?'0,1':'0,-1'))});
+ o.off.push(()=>clearInterval(tm));reset();draw('● להתחלה')}
+
+function pianoApp(o){
+ const names=['C','D','E','F','G','A','B'],keys='asdfghjklzxcvb'.split(''),bk={0:1,1:1,3:1,4:1,5:1};let ctx;const live={};
+ const wh=[];for(let oc=4;oc<6;oc++)names.forEach((n,i)=>wh.push({n:n+oc,m:12*(oc+1)+[0,2,4,5,7,9,11][i],i}));
+ o.bd.innerHTML=`<div class="tool"><span>צליל:</span><select aria-label="צורת גל"><option value="sawtooth">Saw</option><option value="square">Square</option><option value="triangle">Triangle</option><option value="sine">Sine</option></select><small style="color:var(--mu)">מקלדת: A–B (לבנים) · W E T Y U (שחורים)</small></div><div class="kb">${wh.map((k,j)=>`<div class="w" data-m="${k.m}">${k.n}<br>${keys[j].toUpperCase()}</div>`).join('')}${wh.map((k,j)=>bk[k.i]?`<div class="b" data-m="${k.m+1}" style="left:${(j+1)/wh.length*100-2.5}%"></div>`:'').join('')}</div>`;
+ const wave=o.bd.querySelector('select');
+ const on=m=>{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(live[m])return;const os=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();os.type=wave.value;os.frequency.value=440*2**((m-69)/12);f.type='lowpass';f.frequency.value=2400;g.gain.setValueAtTime(0,ctx.currentTime);g.gain.linearRampToValueAtTime(.25,ctx.currentTime+.01);os.connect(f).connect(g).connect(ctx.destination);os.start();live[m]={os,g};o.bd.querySelector(`[data-m="${m}"]`)?.classList.add('on')};
+ const off=m=>{const v=live[m];if(!v)return;v.g.gain.setTargetAtTime(0,ctx.currentTime,.08);v.os.stop(ctx.currentTime+.5);delete live[m];o.bd.querySelector(`[data-m="${m}"]`)?.classList.remove('on')};
+ const kb=o.bd.querySelector('.kb');
+ kb.addEventListener('pointerdown',e=>{const k=e.target.closest('[data-m]');if(!k)return;const m=+k.dataset.m;try{on(m)}catch(x){}const u=()=>{off(m);removeEventListener('pointerup',u)};addEventListener('pointerup',u)});
+ const km=e=>{const j=keys.indexOf(e.key.toLowerCase());if(j>=0)return wh[j].m;const b={w:61,e:63,t:66,y:68,u:70}[e.key.toLowerCase()];return b};
+ onKey(o,e=>{if(e.repeat||e.target.tagName==='SELECT')return;const m=km(e);if(m)try{on(m)}catch(x){}});
+ const ku=e=>{const m=km(e);if(m)off(m)};addEventListener('keyup',ku);o.off.push(()=>{removeEventListener('keyup',ku);Object.keys(live).forEach(off)})}
+
+const BM0=[['Google','https://www.google.com'],['YouTube','https://www.youtube.com'],['Beatport · Osmo Music','https://www.beatport.com/label/osmo-music/110720'],['SoundCloud','https://soundcloud.com'],['Gmail','https://mail.google.com'],['ynet','https://www.ynet.co.il'],['Reversal Agency','https://reversalagency.com/artists/rafael-osmo'],['GitHub','https://github.com/osmomusic']];
+let BM=LS.get('osmo-bm',null)||BM0,BH=LS.get('osmo-bh',[]);
+function browserApp(o,arg){
+ const tabs=[];let cur=0;
+ o.bd.innerHTML=`<div class="br"><div class="btabs"></div><div class="bnav"><button data-k="b" aria-label="אחורה">${ico('fwd')}</button><button data-k="f" aria-label="קדימה">${ico('back')}</button><button data-k="r" aria-label="רענן">${ico('rel')}</button><button data-k="h" aria-label="דף הבית">${ico('home')}</button><form><input class="url mono" dir="ltr" spellcheck="false" autocomplete="off" aria-label="כתובת או חיפוש"></form><button data-k="s" class="st" aria-label="הוסף למועדפים">${ico('star')}</button></div><div class="bmb"></div><div class="bpg"></div></div>`;
+ const q=s=>o.bd.querySelector(s),url=q('.url'),pg=q('.bpg');
+ const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}};
+ const favC=u=>{let h=0;for(const c of host(u))h=h*31+c.charCodeAt(0)|0;return ACC[Math.abs(h)%ACC.length]};
+ const fav=(u,t)=>`<span class="fav" style="background:${favC(u)}">${esc(((t||host(u))[0]||'?').toUpperCase())}</span>`;
+ const fix=s=>{s=s.trim();if(!s)return 'osmo://home';if(/^(osmo|file|https?):/i.test(s))return s;if(s.startsWith('/'))return 'file://'+s;if(/^[^\s]+\.[a-z]{2,}(\/.*)?$/i.test(s))return 'https://'+s;return 'https://www.google.com/search?q='+encodeURIComponent(s)};
+ const T=()=>tabs[cur],U=()=>T().h[T().i];
+ const titleOf=u=>{if(u==='osmo://home')return 'כרטיסייה חדשה';if(u==='osmo://history')return 'היסטוריה';if(u==='osmo://bookmarks')return 'מועדפים';if(u.startsWith('file://'))return split(u.slice(7))[1]||'/';const g=u.match(/google\.com\/search\?q=([^&]+)/);if(g)return decodeURIComponent(g[1])+' - חיפוש';const b=BM.find(x=>x[1]===u);return b?b[0]:host(u)};
+ const saveB=()=>{LS.set('osmo-bm',BM);LS.set('osmo-bh',BH.slice(0,200))};
+ function tabsR(){q('.btabs').innerHTML=tabs.map((t,j)=>`<div class="btab${j===cur?' on':''}" data-t="${j}" role="button" tabindex="0"><span>${esc(titleOf(t.h[t.i]))}</span><i data-c="${j}" aria-label="סגור כרטיסייה">${ico('x')}</i></div>`).join('')+`<button class="bnt" data-n="1" aria-label="כרטיסייה חדשה">${ico('plus')}</button>`}
+ function bmR(){q('.bmb').innerHTML=BM.map(b=>`<button data-go="${esc(b[1])}">${fav(b[1],b[0])}${esc(b[0])}</button>`).join('')}
+ function render(){const u=U();url.value=u.startsWith('osmo://home')?'':u;o.title('דפדפן — '+titleOf(u));
+  q('[data-k=b]').disabled=T().i===0;q('[data-k=f]').disabled=T().i>=T().h.length-1;q('.st').classList.toggle('on',BM.some(b=>b[1]===u));tabsR();
+  pg.scrollTop=0;
+  if(u==='osmo://home'){pg.innerHTML=`<div class="bhome"><svg class="logo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="url(#lg)" stroke-width="6"/><circle cx="32" cy="32" r="9" fill="url(#lg)"/></svg><h2>Osmo Browser</h2><form class="hs"><input placeholder="חפש בגוגל או הקלד כתובת" aria-label="חיפוש"><button class="btn p">חפש</button></form><div class="dial">${BM.map(b=>`<button data-go="${esc(b[1])}">${fav(b[1],b[0])}<span>${esc(b[0])}</span></button>`).join('')}</div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn" data-go="osmo://history">היסטוריה</button><button class="btn" data-go="osmo://bookmarks">ניהול מועדפים</button><button class="btn" data-go="file:///home/rafi">הקבצים שלי</button></div></div>`;return}
+  if(u==='osmo://history'){pg.innerHTML=`<div class="bpage"><h3>היסטוריית גלישה</h3>${BH.length?BH.map(h=>`<div class="r"><button class="lk mono" data-go="${esc(h.u)}">${esc(h.u)}</button><small class="mono" style="color:var(--mu)">${esc(h.t)}</small></div>`).join('')+'<button class="btn d" data-clr="1" style="justify-self:start">נקה היסטוריה</button>':'<p style="color:var(--mu)">אין היסטוריה עדיין</p>'}</div>`;return}
+  if(u==='osmo://bookmarks'){pg.innerHTML=`<div class="bpage"><h3>מועדפים</h3>${BM.map((b,j)=>`<div class="r"><span style="display:flex;gap:10px;align-items:center;overflow:hidden">${fav(b[1],b[0])}<button class="lk" data-go="${esc(b[1])}">${esc(b[0])}</button></span><button class="btn d" data-rb="${j}">הסר</button></div>`).join('')}<button class="btn" data-rst="1" style="justify-self:start">שחזר מועדפים ברירת מחדל</button></div>`;return}
+  if(u.startsWith('file://')){const p=norm(u.slice(7)||'/','/'),n=node(p);
+   if(!n){pg.innerHTML=`<div class="bpage"><h3>הקובץ לא נמצא</h3><p class="mono">${esc(p)}</p></div>`;return}
+   if(n.t==='d'){pg.innerHTML=`<div class="bpage"><h3 class="mono">Index of ${esc(p)}</h3>${p!=='/'?`<div class="r"><button class="lk" data-go="file://${esc(split(p)[0])}">../</button></div>`:''}${Object.keys(n.c).map(k=>`<div class="r"><button class="lk" data-go="file://${esc((p==='/'?'':p)+'/'+k)}">${esc(k)}${n.c[k].t==='d'?'/':''}</button></div>`).join('')}</div>`;return}
+   pg.innerHTML=/^data:image\//.test(n.d)?`<div class="iv"><img alt="${esc(split(p)[1])}"></div>`:`<div class="bpage"><h3>${esc(split(p)[1])}</h3><pre></pre></div>`;
+   if(/^data:image\//.test(n.d))pg.querySelector('img').src=n.d;else pg.querySelector('pre').textContent=n.d;return}
+  pg.innerHTML=`<div class="ext">${fav(u)}<h3 style="margin:0;font:700 22px var(--hd)">${esc(titleOf(u))}</h3><span class="mono" style="color:var(--so);word-break:break-all">${esc(u)}</span><a class="btn p" target="_blank" rel="noopener noreferrer">${ico('ext')} פתח את האתר</a><small>אתרים חיצוניים נפתחים בכרטיסייה רגילה של הדפדפן שלך — אתרים כמו גוגל ויוטיוב חוסמים הצגה בתוך אפליקציה אחרת. דפי osmo:// וקבצי המערכת נפתחים כאן.</small></div>`;
+  pg.querySelector('a').href=u}
+ function go(raw,push=true){const u=fix(raw),t=T();if(push){t.h=t.h.slice(0,t.i+1);if(t.h[t.i]!==u){t.h.push(u);t.i++}}
+  if(/^https?:/.test(u)){BH.unshift({u,t:new Date().toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'})});saveB()}render()}
+ function newTab(u){tabs.push({h:['osmo://home'],i:0});cur=tabs.length-1;if(u)go(u);else{render();setTimeout(()=>url.focus(),30)}}
+ function closeTab(j){tabs.splice(j,1);if(!tabs.length)return closeWin(o.id);if(cur>=tabs.length||cur>j)cur=Math.max(0,cur-1);render()}
+ q('.bnav form').addEventListener('submit',e=>{e.preventDefault();go(url.value);url.blur()});
+ url.addEventListener('focus',()=>url.select());
+ q('.bnav').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.k;const t=T();
+  if(k==='b'&&t.i>0){t.i--;render()}if(k==='f'&&t.i<t.h.length-1){t.i++;render()}if(k==='r')render();if(k==='h')go('osmo://home');
+  if(k==='s'){const u=U();const j=BM.findIndex(b=>b[1]===u);if(j>=0){BM.splice(j,1);toast('הוסר מהמועדפים')}else{BM.push([titleOf(u),u]);toast('נוסף למועדפים')}saveB();bmR();render()}});
+ q('.btabs').addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c){e.stopPropagation();return closeTab(+c.dataset.c)}if(e.target.closest('[data-n]'))return newTab();const t=e.target.closest('[data-t]');if(t){cur=+t.dataset.t;render()}});
+ q('.btabs').addEventListener('auxclick',e=>{const t=e.target.closest('[data-t]');if(t&&e.button===1)closeTab(+t.dataset.t)});
+ o.bd.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();return go(g.dataset.go)}
+  const rb=e.target.closest('[data-rb]');if(rb){BM.splice(+rb.dataset.rb,1);saveB();bmR();render()}
+  if(e.target.closest('[data-rst]')){BM=BM0.slice();saveB();bmR();render()}
+  if(e.target.closest('[data-clr]')){BH=[];saveB();render()}});
+ pg.addEventListener('submit',e=>{e.preventDefault();go(e.target.querySelector('input').value)});
+ onKey(o,e=>{if(!(e.ctrlKey||e.metaKey))return;const k=e.key.toLowerCase();
+  if(k==='l'){e.preventDefault();url.focus()}});
+ o.refresh=()=>{if(U().startsWith('file://'))render()};
+ bmR();newTab(arg)}
+
+const REPO='osmomusic/osmo-os';
+function remoteApp(o){
+ o.bd.innerHTML=`<div class="ab" style="text-align:start;justify-items:stretch;gap:14px">
+  <div style="display:flex;gap:14px;align-items:center"><span class="di" style="width:auto;height:auto;padding:0"><span class="ib" style="width:56px;height:56px">${ico('pc')}</span></span><div><h2 style="font-size:24px">Osmo OS מרוחק</h2><span class="live">רץ על GitHub Codespaces</span></div></div>
+  <p style="margin:0;color:var(--so)">מחשב לינוקס אמיתי בענן של GitHub, עם Google Chrome מותקן. נפתח בכל דפדפן — במחשב או בטלפון.</p>
+  <a class="btn p" style="justify-content:center;text-decoration:none" target="_blank" rel="noopener" href="https://codespaces.new/${REPO}?quickstart=1">${ico('pow')} הפעל את המחשב המרוחק</a>
+  <a class="btn" style="justify-content:center;text-decoration:none" target="_blank" rel="noopener" href="https://github.com/codespaces">${ico('gear')} ניהול מחשבים פעילים</a>
+  <div style="display:grid;gap:6px;font-size:14px;color:var(--so)">
+   <div>1. לוחצים "הפעל" ונכנסים עם חשבון GitHub.</div>
+   <div>2. בהפעלה הראשונה ההתקנה לוקחת כמה דקות (Chrome, גופנים בעברית).</div>
+   <div>3. בלשונית Ports פותחים את <b class="mono">Osmo OS Desktop</b> (פורט <span class="mono">6080</span>) ומתחברים עם הסיסמה <b class="mono">osmo</b>.</div>
+   <div>4. Chrome נפתח לבד. קליק ימני על שולחן העבודה פותח את התפריט.</div></div>
+  <small style="color:var(--mu)">חשבון GitHub חינמי כולל 120 שעות ליבה בחודש (כ-60 שעות על מכונה של 2 ליבות). המחשב נכבה לבד כשלא משתמשים בו, והקבצים נשמרים.</small></div>`}
+
+const T0=Date.now();const upt=()=>{const s=(Date.now()-T0)/1000|0;return `${s/3600|0}h ${(s%3600)/60|0}m ${s%60}s`};
+function taskApp(o){
+ o.bd.innerHTML=`<div class="met"><div><small>מעבד</small><b class="mono" data-k="cpu">0%</b><div class="meter"><i data-m="cpu"></i></div></div><div><small>זיכרון</small><b class="mono" data-k="ram">0%</b><div class="meter"><i data-m="ram"></i></div></div><div><small>זמן פעולה</small><b class="mono" data-k="up" style="font-size:18px">0</b></div></div><div class="pl"></div>`;
+ const pl=o.bd.querySelector('.pl');
+ const tick=()=>{const nw=Object.keys(W).length,cpu=Math.min(96,4+nw*6+Math.random()*12|0),ram=Math.min(94,18+nw*7+(JSON.stringify(FS).length/20000|0));
+  for(const [k,v] of [['cpu',cpu],['ram',ram]]){o.bd.querySelector(`[data-k=${k}]`).textContent=v+'%';o.bd.querySelector(`[data-m=${k}]`).style.width=v+'%'}
+  o.bd.querySelector('[data-k=up]').textContent=upt()};
+ o.refresh=()=>{pl.innerHTML=Object.values(W).map(w=>`<div class="r"><span style="display:flex;gap:8px;align-items:center">${ico(APPS[w.app].ic)}${esc(w.t)} <small class="mono" style="color:var(--mu)">PID ${1000+w.id}</small></span><button class="btn d" data-w="${w.id}">סיים</button></div>`).join('')};
+ pl.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)closeWin(+b.dataset.w)});
+ const iv=setInterval(()=>{tick();o.refresh()},1000);o.off.push(()=>clearInterval(iv));tick();o.refresh()}
+
+function setApp(o){
+ const r=()=>{o.bd.innerHTML=`<div class="set">
+  <div><h3>רקע שולחן העבודה</h3><div class="sw">${WALL.map((w,i)=>`<button class="${S.wall===i?'on':''}" data-w="${i}" title="${w.n}" aria-label="${w.n}" style="background:${w.v.replace(/"/g,"'")}"></button>`).join('')}</div></div>
+  <div><h3>צבע הדגשה</h3><div class="sw">${ACC.map((c,i)=>`<button class="cl ${S.acc===i?'on':''}" data-a="${i}" aria-label="צבע ${i+1}" style="background:${c}"></button>`).join('')}</div></div>
+  <div><h3>מצב תצוגה</h3><div class="sw" style="gap:6px">${[['auto','אוטומטי'],['desktop','מחשב'],['phone','טלפון (אנדרואיד)']].map(([k,n])=>`<button class="btn ${S.mode===k?'p':''}" style="width:auto;height:auto" data-m="${k}">${n}</button>`).join('')}</div></div>
+  <div><h3>מערכת קבצים</h3><p style="margin:0 0 8px;color:var(--so);font-size:14px">הקבצים נשמרים בדפדפן הזה בלבד. איפוס מחזיר את מערכת הקבצים למצב ההתחלתי.</p><button class="btn d" data-r="1">אפס מערכת קבצים</button></div></div>`};
+ r();o.bd.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.w)S.wall=+d.w;if(d.a)S.acc=+d.a;if(d.m)S.mode=d.m;
+  if(d.r==='1'){b.textContent='לחץ שוב לאישור — הכל יימחק';b.dataset.r='2';return}
+  if(d.r==='2'){FS=freshFS();save();refreshAll();toast('מערכת הקבצים אופסה')}
+  applySet();r()})}
+
+function aboutApp(o){o.bd.innerHTML=`<div class="ab"><svg class="logo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="url(#lg)" stroke-width="6"/><circle cx="32" cy="32" r="9" fill="url(#lg)"/></svg><h2>Osmo OS</h2><span class="mono" style="color:var(--mu)">version 1.0 · web kernel</span><p style="margin:6px 0 0;color:var(--so)">מערכת הפעלה וירטואלית שרצה בדפדפן — שולחן עבודה בסגנון Windows/Linux, ומצב טלפון בסגנון אנדרואיד.</p><p style="margin:8px 0 0">פותח על ידי <b>Osmo Softwares</b><br><span class="mono">050-5788881</span></p></div>`}
+
+/* ---------- desktop, start menu, context menu ---------- */
+const DESK=['remote','web','term','files','notes','calc','paint','snake','piano','task','set','about'];
+function renderIcons(){const dn=node(HOME+'/Desktop');
+ $('#icons').innerHTML=DESK.map(k=>`<button class="di" data-app="${k}"><span class="ib">${ico(APPS[k].ic)}</span><span>${APPS[k].n}</span></button>`).join('')+
+  (dn&&dn.t==='d'?Object.keys(dn.c).map(k=>`<button class="di" data-f="${esc(k)}"><span class="ib">${ico(fIcon(k,dn.c[k]))}</span><span>${esc(k)}</span></button>`).join(''):'')}
+const actIcon=b=>{if(b.dataset.app)openApp(b.dataset.app);else openPath(HOME+'/Desktop/'+b.dataset.f)};
+$('#icons').addEventListener('click',e=>{const b=e.target.closest('.di');document.querySelectorAll('#icons .sel').forEach(x=>x.classList.remove('sel'));if(!b)return;if(isPh())return actIcon(b);b.classList.add('sel')});
+$('#icons').addEventListener('dblclick',e=>{const b=e.target.closest('.di');if(b&&!isPh())actIcon(b)});
+$('#icons').addEventListener('keydown',e=>{const b=e.target.closest('.di');if(b&&e.key==='Enter')actIcon(b)});
+function renderStart(q){q=(q||'').trim();$('#sapps').innerHTML=Object.keys(APPS).filter(k=>!APPS[k].hide&&(!q||APPS[k].n.includes(q)||k.includes(q.toLowerCase()))).map(k=>`<button class="di" data-app="${k}"><span class="ib">${ico(APPS[k].ic)}</span><span>${APPS[k].n}</span></button>`).join('')||'<div class="empty" style="grid-column:1/-1">לא נמצאו אפליקציות</div>'}
+function closeStart(){$('#start').classList.remove('on');$('#stb').classList.remove('on')}
+$('#stb').onclick=()=>{const on=!$('#start').classList.contains('on');$('#start').classList.toggle('on',on);$('#stb').classList.toggle('on',on);if(on){$('#sq').value='';renderStart();setTimeout(()=>$('#sq').focus(),30)}};
+$('#sq').addEventListener('input',e=>renderStart(e.target.value));
+$('#sq').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('#sapps .di');if(b)openApp(b.dataset.app)}if(e.key==='Escape')closeStart()});
+$('#sapps').addEventListener('click',e=>{const b=e.target.closest('.di');if(b)openApp(b.dataset.app)});
+$('#lockb').onclick=()=>{closeStart();lock()};$('#rbt').innerHTML=ico('pow');$('#rbt').onclick=()=>{closeStart();reboot()};
+$('#mbtn').onclick=()=>{S.mode=isPh()?'desktop':'phone';applySet();toast(isPh()?'מצב טלפון':'מצב מחשב')};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#start,#stb'))closeStart();if(!e.target.closest('#ctx'))$('#ctx').style.display='none'});
+$('#desk').addEventListener('contextmenu',e=>{e.preventDefault();const m=$('#ctx');
+ m.innerHTML=`<button data-c="nd">${ico('fold')} תיקייה חדשה</button><button data-c="nf">${ico('note')} מסמך טקסט חדש</button><button data-c="t">${ico('term')} פתח טרמינל כאן</button><button data-c="s">${ico('gear')} התאמה אישית</button>`;
+ Object.assign(m.style,{display:'block',left:Math.min(e.clientX,innerWidth-200)+'px',top:Math.min(e.clientY,innerHeight-200)+'px'})});
+$('#ctx').addEventListener('click',e=>{const c=e.target.closest('button')?.dataset.c;$('#ctx').style.display='none';const d=HOME+'/Desktop';
+ if(c==='nd')put(uniq(d,'תיקייה חדשה',''),D());if(c==='nf')put(uniq(d,'מסמך חדש','.txt'),F());if(c==='t')openApp('term',d);if(c==='s')openApp('set')});
+
+/* phone nav */
+function showRec(){const r=$('#rec'),ws=Object.values(W);r.classList.add('on');r.innerHTML=ws.length?ws.map(w=>`<div class="rc" data-w="${w.id}"><b>${ico(APPS[w.app].ic)}${esc(w.t)}</b><button class="btn d" data-x="${w.id}" aria-label="סגור">${ico('x')}</button></div>`).join('')+'<button class="btn" data-all="1" style="justify-self:center">סגור הכל</button>':'<div class="e">אין אפליקציות פתוחות</div>'}
+$('#rec').addEventListener('click',e=>{const x=e.target.closest('[data-x]'),a=e.target.closest('[data-all]'),c=e.target.closest('.rc');
+ if(x){closeWin(+x.dataset.x);return}if(a){Object.keys(W).forEach(k=>closeWin(+k));showRec();return}
+ if(c){$('#rec').classList.remove('on');focus(+c.dataset.w)}else $('#rec').classList.remove('on')});
+$('#nb').onclick=()=>{if($('#rec').classList.contains('on'))return $('#rec').classList.remove('on');const f=focused();if(f)closeWin(f.id)};
+$('#nh').onclick=()=>{$('#rec').classList.remove('on');Object.values(W).forEach(w=>{w.el.classList.add('mn');w.el.classList.remove('fo')});renderTasks()};
+$('#nr').onclick=()=>$('#rec').classList.contains('on')?$('#rec').classList.remove('on'):showRec();
+
+/* clocks, boot, lock */
+function clocks(){const d=new Date(),hm=d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}),dt=d.toLocaleDateString('he-IL');
+ $('#clk').innerHTML=`${hm}<br>${dt}`;$('#sclk').textContent=hm;$('#lt').textContent=hm;$('#ld').textContent=d.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'})}
+setInterval(clocks,1000);clocks();
+function lock(){const l=$('#lock');l.style.display='grid';requestAnimationFrame(()=>l.classList.remove('go'))}
+function unlock(){const l=$('#lock');if(l.classList.contains('go'))return;l.classList.add('go');setTimeout(()=>{l.style.display='none'},460)}
+$('#lock').addEventListener('click',unlock);
+let ty=null;$('#lock').addEventListener('pointerdown',e=>ty=e.clientY);$('#lock').addEventListener('pointerup',e=>{if(ty!==null&&ty-e.clientY>40)unlock();ty=null});
+addEventListener('keydown',e=>{if($('#lock').style.display!=='none'&&!$('#lock').classList.contains('go')){unlock();return}if(e.key==='Escape')closeStart();if(e.key==='Meta'&&!isPh())$('#stb').click()});
+function boot(){const b=$('#boot'),bp=$('#bp'),bm=$('#bm'),M=['טוען ליבה…','מאתחל מערכת קבצים…','מפעיל שירותים…','מוכן'];b.style.display='grid';$('#lock').style.display='grid';$('#lock').classList.remove('go');let i=0;
+ const st=()=>{bp.style.width=(i+1)/M.length*100+'%';bm.textContent=M[i];if(++i<M.length)setTimeout(st,380);else setTimeout(()=>{b.style.display='none'},350)};st()}
+function reboot(){Object.keys(W).forEach(k=>closeWin(+k));boot()}
+
+addEventListener('resize',()=>{applyMode()});
+renderIcons();applySet();renderTasks();boot();
+}
+</script>
+</body>
+</html>

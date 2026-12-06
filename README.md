@@ -1,0 +1,38 @@
+# Osmo OS
+
+מערכת הפעלה של **Osmo Softwares** שעובדת כולה תחת GitHub:
+
+| חלק | איפה רץ | מה זה |
+|---|---|---|
+| **Osmo OS (ממשק)** | GitHub Pages | שולחן עבודה בדפדפן: חלונות, טרמינל, קבצים, דפדפן, משחקים. מצב טלפון בסגנון אנדרואיד |
+| **מחשב מרוחק** | GitHub Codespaces | מחשב לינוקס אמיתי בענן עם Google Chrome, נפתח בכל דפדפן |
+
+## 1. הפעלת הממשק (GitHub Pages)
+
+1. ב-GitHub: **Settings → Pages**
+2. ב-Source לבחור **Deploy from a branch**, ענף `main`, תיקייה `/ (root)`, ואז **Save**
+3. אחרי דקה-שתיים הממשק זמין בכתובת `https://osmomusic.github.io/osmo-os/`
+
+## 2. המחשב המרוחק (GitHub Codespaces)
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/osmomusic/osmo-os?quickstart=1)
+
+1. לוחצים על הכפתור (או באפליקציה **מחשב מרוחק** בתוך Osmo OS)
+2. בפעם הראשונה ההתקנה לוקחת כמה דקות (Chrome וגופנים בעברית)
+3. בלשונית **Ports** פותחים את **Osmo OS Desktop** (פורט 6080). הסיסמה היא `osmo`
+4. Chrome נפתח לבד. קליק ימני על שולחן העבודה פותח את התפריט (Chrome, טרמינל)
+
+### כמה זה עולה
+חשבון GitHub חינמי כולל בכל חודש 120 שעות ליבה (כ-60 שעות על מכונה של 2 ליבות) ו-15GB אחסון.
+המחשב נכבה לבד אחרי זמן ללא שימוש, והקבצים בתיקיית הבית נשמרים עד שמוחקים את ה-Codespace.
+את המחשבים הפעילים מנהלים ב-https://github.com/codespaces
+
+## קבצים
+
+- `index.html`: ממשק Osmo OS
+- `.devcontainer/devcontainer.json`: הגדרת המחשב המרוחק (Ubuntu עם שולחן עבודה בדפדפן דרך noVNC)
+- `.devcontainer/setup.sh`: התקנת Google Chrome וגופנים בעברית (רץ פעם אחת)
+- `.devcontainer/start.sh`: פתיחת Chrome אוטומטית בכל הפעלה
+
+---
+פותח על ידי **Osmo Softwares** · 050-5788881

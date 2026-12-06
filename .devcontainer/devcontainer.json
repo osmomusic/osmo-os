@@ -1,0 +1,20 @@
+{
+  "name": "Osmo OS — Remote Desktop",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "hostRequirements": { "cpus": 2, "memory": "8gb" },
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "password": "osmo",
+      "webPort": "6080",
+      "vncPort": "5901"
+    }
+  },
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": { "label": "Osmo OS Desktop", "onAutoForward": "openBrowser" },
+    "5901": { "label": "VNC", "onAutoForward": "ignore" }
+  },
+  "containerEnv": { "TZ": "Asia/Jerusalem", "LANG": "he_IL.UTF-8" },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "bash .devcontainer/start.sh"
+}
