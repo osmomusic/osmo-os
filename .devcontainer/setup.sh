@@ -43,3 +43,6 @@ sudo chmod +x /usr/local/bin/osmo-install
 sudo apt-get install -y xterm >/dev/null || true
 mkdir -p ~/Desktop ~/Documents ~/Downloads ~/Music ~/Pictures
 echo ">> Osmo OS remote desktop is ready."
+
+# open Chrome now that it is installed
+bash "$(dirname "$0")/start.sh"
