@@ -32,6 +32,10 @@
     "8787": {
       "label": "Osmo Cloud Browser",
       "onAutoForward": "silent"
+    },
+    "9333": {
+      "label": "Chrome (internal)",
+      "onAutoForward": "ignore"
     }
   },
   "containerEnv": {

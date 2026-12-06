@@ -550,6 +550,7 @@ function cloudStatus(st,msg){CLOUD.state=st;CLOUD.msg=msg||'';CLOUD.views.forEac
 function cloudPill(e){const L={ok:['מחובר','var(--a2)'],wait:['מתחבר…','var(--wr)'],down:['כבוי','var(--dg)'],denied:['שייך לחיבור אחר','var(--dg)'],bad:['כתובת לא תקינה','var(--dg)'],off:['לא מוגדר','var(--mu)']}[CLOUD.state]||['',''];e.textContent=L[0];e.style.color=L[1]}
 function cloudConnect(){if(!cloudOn()||(CLOUD.ws&&CLOUD.ws.readyState<2))return;const x=CLOUD.url.replace(/^http/,'ws')+'/ws';
  let ws;try{ws=new WebSocket(x)}catch(e){return cloudStatus('bad')}CLOUD.ws=ws;ws.binaryType='arraybuffer';cloudStatus('wait');
+ clearTimeout(CLOUD.ct);CLOUD.ct=setTimeout(()=>{if(ws.readyState===0)try{ws.close()}catch(e){}},9000);
  ws.onopen=()=>ws.send(JSON.stringify({t:'auth',key:CLOUD.key}));
  ws.onmessage=ev=>{if(typeof ev.data!=='string'){const u8=new Uint8Array(ev.data),n=u8[1],fid=new TextDecoder().decode(u8.subarray(2,2+n)),v=CLOUD.views.get(fid);if(v&&v===CLOUD.active)v.frame(new Blob([u8.subarray(2+n)],{type:'image/jpeg'}));return}let m;try{m=JSON.parse(ev.data)}catch(e){return}cloudMsg(m)};
  ws.onclose=()=>{if(CLOUD.ws!==ws)return;CLOUD.ws=null;const was=CLOUD.state;cloudStatus(was==='denied'?'denied':'down');clearTimeout(CLOUD.rt);if(CLOUD.views.size&&was!=='denied')CLOUD.rt=setTimeout(cloudConnect,5000)}}
@@ -578,7 +579,7 @@ function CloudView(id,box,cb){
   st.innerHTML=s==='ok'||s==='wait'?`<div class="spin"></div><b>${s==='ok'?'טוען את הדף…':'מתחבר לדפדפן הענן…'}</b>`:
   s==='denied'?`<b>דפדפן הענן הזה מקושר ל-Osmo OS אחר</b><small>כדי לקשר אותו מחדש, הרץ בטרמינל של ה-Codespace: <span class="mono">rm ~/.osmo-cloud-key</span></small>`:
   `<b>דפדפן הענן כבוי</b><small>הדלק את ה-Codespace שלך ב-GitHub, ואחרי כדקה הדף ייטען כאן לבד.</small><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><a class="btn p" href="https://github.com/codespaces" target="_blank" rel="noopener" style="text-decoration:none">${ico('pow')} הדלק ב-GitHub</a><button class="btn" data-cretry="1">נסה שוב</button></div>`;
-  const r=st.querySelector('[data-cretry]');if(r)r.onclick=()=>cloudConnect()};
+  const r=st.querySelector('[data-cretry]');if(r)r.onclick=()=>{if(CLOUD.ws&&CLOUD.ws.readyState===0){const w=CLOUD.ws;CLOUD.ws=null;try{w.close()}catch(e){}}cloudConnect()}};
  v.load=u=>{v.url=u;v.got=v.got&&v.opened;if(!v.opened){v.opened=true;cloudSend({t:'open',id,url:u})}else cloudSend({t:'go',id,url:u});v.status()};
  v.reopen=()=>{if(v.opened&&v.url&&CLOUD.ws)CLOUD.ws.send(JSON.stringify({t:'open',id,url:v.url}))};
  v.activate=()=>{CLOUD.active=v;v.got=false;size(true);cloudSend({t:'show',id});clearTimeout(v.kick);v.kick=setTimeout(()=>{if(CLOUD.active===v&&!v.got&&v.opened)cloudSend({t:'show',id})},2500)};
