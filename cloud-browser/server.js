@@ -140,7 +140,7 @@ function onEvent(m) {
     case 'Page.screencastFrame': {
       cdpSend('Page.screencastFrameAck', { sessionId: p.sessionId }, m.sessionId).catch(() => {});
       const t = bySession.get(m.sessionId);
-      if (t && t === active && client) client.sendBinary(Buffer.concat([Buffer.from([0]), Buffer.from(p.data, 'base64')]));
+      if (t && t === active && client) { const idb = Buffer.from(t.id); client.sendBinary(Buffer.concat([Buffer.from([0, idb.length]), idb, Buffer.from(p.data, 'base64')])); }
       return;
     }
     case 'Page.domContentEventFired':
@@ -278,8 +278,15 @@ function wsAccept(req, socket) {
 function readKey() { try { return fs.readFileSync(KEYF, 'utf8').trim(); } catch (e) { return ''; } }
 
 function onClient(ws) {
-  let authed = false;
-  ws.onText = async (txt) => {
+  let authed = false, chain = Promise.resolve();
+  ws.onText = (txt) => {
+    let peek;
+    try { peek = JSON.parse(txt); } catch (e) { return; }
+    // input goes straight through; everything else runs strictly in order
+    if (authed && (peek.t === 'mouse' || peek.t === 'key' || peek.t === 'text')) return handle(txt);
+    chain = chain.then(() => handle(txt)).catch(() => {});
+  };
+  const handle = async (txt) => {
     let m;
     try { m = JSON.parse(txt); } catch (e) { return; }
     if (!authed) {

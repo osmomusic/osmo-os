@@ -549,9 +549,9 @@ function cloudSend(m){if(CLOUD.state==='ok'&&CLOUD.ws&&CLOUD.ws.readyState===1)C
 function cloudStatus(st,msg){CLOUD.state=st;CLOUD.msg=msg||'';CLOUD.views.forEach(v=>v.status());document.querySelectorAll('.cpill').forEach(e=>cloudPill(e))}
 function cloudPill(e){const L={ok:['מחובר','var(--a2)'],wait:['מתחבר…','var(--wr)'],down:['כבוי','var(--dg)'],denied:['שייך לחיבור אחר','var(--dg)'],bad:['כתובת לא תקינה','var(--dg)'],off:['לא מוגדר','var(--mu)']}[CLOUD.state]||['',''];e.textContent=L[0];e.style.color=L[1]}
 function cloudConnect(){if(!cloudOn()||(CLOUD.ws&&CLOUD.ws.readyState<2))return;const x=CLOUD.url.replace(/^http/,'ws')+'/ws';
- let ws;try{ws=new WebSocket(x)}catch(e){return cloudStatus('bad')}CLOUD.ws=ws;ws.binaryType='blob';cloudStatus('wait');
+ let ws;try{ws=new WebSocket(x)}catch(e){return cloudStatus('bad')}CLOUD.ws=ws;ws.binaryType='arraybuffer';cloudStatus('wait');
  ws.onopen=()=>ws.send(JSON.stringify({t:'auth',key:CLOUD.key}));
- ws.onmessage=ev=>{if(typeof ev.data!=='string'){const v=CLOUD.active;if(v)v.frame(ev.data.slice(1));return}let m;try{m=JSON.parse(ev.data)}catch(e){return}cloudMsg(m)};
+ ws.onmessage=ev=>{if(typeof ev.data!=='string'){const u8=new Uint8Array(ev.data),n=u8[1],fid=new TextDecoder().decode(u8.subarray(2,2+n)),v=CLOUD.views.get(fid);if(v&&v===CLOUD.active)v.frame(new Blob([u8.subarray(2+n)],{type:'image/jpeg'}));return}let m;try{m=JSON.parse(ev.data)}catch(e){return}cloudMsg(m)};
  ws.onclose=()=>{if(CLOUD.ws!==ws)return;CLOUD.ws=null;const was=CLOUD.state;cloudStatus(was==='denied'?'denied':'down');clearTimeout(CLOUD.rt);if(CLOUD.views.size&&was!=='denied')CLOUD.rt=setTimeout(cloudConnect,5000)}}
 function cloudMsg(m){
  if(m.t==='ok'){cloudStatus('ok');(m.tabs||[]).forEach(t=>{if(!CLOUD.views.has(t.id))CLOUD.ws.send(JSON.stringify({t:'close',id:t.id}))});
@@ -581,7 +581,7 @@ function CloudView(id,box,cb){
   const r=st.querySelector('[data-cretry]');if(r)r.onclick=()=>cloudConnect()};
  v.load=u=>{v.url=u;v.got=v.got&&v.opened;if(!v.opened){v.opened=true;cloudSend({t:'open',id,url:u})}else cloudSend({t:'go',id,url:u});v.status()};
  v.reopen=()=>{if(v.opened&&v.url&&CLOUD.ws)CLOUD.ws.send(JSON.stringify({t:'open',id,url:v.url}))};
- v.activate=()=>{CLOUD.active=v;size(true);cloudSend({t:'show',id})};
+ v.activate=()=>{CLOUD.active=v;v.got=false;size(true);cloudSend({t:'show',id});clearTimeout(v.kick);v.kick=setTimeout(()=>{if(CLOUD.active===v&&!v.got&&v.opened)cloudSend({t:'show',id})},2500)};
  v.info=(u,t)=>{if(/^https?:/.test(u)&&u!==v.seen){v.seen=u;v.url=u;cb.nav(u)}if(t&&!u.includes(t))cb.title(t)};
  v.gone=()=>{v.opened=false;cb.gone&&cb.gone()};
  v.show=on=>{el.classList.toggle('h',!on);if(on){v.activate();v.status()}};
