@@ -10,17 +10,26 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: build-windows
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: windows-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write   # needed only to publish the release
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Copy the Osmo OS interface into the app
         shell: bash
@@ -30,7 +39,7 @@ jobs:
 
       - name: Install
         working-directory: desktop
-        run: npm install --no-audit --no-fund
+        run: npm install --no-audit --no-fund --ignore-scripts=false
 
       - name: Build the Windows installer
         working-directory: desktop

@@ -41,6 +41,12 @@ done
 SH
 sudo chmod +x /usr/local/bin/osmo-install
 sudo apt-get install -y xterm >/dev/null || true
+# osmo-cloud: start the cloud browser, or "osmo-cloud relink" to link a different Osmo OS
+sudo tee /usr/local/bin/osmo-cloud >/dev/null <<SH
+#!/usr/bin/env bash
+exec bash "$(cd "$(dirname "$0")" && pwd)/cloud.sh" "\$@"
+SH
+sudo chmod +x /usr/local/bin/osmo-cloud
 mkdir -p ~/Desktop ~/Documents ~/Downloads ~/Music ~/Pictures
 echo ">> Osmo OS remote desktop is ready."
 
