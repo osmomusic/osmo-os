@@ -122,6 +122,7 @@ a.btn{color:var(--tx)}a.btn.p{color:#0b1030}
 .ai form button:hover{background:rgba(255,255,255,.1)}
 .ai .mic.on{color:var(--dg)}
 @media (max-width:1180px){#wgr{display:none}#icons{inset-inline-start:390px}}
+@media (max-width:700px){.dsearch{display:none!important}#tbar{inset:auto 10px 10px 10px;gap:6px;padding:0 8px}#tray button{width:38px;height:38px}#dset{display:none!important}.dk{width:42px!important;height:42px!important;border-radius:13px}.dk svg.i{width:22px;height:22px}#wgl{top:52px;width:calc(100% - 48px)}.wclock .t{font-size:60px}#top{gap:10px;left:14px}}
 @media (max-width:980px){.dsearch{width:150px}#tasks{gap:8px;justify-content:flex-start}.dk{width:46px;height:46px}#tray .dsep,#asst{display:none}}
 @media (max-width:860px){.wcol{width:300px}#wgl .wcard:not(.wclock){display:none}}
 </style>
@@ -199,7 +200,7 @@ a.btn{color:var(--tx)}a.btn.p{color:#0b1030}
   <button id="stb" title="כל האפליקציות" aria-label="כל האפליקציות"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM15 4h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM5 14h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zM15 14h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1z"/></svg></button>
   <label class="dsearch"><svg class="i" viewBox="0 0 24 24"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"/></svg><input id="dq" placeholder="חפש הכל…" autocomplete="off" aria-label="חיפוש"></label>
   <div id="tasks"></div>
-  <div id="tray"><button id="asst" title="Osmo Assistant" aria-label="עוזר"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 11v2"/></svg></button><span class="dsep"></span><button id="mbtn" title="מצב טלפון / מחשב" aria-label="החלף מצב"></button><button id="dset" title="הגדרות" aria-label="הגדרות"></button><span class="dsep"></span><button id="pwr" title="נעילה" aria-label="נעילה"></button></div>
+  <div id="tray"><button id="asst" title="Osmo Assistant" aria-label="עוזר"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 11v2"/></svg></button><span class="dsep"></span><button id="dset" title="הגדרות" aria-label="הגדרות"></button><span class="dsep"></span><button id="pwr" title="נעילה" aria-label="נעילה"></button></div>
 </div>
 <div id="start"><div class="sh"><input id="sq" placeholder="חפש אפליקציה…" autocomplete="off"></div><div id="sapps"></div>
   <div class="sf"><div class="us"><span class="av">RO</span>Rafi</div><div style="display:flex;gap:4px"><button class="btn" id="lockb">נעילה</button><button class="btn" id="rbt" title="הפעלה מחדש"></button></div></div></div>
@@ -478,8 +479,8 @@ function applySet(){const w=WALL[S.wall]||WALL[0],d=$('#desk');
  document.documentElement.style.setProperty('--ac',ACC[S.acc]||ACC[0]);
  $('#wgl').hidden=$('#wgr').hidden=!S.widgets;$('#icons').classList.toggle('off',S.widgets&&!S.icons);$('#icons').style.insetInlineStart=S.widgets?'':'24px';
  LS.set('osmo-os-set',S);applyMode()}
-function isPh(){return S.mode==='phone'||(S.mode==='auto'&&innerWidth<700)}
-function applyMode(){const ph=isPh();document.body.classList.toggle('ph',ph);$('#mbtn').innerHTML=ico(ph?'pc':'phone');if(!ph)$('#rec').classList.remove('on')}
+function isPh(){return false}
+function applyMode(){document.body.classList.remove('ph');$('#rec').classList.remove('on')}
 
 /* ---------- window manager ---------- */
 let Z=100,WID=0;const W={};
@@ -959,7 +960,6 @@ function setApp(o){
   <div><h3>שולחן העבודה</h3><div class="sw" style="gap:6px"><button class="btn ${S.widgets?'p':''}" style="width:auto;height:auto" data-t="widgets">וידג'טים</button><button class="btn ${S.icons?'p':''}" style="width:auto;height:auto" data-t="icons">סמלים בשולחן העבודה</button></div></div>
   <div><h3>מזג אוויר</h3><form class="wxf" style="display:flex;gap:8px;flex-wrap:wrap"><input placeholder="עיר" value="${esc(WX.city)}" aria-label="עיר למזג האוויר" style="flex:1;min-width:160px"><button class="btn p">עדכן</button></form></div>
   <div><h3>צבע הדגשה</h3><div class="sw">${ACC.map((c,i)=>`<button class="cl ${S.acc===i?'on':''}" data-a="${i}" aria-label="צבע ${i+1}" style="background:${c}"></button>`).join('')}</div></div>
-  <div><h3>מצב תצוגה</h3><div class="sw" style="gap:6px">${[['auto','אוטומטי'],['desktop','מחשב'],['phone','טלפון (אנדרואיד)']].map(([k,n])=>`<button class="btn ${S.mode===k?'p':''}" style="width:auto;height:auto" data-m="${k}">${n}</button>`).join('')}</div></div>
   <div><h3>מערכת קבצים</h3><p style="margin:0 0 8px;color:var(--so);font-size:14px">הקבצים נשמרים בדפדפן הזה בלבד. איפוס מחזיר את מערכת הקבצים למצב ההתחלתי.</p><button class="btn d" data-r="1">אפס מערכת קבצים</button></div></div>`};
  r();o.bd.addEventListener('submit',e=>{if(!e.target.closest('.wxf'))return;e.preventDefault();wxCity(e.target.querySelector('input').value)});
  o.bd.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('.wxf'))return;const d=b.dataset;
@@ -986,7 +986,7 @@ $('#sq').addEventListener('input',e=>renderStart(e.target.value));
 $('#sq').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('#sapps .di');if(b)openApp(b.dataset.app)}if(e.key==='Escape')closeStart()});
 $('#sapps').addEventListener('click',e=>{const b=e.target.closest('.di');if(b)openApp(b.dataset.app)});
 $('#lockb').onclick=()=>{closeStart();lock()};$('#rbt').innerHTML=ico('pow');$('#rbt').onclick=()=>{closeStart();reboot()};
-$('#mbtn').onclick=()=>{S.mode=isPh()?'desktop':'phone';applySet();toast(isPh()?'מצב טלפון':'מצב מחשב')};
+
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#start,#stb,.dsearch'))closeStart();if(!e.target.closest('#npanel,#bell'))$('#npanel').classList.remove('on');if(!e.target.closest('#ctx'))$('#ctx').style.display='none'});
 $('#desk').addEventListener('contextmenu',e=>{e.preventDefault();const m=$('#ctx');
  m.innerHTML=`<button data-c="nd">${ico('fold')} תיקייה חדשה</button><button data-c="nf">${ico('note')} מסמך טקסט חדש</button><button data-c="t">${ico('term')} פתח טרמינל כאן</button><button data-c="s">${ico('gear')} התאמה אישית</button>`;
