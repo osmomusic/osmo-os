@@ -146,6 +146,7 @@ a.btn{color:var(--tx)}a.btn.p{color:#0b1030}
 .win.fo{border-color:var(--ls);box-shadow:0 0 0 1px rgba(167,139,250,.25),0 28px 80px rgba(4,6,30,.7),inset 0 1px 0 rgba(255,255,255,.14)}
 .win.mx{left:12px!important;top:56px!important;width:calc(100% - 24px)!important;height:calc(100% - 56px - 100px)!important}
 .win.mn{display:none}
+.win:fullscreen{left:0!important;top:0!important;width:100vw!important;height:100vh!important;border-radius:0;border:0}
 @keyframes pop{from{transform:scale(.96);opacity:0}}
 .tb{height:42px;flex:none;display:flex;align-items:center;justify-content:space-between;padding-inline:14px 6px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border-bottom:1px solid var(--line);cursor:grab;touch-action:none}
 .tb .ti{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden}
@@ -568,6 +569,7 @@ function openApp(id,arg){
  el.querySelector('.wb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.a;if(k==='x')closeWin(wid);else if(k==='min'){el.classList.add('mn');el.classList.remove('fo');renderTasks()}else el.classList.toggle('mx')});
  drag(el.querySelector('.tb'),el,'m');drag(el.querySelector('.rs'),el,'r');
  el.querySelector('.tb').addEventListener('dblclick',e=>{if(!e.target.closest('button'))el.classList.toggle('mx')});
+ if(a.max)el.classList.add('mx');
  a.run(o,arg);focus(wid);return o}
 function drag(h,el,mode){h.addEventListener('pointerdown',e=>{
  if(e.target.closest('button')||isPh()||(mode==='m'&&el.classList.contains('mx')))return;
@@ -589,7 +591,7 @@ const onKey=(o,f)=>{const h=e=>{if(o.el.classList.contains('fo'))f(e)};addEventL
 
 /* ---------- apps ---------- */
 const APPS={
-web:{n:'דפדפן',ic:'globe',w:900,h:600,run:browserApp},
+web:{n:'דפדפן',ic:'globe',w:900,h:600,max:1,run:browserApp},
 remote:{n:"מחשב מרוחק",ic:"pc",w:600,h:600,one:1,run:remoteApp},
 term:{n:'טרמינל',ic:'term',w:680,h:420,run:termApp},
 files:{n:'קבצים',ic:'fold',w:640,h:430,run:filesApp},
@@ -838,7 +840,7 @@ const BM0=[['Google','https://www.google.com'],['YouTube','https://www.youtube.c
 let BM=LS.get('osmo-bm',null)||BM0,BH=LS.get('osmo-bh',[]);
 function browserApp(o,arg){
  const tabs=[];let cur=0;
- o.bd.innerHTML=`<div class="br"><div class="btabs"></div><div class="bnav"><button data-k="b" aria-label="אחורה">${ico('fwd')}</button><button data-k="f" aria-label="קדימה">${ico('back')}</button><button data-k="r" aria-label="רענן">${ico('rel')}</button><button data-k="h" aria-label="דף הבית">${ico('home')}</button><form><input class="url mono" dir="ltr" spellcheck="false" autocomplete="off" aria-label="כתובת או חיפוש"></form><button data-k="s" class="st" aria-label="הוסף למועדפים">${ico('star')}</button></div><div class="bmb"></div><div class="bpg"></div></div>`;
+ o.bd.innerHTML=`<div class="br"><div class="btabs"></div><div class="bnav"><button data-k="b" aria-label="אחורה">${ico('fwd')}</button><button data-k="f" aria-label="קדימה">${ico('back')}</button><button data-k="r" aria-label="רענן">${ico('rel')}</button><button data-k="h" aria-label="דף הבית">${ico('home')}</button><form><input class="url mono" dir="ltr" spellcheck="false" autocomplete="off" aria-label="כתובת או חיפוש"></form><button data-k="fs" aria-label="מסך מלא" title="מסך מלא (F11)"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button data-k="s" class="st" aria-label="הוסף למועדפים">${ico('star')}</button></div><div class="bmb"></div><div class="bpg"></div></div>`;
  const q=s=>o.bd.querySelector(s),url=q('.url'),box=q('.bpg');box.innerHTML='<div class="bin"></div>';const pg=box.querySelector('.bin');
  o.newTab=u=>newTab(u);
  const stamp=()=>new Date().toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'});
@@ -898,6 +900,7 @@ function browserApp(o,arg){
  url.addEventListener('focus',()=>url.select());
  q('.bnav').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.k;const t=T();
   if(k==='b'&&t.i>0){t.i--;render()}if(k==='f'&&t.i<t.h.length-1){t.i++;render()}if(k==='r'){if(NATIVE&&t.wv&&/^https?:/.test(U()))t.wv.reload();else if(cloudOn()&&t.cv&&/^https?:/.test(U()))t.cv.cmd('reload');else render()}if(k==='h')go('osmo://home');
+  if(k==='fs'){const el=o.el;try{document.fullscreenElement?document.exitFullscreen():el.requestFullscreen()}catch(e){el.classList.add('mx')}}
   if(k==='s'){const u=U();const j=BM.findIndex(b=>b[1]===u);if(j>=0){BM.splice(j,1);toast('הוסר מהמועדפים')}else{BM.push([titleOf(u),u]);toast('נוסף למועדפים')}saveB();bmR();render()}});
  q('.btabs').addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c){e.stopPropagation();return closeTab(+c.dataset.c)}if(e.target.closest('[data-n]'))return newTab();const t=e.target.closest('[data-t]');if(t){cur=+t.dataset.t;render()}});
  q('.btabs').addEventListener('auxclick',e=>{const t=e.target.closest('[data-t]');if(t&&e.button===1)closeTab(+t.dataset.t)});
