@@ -22,6 +22,7 @@ input,select,textarea{font:16px var(--he);color:var(--tx);background:var(--bg2);
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .mono{font-family:var(--mo);direction:ltr;unicode-bidi:isolate}
 .btn{border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;gap:8px}
+a.btn{color:var(--tx)}a.btn.p{color:#04121a}
 .btn:hover{border-color:var(--ls);background:rgba(34,211,238,.06)}
 .btn.p{background:var(--ac);color:#04121a;border-color:transparent;font-weight:700}
 .btn.p:hover{box-shadow:0 0 0 1px rgba(34,211,238,.35),0 0 24px rgba(34,211,238,.25)}
@@ -233,6 +234,13 @@ body.ph .wb button[data-a=min],body.ph .wb button[data-a=max],body.ph .rs{displa
 .bpage .r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--sfs)}
 .bpage .r a,.bpage .r button.lk{color:var(--ac);text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bpage pre{white-space:pre-wrap;font:14px/1.6 var(--mo);background:#03060a;border:1px solid var(--line);border-radius:10px;padding:14px;margin:0}
+.bpg{position:relative}
+.frw{position:absolute;inset:0;display:flex;flex-direction:column}
+.frw iframe{flex:1;width:100%;border:0;background:#fff}
+.frb{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:6px 12px;font-size:12.5px;color:var(--mu);background:var(--sfs);border-top:1px solid var(--line)}
+.frb a{color:var(--ac);white-space:nowrap}
+.rmt{position:absolute;inset:0;display:flex;flex-direction:column}
+.rmt iframe{flex:1;border:0;background:#000}
 .ext{max-width:560px;margin:8vh auto;padding:28px;text-align:center;display:grid;gap:14px;justify-items:center;background:var(--sfs);border:1px solid var(--line);border-radius:16px}
 .ext .fav{width:64px;height:64px;border-radius:18px;font-size:28px}
 .ext a.btn{text-decoration:none}
@@ -333,7 +341,7 @@ const onKey=(o,f)=>{const h=e=>{if(o.el.classList.contains('fo'))f(e)};addEventL
 /* ---------- apps ---------- */
 const APPS={
 web:{n:'דפדפן',ic:'globe',w:900,h:600,run:browserApp},
-remote:{n:'מחשב מרוחק',ic:'pc',w:560,h:560,one:1,run:remoteApp},
+remote:{n:"מחשב מרוחק",ic:"pc",w:600,h:600,one:1,run:remoteApp},
 term:{n:'טרמינל',ic:'term',w:680,h:420,run:termApp},
 files:{n:'קבצים',ic:'fold',w:640,h:430,run:filesApp},
 notes:{n:'פנקס',ic:'note',w:560,h:420,run:notesApp},
@@ -490,6 +498,7 @@ function pianoApp(o){
  onKey(o,e=>{if(e.repeat||e.target.tagName==='SELECT')return;const m=km(e);if(m)try{on(m)}catch(x){}});
  const ku=e=>{const m=km(e);if(m)off(m)};addEventListener('keyup',ku);o.off.push(()=>{removeEventListener('keyup',ku);Object.keys(live).forEach(off)})}
 
+const CAN_FRAME=/\.github\.io$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||location.protocol==='file:';
 const BM0=[['Google','https://www.google.com'],['YouTube','https://www.youtube.com'],['Beatport · Osmo Music','https://www.beatport.com/label/osmo-music/110720'],['SoundCloud','https://soundcloud.com'],['Gmail','https://mail.google.com'],['ynet','https://www.ynet.co.il'],['Reversal Agency','https://reversalagency.com/artists/rafael-osmo'],['GitHub','https://github.com/osmomusic']];
 let BM=LS.get('osmo-bm',null)||BM0,BH=LS.get('osmo-bh',[]);
 function browserApp(o,arg){
@@ -516,7 +525,9 @@ function browserApp(o,arg){
    if(n.t==='d'){pg.innerHTML=`<div class="bpage"><h3 class="mono">Index of ${esc(p)}</h3>${p!=='/'?`<div class="r"><button class="lk" data-go="file://${esc(split(p)[0])}">../</button></div>`:''}${Object.keys(n.c).map(k=>`<div class="r"><button class="lk" data-go="file://${esc((p==='/'?'':p)+'/'+k)}">${esc(k)}${n.c[k].t==='d'?'/':''}</button></div>`).join('')}</div>`;return}
    pg.innerHTML=/^data:image\//.test(n.d)?`<div class="iv"><img alt="${esc(split(p)[1])}"></div>`:`<div class="bpage"><h3>${esc(split(p)[1])}</h3><pre></pre></div>`;
    if(/^data:image\//.test(n.d))pg.querySelector('img').src=n.d;else pg.querySelector('pre').textContent=n.d;return}
-  pg.innerHTML=`<div class="ext">${fav(u)}<h3 style="margin:0;font:700 22px var(--hd)">${esc(titleOf(u))}</h3><span class="mono" style="color:var(--so);word-break:break-all">${esc(u)}</span><a class="btn p" target="_blank" rel="noopener noreferrer">${ico('ext')} פתח את האתר</a><small>אתרים חיצוניים נפתחים בכרטיסייה רגילה של הדפדפן שלך — אתרים כמו גוגל ויוטיוב חוסמים הצגה בתוך אפליקציה אחרת. דפי osmo:// וקבצי המערכת נפתחים כאן.</small></div>`;
+  if(CAN_FRAME){pg.innerHTML=`<div class="frw"><iframe referrerpolicy="no-referrer-when-downgrade" allow="autoplay; fullscreen; clipboard-write; encrypted-media; picture-in-picture" title="${esc(titleOf(u))}"></iframe><div class="frb"><span>האתר לא נטען? חלק מהאתרים חוסמים הצגה בתוך מערכת אחרת.</span><a target="_blank" rel="noopener noreferrer">פתח בחוץ</a></div></div>`;
+   const gq=u.match(/^https:\/\/www\.google\.com\/search\?q=(.*)$/);pg.querySelector('iframe').src=gq?'https://www.google.com/search?igu=1&q='+gq[1]:/^https:\/\/www\.google\.com\/?$/.test(u)?'https://www.google.com/?igu=1':u;pg.querySelector('.frb a').href=u;return}
+  pg.innerHTML=`<div class="ext">${fav(u)}<h3 style="margin:0;font:700 22px var(--hd)">${esc(titleOf(u))}</h3><span class="mono" style="color:var(--so);word-break:break-all">${esc(u)}</span><a class="btn p" target="_blank" rel="noopener noreferrer">${ico('ext')} פתח את האתר</a><small>בגרסה הזו אתרים חיצוניים נפתחים בכרטיסייה רגילה. בגרסת GitHub Pages של Osmo OS (osmomusic.github.io/osmo-os) הם נטענים בתוך החלון, ולגלישה מלאה ב-Chrome אמיתי יש את אפליקציית "מחשב מרוחק".</small></div>`;
   pg.querySelector('a').href=u}
  function go(raw,push=true){const u=fix(raw),t=T();if(push){t.h=t.h.slice(0,t.i+1);if(t.h[t.i]!==u){t.h.push(u);t.i++}}
   if(/^https?:/.test(u)){BH.unshift({u,t:new Date().toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'})});saveB()}render()}
@@ -541,17 +552,23 @@ function browserApp(o,arg){
 
 const REPO='osmomusic/osmo-os';
 function remoteApp(o){
- o.bd.innerHTML=`<div class="ab" style="text-align:start;justify-items:stretch;gap:14px">
-  <div style="display:flex;gap:14px;align-items:center"><span class="di" style="width:auto;height:auto;padding:0"><span class="ib" style="width:56px;height:56px">${ico('pc')}</span></span><div><h2 style="font-size:24px">Osmo OS מרוחק</h2><span class="live">רץ על GitHub Codespaces</span></div></div>
-  <p style="margin:0;color:var(--so)">מחשב לינוקס אמיתי בענן של GitHub, עם Google Chrome מותקן. נפתח בכל דפדפן — במחשב או בטלפון.</p>
-  <a class="btn p" style="justify-content:center;text-decoration:none" target="_blank" rel="noopener" href="https://codespaces.new/${REPO}?quickstart=1">${ico('pow')} הפעל את המחשב המרוחק</a>
-  <a class="btn" style="justify-content:center;text-decoration:none" target="_blank" rel="noopener" href="https://github.com/codespaces">${ico('gear')} ניהול מחשבים פעילים</a>
-  <div style="display:grid;gap:6px;font-size:14px;color:var(--so)">
-   <div>1. לוחצים "הפעל" ונכנסים עם חשבון GitHub.</div>
-   <div>2. בהפעלה הראשונה ההתקנה לוקחת כמה דקות (Chrome, גופנים בעברית).</div>
-   <div>3. בלשונית Ports פותחים את <b class="mono">Osmo OS Desktop</b> (פורט <span class="mono">6080</span>) ומתחברים עם הסיסמה <b class="mono">osmo</b>.</div>
-   <div>4. Chrome נפתח לבד. קליק ימני על שולחן העבודה פותח את התפריט.</div></div>
-  <small style="color:var(--mu)">חשבון GitHub חינמי כולל 120 שעות ליבה בחודש (כ-60 שעות על מכונה של 2 ליבות). המחשב נכבה לבד כשלא משתמשים בו, והקבצים נשמרים.</small></div>`}
+ const fixR=v=>{v=v.trim();if(!v)return '';if(!/^https?:\/\//.test(v))v='https://'+v;try{const x=new URL(v);if(!/vnc(_lite)?\.html$/.test(x.pathname))x.pathname=x.pathname.replace(/\/?$/,'/vnc.html');if(!x.searchParams.has('autoconnect')){x.searchParams.set('autoconnect','1');x.searchParams.set('resize','remote')}return x.toString()}catch(e){return ''}};
+ const home=()=>{o.title('מחשב מרוחק');o.bd.innerHTML=`<div class="ab" style="text-align:start;justify-items:stretch;gap:14px">
+  <div style="display:flex;gap:14px;align-items:center"><span class="di" style="width:auto;height:auto;padding:0"><span class="ib" style="width:56px;height:56px">${ico('pc')}</span></span><div><h2 style="font-size:24px">Osmo OS מרוחק</h2><span class="live">GitHub Codespaces</span></div></div>
+  <p style="margin:0;color:var(--so)">מחשב לינוקס אמיתי בענן של GitHub, עם Google Chrome. ${CAN_FRAME?'נפתח כאן, בתוך חלון של Osmo OS.':'בגרסת GitHub Pages של Osmo OS הוא נפתח בתוך חלון במערכת; כאן הוא נפתח בכרטיסייה נפרדת.'}</p>
+  <a class="btn" style="justify-content:center;text-decoration:none" target="_blank" rel="noopener" href="https://codespaces.new/${REPO}?quickstart=1">${ico('pow')} שלב 1: הפעל את המחשב ב-GitHub</a>
+  <form class="rf" style="display:grid;gap:8px"><label for="ru" style="font-size:14px;color:var(--so)">שלב 2: הדבק את כתובת שולחן העבודה (פורט 6080)</label><div style="display:flex;gap:8px"><input id="ru" class="mono" dir="ltr" placeholder="https://xxxx-6080.app.github.dev" style="flex:1"><button class="btn p">${ico('pc')} התחבר</button></div></form>
+  <details style="font-size:14px;color:var(--so)"><summary style="cursor:pointer">איפה מוצאים את הכתובת?</summary><div style="display:grid;gap:6px;margin-top:8px">
+   <div>1. ב-Codespace שנפתח, לשונית <b>Ports</b> למטה.</div>
+   <div>2. קליק ימני על <b class="mono">Osmo OS Desktop (6080)</b> ← <b>Port Visibility</b> ← <b>Public</b> (כדי שייפתח בתוך Osmo OS).</div>
+   <div>3. קליק ימני שוב ← <b>Copy Local Address</b>, ולהדביק כאן. הסיסמה: <b class="mono">osmo</b>.</div>
+   <div style="color:var(--wr)">פורט ציבורי פתוח לכל מי שיש לו את הכתובת, עם הסיסמה בלבד. החזר אותו ל-Private כשסיימת.</div></div></details>
+  <small style="color:var(--mu)">חשבון חינמי: 120 שעות ליבה בחודש (כ-60 שעות על 2 ליבות). המחשב נכבה לבד כשלא משתמשים בו, והקבצים נשמרים.</small></div>`;
+  const ru=o.bd.querySelector('#ru');ru.value=LS.get('osmo-remote-url','');
+  o.bd.querySelector('.rf').addEventListener('submit',e=>{e.preventDefault();const u=fixR(ru.value);if(!u)return toast('הכתובת לא תקינה');LS.set('osmo-remote-url',ru.value.trim());CAN_FRAME?connect(u):(o.bd.querySelector('.rf').insertAdjacentHTML('beforeend',`<a class="btn p" style="justify-content:center;text-decoration:none" target="_blank" rel="noopener" href="${esc(u)}">${ico('ext')} פתח את שולחן העבודה</a>`))})};
+ const connect=u=>{o.title('מחשב מרוחק — מחובר');o.el.classList.add('mx');o.bd.innerHTML=`<div class="rmt"><div class="tool" style="justify-content:space-between"><span class="live">מחובר</span><span style="display:flex;gap:6px"><a class="btn" target="_blank" rel="noopener" style="text-decoration:none">${ico('ext')} פתח בחוץ</a><button class="btn d" data-k="dc">התנתק</button></span></div><iframe allow="clipboard-read; clipboard-write; fullscreen" title="שולחן עבודה מרוחק"></iframe></div>`;
+  o.bd.querySelector('iframe').src=u;o.bd.querySelector('.rmt a').href=u;o.bd.querySelector('[data-k=dc]').onclick=()=>{o.el.classList.remove('mx');home()}};
+ home()}
 
 const T0=Date.now();const upt=()=>{const s=(Date.now()-T0)/1000|0;return `${s/3600|0}h ${(s%3600)/60|0}m ${s%60}s`};
 function taskApp(o){
