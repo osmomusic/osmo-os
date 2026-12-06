@@ -20,7 +20,7 @@ fs.mkdirSync(DL, { recursive: true });
 const log = (...a) => console.log(new Date().toISOString(), ...a);
 
 /* ---------------- Chrome over the DevTools protocol ---------------- */
-let cdp = null, cdpReady = null, cmdId = 0, UA = '', ready = false, creating = 0, popN = 0;
+let chromeProc = null, cdp = null, cdpReady = null, cmdId = 0, UA = '', ready = false, creating = 0, popN = 0;
 const waiters = new Map();
 const tabs = new Map();      // client tab id -> tab
 const bySession = new Map();
@@ -37,15 +37,22 @@ function cdpSend(method, params = {}, sessionId) {
   });
 }
 
+const PROFILE = path.join(HOME, '.osmo-chrome');
+
 async function startChrome() {
   if (!CHROME) throw new Error('Google Chrome is not installed');
+  // a Chrome left over from an earlier run would hand its old tabs to us: close it first
+  try { require('child_process').spawnSync('pkill', ['-f', `--user-data-dir=${PROFILE}`]); } catch (e) {}
+  await new Promise((r) => setTimeout(r, 700));
+  try { fs.rmSync(path.join(PROFILE, 'SingletonLock'), { force: true }); } catch (e) {}
   const proc = spawn(CHROME, [
     '--headless=new', `--remote-debugging-port=${CDP_PORT}`, '--remote-allow-origins=*',
     '--no-sandbox', '--disable-dev-shm-usage', '--no-first-run', '--no-default-browser-check',
-    `--user-data-dir=${path.join(HOME, '.osmo-chrome')}`, '--window-size=1280,800', '--lang=he-IL',
+    `--user-data-dir=${PROFILE}`, '--window-size=1280,800', '--lang=he-IL',
     '--autoplay-policy=no-user-gesture-required', 'about:blank'
   ], { stdio: 'ignore' });
-  proc.on('exit', (code) => { log('chrome exited', code); cdp = null; cdpReady = null; resetTabs(); });
+  chromeProc = proc;
+  proc.on('exit', (code) => { log('chrome exited', code); if (chromeProc !== proc) return; chromeProc = null; if (cdp) try { cdp.close(); } catch (e) {} cdp = null; cdpReady = null; resetTabs(); });
   for (let i = 0; i < 150; i++) {
     try {
       const j = await (await fetch(`http://127.0.0.1:${CDP_PORT}/json/version`)).json();
@@ -354,4 +361,5 @@ server.on('upgrade', (req, socket) => {
   const ws = wsAccept(req, socket);
   if (ws) onClient(ws);
 });
+for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { try { chromeProc && chromeProc.kill(); } catch (e) {} process.exit(0); });
 server.listen(PORT, '0.0.0.0', () => log(`Osmo Cloud Browser listening on port ${PORT}${readKey() ? ' (linked)' : ' (waiting for the first Osmo OS to link)'}`));
