@@ -381,14 +381,21 @@ grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',clock:'M12 22a10 10 0 
 ext:'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'
 };
 const ico=k=>`<svg class="i" viewBox="0 0 24 24"><path d="${P[k]||P.note}"/></svg>`;
-const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* Secure session: nothing is written to the device. Everything lives in memory and is gone when the window closes.
+   The only exception, if the user leaves it on, is the cloud-browser link (address + key) that keeps strangers out of it. */
+const MEM=new Map(),KEEP=['osmo-cloud-url','osmo-cloud-key'];
+let KEEPCLOUD=(()=>{try{return localStorage.getItem('osmo-keep-cloud')!=='0'}catch(e){return true}})();
+try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&/^osmo-/.test(k)&&k!=='osmo-keep-cloud'&&!(KEEPCLOUD&&KEEP.includes(k)))localStorage.removeItem(k)}sessionStorage.clear()}catch(e){}
+const LS={get(k,d){if(KEEPCLOUD&&KEEP.includes(k)){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}return MEM.has(k)?JSON.parse(MEM.get(k)):d},
+ set(k,v){if(KEEPCLOUD&&KEEP.includes(k)){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}return}MEM.set(k,JSON.stringify(v))}};
+function setKeepCloud(on){KEEPCLOUD=on;try{localStorage.setItem('osmo-keep-cloud',on?'1':'0');if(on){localStorage.setItem('osmo-cloud-url',JSON.stringify(CLOUD.url));localStorage.setItem('osmo-cloud-key',JSON.stringify(CLOUD.key))}else KEEP.forEach(k=>localStorage.removeItem(k))}catch(e){}}
 function toast(m){try{NOTI.push({m:String(m),t:new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})});if(NOTI.length>30)NOTI.shift();topRender()}catch(e){}const t=document.createElement('div');t.className='ts';t.textContent=m;$('#toast').appendChild(t);setTimeout(()=>t.remove(),2600)}
 
 /* ---------- virtual file system ---------- */
 const HOME='/home/rafi';
 const D=c=>({t:'d',c:c||{}}),F=d=>({t:'f',d:d||''});
 const freshFS=()=>D({bin:D(),etc:D({hostname:F('osmo'),'os-release':F('NAME="Osmo OS"\nVERSION="1.0"\nVENDOR="Osmo Softwares"')}),tmp:D(),
- home:D({rafi:D({Desktop:D({'ברוכים הבאים.txt':F('ברוך הבא ל-Osmo OS!\n\nזו מערכת הפעלה וירטואלית שרצה בדפדפן.\nפתח את הטרמינל והקלד help כדי לראות את הפקודות.\nהקבצים שלך נשמרים בדפדפן הזה.')}),
+ home:D({rafi:D({Desktop:D({'ברוכים הבאים.txt':F('ברוך הבא ל-Osmo OS!\n\nזו מערכת הפעלה וירטואלית שרצה בדפדפן, במצב מאובטח: שום דבר לא נשמר. כשסוגרים או מרעננים את החלון, כל הקבצים וההגדרות נמחקים.\nפתח את הטרמינל והקלד help כדי לראות את הפקודות.\n')}),
  Documents:D({'רעיונות לטראקים.txt':F('Undertone 2 — מלודיה ראשית בסולם A מינור\nBPM 124\nלנסות באס ארפ מ-DUALCORE')}),Music:D(),Pictures:D(),Downloads:D()})})});
 let FS=LS.get('osmo-os-fs',null)||freshFS();
 const save=()=>LS.set('osmo-os-fs',FS);
@@ -784,7 +791,7 @@ function browserApp(o,arg){
  o.onfocus=()=>{const t=T();if(t&&t.cv&&!t.cv.el.classList.contains('h'))t.cv.activate()};
  o.off.push(()=>tabs.forEach(t=>t.cv&&t.cv.remove()));
  function showWv(t,u){pg.style.visibility='hidden';pg.innerHTML='';
-  if(!t.wv){const w=document.createElement('webview');w.className='wv';w.setAttribute('partition','persist:osmo');w.setAttribute('allowpopups','');t.own=true;t.wvUrl=u;w.setAttribute('src',u);
+  if(!t.wv){const w=document.createElement('webview');w.className='wv';w.setAttribute('partition','osmo');w.setAttribute('allowpopups','');t.own=true;t.wvUrl=u;w.setAttribute('src',u);
    w.addEventListener('did-navigate',ev=>navd(t,ev.url));w.addEventListener('did-navigate-in-page',ev=>{if(ev.isMainFrame)navd(t,ev.url)});
    w.addEventListener('page-title-updated',ev=>{t.title=ev.title;if(t===T())o.title('דפדפן — '+ev.title);tabsR()});
    box.appendChild(w);t.wv=w}
@@ -881,7 +888,7 @@ function removeApp(id){const a=catalog().find(x=>x.id===id);INST=INST.filter(x=>
  Object.values(W).filter(w=>w.app===id).forEach(w=>closeWin(w.id));
  if(a&&a.mine){WEBAPPS=WEBAPPS.filter(w=>w.id!==id);LS.set('osmo-webapps',WEBAPPS);delete APPS[id]}
  renderIcons();refreshAll();a&&toast('הוסר: '+a.n)}
-function webAppRun(o,a){if(NATIVE){o.bd.style.position='relative';o.bd.innerHTML='<div class="frw"><webview class="wv" partition="persist:osmo" allowpopups></webview></div>';o.bd.querySelector('webview').setAttribute('src',a.url);return}
+function webAppRun(o,a){if(NATIVE){o.bd.style.position='relative';o.bd.innerHTML='<div class="frw"><webview class="wv" partition="osmo" allowpopups></webview></div>';o.bd.querySelector('webview').setAttribute('src',a.url);return}
  o.bd.innerHTML=CAN_FRAME?`<div class="frw"><iframe allow="clipboard-read; clipboard-write; fullscreen; autoplay" title="${esc(a.n)}"></iframe><div class="frb"><span>${esc(a.n)} · <span class="mono">${esc(host2(a.url))}</span></span><a target="_blank" rel="noopener noreferrer">פתח בחוץ</a></div></div>`:`<div class="ext">${ico(a.ic||'globe')}<h3 style="margin:0">${esc(a.n)}</h3><small>בגרסה הזו אפליקציות אינטרנט נפתחות בחוץ. בכתובת osmomusic.github.io/osmo-os הן נפתחות בתוך החלון.</small><a class="btn p" target="_blank" rel="noopener noreferrer">${ico('ext')} פתח</a></div>`;
  o.bd.style.position='relative';const f=o.bd.querySelector('iframe');if(f)f.src=a.url;o.bd.querySelector('a').href=a.url}
 const host2=u=>{try{return new URL(u).hostname}catch(e){return u}};
@@ -960,9 +967,12 @@ function setApp(o){
   <div><h3>שולחן העבודה</h3><div class="sw" style="gap:6px"><button class="btn ${S.widgets?'p':''}" style="width:auto;height:auto" data-t="widgets">וידג'טים</button><button class="btn ${S.icons?'p':''}" style="width:auto;height:auto" data-t="icons">סמלים בשולחן העבודה</button></div></div>
   <div><h3>מזג אוויר</h3><form class="wxf" style="display:flex;gap:8px;flex-wrap:wrap"><input placeholder="עיר" value="${esc(WX.city)}" aria-label="עיר למזג האוויר" style="flex:1;min-width:160px"><button class="btn p">עדכן</button></form></div>
   <div><h3>צבע הדגשה</h3><div class="sw">${ACC.map((c,i)=>`<button class="cl ${S.acc===i?'on':''}" data-a="${i}" aria-label="צבע ${i+1}" style="background:${c}"></button>`).join('')}</div></div>
-  <div><h3>מערכת קבצים</h3><p style="margin:0 0 8px;color:var(--so);font-size:14px">הקבצים נשמרים בדפדפן הזה בלבד. איפוס מחזיר את מערכת הקבצים למצב ההתחלתי.</p><button class="btn d" data-r="1">אפס מערכת קבצים</button></div></div>`};
+  <div><h3>מצב מאובטח</h3><p style="margin:0 0 8px;color:var(--so);font-size:14px">שום דבר לא נשמר במכשיר: קבצים, הגדרות, היסטוריה, מועדפים ואפליקציות מותקנות נמחקים כשסוגרים או מרעננים את החלון. דפדפן הענן סוגר את Chrome ומוחק כניסות לחשבונות, עוגיות והורדות כשהחלון נסגר.</p>
+  <button class="btn ${KEEPCLOUD?'p':''}" style="width:auto;height:auto" data-kc="1">${KEEPCLOUD?'✓ ':''}זכור את חיבור דפדפן הענן במכשיר הזה</button><p style="margin:6px 0 10px;color:var(--mu);font-size:13px">שומר רק את כתובת ה-Codespace והמפתח שחוסם אנשים אחרים. בלי זה, בכל פתיחה צריך לקשר את דפדפן הענן מחדש.</p>
+  <button class="btn d" data-r="1">נקה עכשיו את מערכת הקבצים</button></div></div>`};
  r();o.bd.addEventListener('submit',e=>{if(!e.target.closest('.wxf'))return;e.preventDefault();wxCity(e.target.querySelector('input').value)});
  o.bd.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('.wxf'))return;const d=b.dataset;
+  if(d.kc){setKeepCloud(!KEEPCLOUD);toast(KEEPCLOUD?'חיבור דפדפן הענן יישמר במכשיר':'חיבור דפדפן הענן לא יישמר');r();return}
   if(d.w)S.wall=+d.w;if(d.a)S.acc=+d.a;if(d.m)S.mode=d.m;if(d.t)S[d.t]=!S[d.t];
   if(d.r==='1'){b.textContent='לחץ שוב לאישור — הכל יימחק';b.dataset.r='2';return}
   if(d.r==='2'){FS=freshFS();save();refreshAll();toast('מערכת הקבצים אופסה')}
@@ -1032,7 +1042,7 @@ const T00=Date.now();
 function sysTick(){const el=$('#sysw');if(!el)return;const nw=Object.keys(W).length;
  const cpu=Math.min(95,6+nw*7+(AMB.on?9:0)+(Math.random()*8|0));
  const pm=performance.memory;const mem=pm?Math.round(pm.usedJSHeapSize/pm.jsHeapSizeLimit*1000)/10:Math.min(90,22+nw*6);
- let used=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);used+=(k.length+(localStorage.getItem(k)||'').length)*2}}catch(e){}const sto=Math.min(100,Math.round(used/5e6*1000)/10);
+ let used=0;MEM.forEach((v,k)=>{used+=(k.length+v.length)*2});const sto=Math.min(100,Math.round(used/5e6*1000)/10);
  const tot=Math.round((cpu+mem+sto)/3),C=2*Math.PI*52;
  el.querySelector('.arc').setAttribute('stroke-dasharray',`${C*tot/100} ${C}`);el.querySelector('.ring b').innerHTML=`${tot}<sup>%</sup>`;
  [['cpu',cpu],['mem',mem],['sto',sto]].forEach(([k,v])=>{el.querySelector(`[data-v=${k}]`).textContent=Math.round(v)+'%';el.querySelector(`[data-b=${k}] i`).style.width=v+'%'})}

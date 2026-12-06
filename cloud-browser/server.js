@@ -12,11 +12,11 @@ const { spawn } = require('child_process');
 const PORT = +process.env.PORT || 8787;
 const CDP_PORT = +process.env.CDP_PORT || 9333;
 const HOME = os.homedir();
-const DL = path.join(HOME, 'Downloads');
+let DL = '';
 const KEYF = path.join(HOME, '.osmo-cloud-key');
 const CHROME = process.env.CHROME || ['/usr/bin/google-chrome-stable', '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find((p) => fs.existsSync(p));
 const MAX_FILE = 300e6;
-fs.mkdirSync(DL, { recursive: true });
+const IDLE_WIPE_MS = 30000; // Osmo OS window closed for this long -> close Chrome and erase its data
 const log = (...a) => console.log(new Date().toISOString(), ...a);
 
 /* ---------------- Chrome over the DevTools protocol ---------------- */
@@ -37,14 +37,16 @@ function cdpSend(method, params = {}, sessionId) {
   });
 }
 
-const PROFILE = path.join(HOME, '.osmo-chrome');
+let PROFILE = '';
 
 async function startChrome() {
   if (!CHROME) throw new Error('Google Chrome is not installed');
   // a Chrome left over from an earlier run would hand its old tabs to us: close it first
-  try { require('child_process').spawnSync('pkill', ['-f', `--user-data-dir=${PROFILE}`]); } catch (e) {}
+  try { require('child_process').spawnSync('pkill', ['-f', 'osmo-chrome-']); } catch (e) {}
   await new Promise((r) => setTimeout(r, 700));
-  try { fs.rmSync(path.join(PROFILE, 'SingletonLock'), { force: true }); } catch (e) {}
+  // a fresh, temporary profile every time: no sign-ins, cookies or history survive a session
+  PROFILE = fs.mkdtempSync(path.join(os.tmpdir(), 'osmo-chrome-'));
+  DL = fs.mkdtempSync(path.join(os.tmpdir(), 'osmo-dl-'));
   const proc = spawn(CHROME, [
     '--headless=new', `--remote-debugging-port=${CDP_PORT}`, '--remote-allow-origins=*',
     '--no-sandbox', '--disable-dev-shm-usage', '--no-first-run', '--no-default-browser-check',
@@ -52,7 +54,8 @@ async function startChrome() {
     '--autoplay-policy=no-user-gesture-required', 'about:blank'
   ], { stdio: 'ignore' });
   chromeProc = proc;
-  proc.on('exit', (code) => { log('chrome exited', code); if (chromeProc !== proc) return; chromeProc = null; if (cdp) try { cdp.close(); } catch (e) {} cdp = null; cdpReady = null; resetTabs(); });
+  const myProfile = PROFILE, myDl = DL;
+  proc.on('exit', (code) => { log('chrome exited', code); wipeDirs(myProfile, myDl); if (chromeProc !== proc) return; chromeProc = null; if (cdp) try { cdp.close(); } catch (e) {} cdp = null; cdpReady = null; resetTabs(); });
   for (let i = 0; i < 150; i++) {
     try {
       const j = await (await fetch(`http://127.0.0.1:${CDP_PORT}/json/version`)).json();
@@ -86,6 +89,17 @@ function ensureBrowser() {
     log('Chrome ready');
   })().catch((e) => { cdpReady = null; throw e; });
   return cdpReady;
+}
+
+function wipeDirs(...dirs) { for (const d of dirs) { if (d && d.startsWith(os.tmpdir())) try { fs.rmSync(d, { recursive: true, force: true }); } catch (e) {} } }
+
+let wipeTimer = null;
+function stopBrowser() {
+  log('Osmo OS window closed: closing Chrome and erasing the session');
+  const p = chromeProc;
+  try { if (cdp) cdp.close(); } catch (e) {}
+  try { if (p) p.kill(); } catch (e) {}
+  cdp = null; cdpReady = null; resetTabs();
 }
 
 function resetTabs() { tabs.clear(); bySession.clear(); byTarget.clear(); active = null; ready = false; }
@@ -202,7 +216,7 @@ function sendFile(guid, name) {
     const data = fs.readFileSync(file), CH = 512 * 1024, n = Math.max(1, Math.ceil(data.length / CH));
     for (let i = 0; i < n; i++) client.sendText(JSON.stringify({ t: 'file', fid: guid, name, i, n, data: data.subarray(i * CH, (i + 1) * CH).toString('base64') }));
     toClient({ t: 'dl', state: 'completed', name });
-    try { fs.renameSync(file, path.join(DL, name)); } catch (e) {}
+    try { fs.unlinkSync(file); } catch (e) {}
   });
 }
 
@@ -303,6 +317,7 @@ function onClient(ws) {
       const a = Buffer.from(key), b = Buffer.from(m.key);
       if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) { ws.sendText(JSON.stringify({ t: 'denied' })); return ws.close(); }
       authed = true;
+      clearTimeout(wipeTimer);
       if (client && client !== ws) client.close();
       client = ws;
       try { await ensureBrowser(); }
@@ -345,6 +360,8 @@ function onClient(ws) {
     client = null;
     if (active) cdpSend('Page.stopScreencast', {}, active.sessionId).catch(() => {});
     active = null;
+    clearTimeout(wipeTimer);
+    wipeTimer = setTimeout(() => { if (!client) stopBrowser(); }, IDLE_WIPE_MS);
   };
 }
 

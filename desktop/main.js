@@ -70,8 +70,20 @@ ipcMain.on('osmo-show', (e, file) => { if (typeof file === 'string') shell.showI
 
 app.whenReady().then(() => {
   hookSession(session.defaultSession);
-  hookSession(session.fromPartition('persist:osmo'));
+  hookSession(session.fromPartition('osmo')); // in-memory: nothing from browsing is kept on disk
   createWindow();
 });
 
+// Secure session: wipe everything the app stored when it closes
+app.on('before-quit', async (e) => {
+  if (app.__wiped) return;
+  e.preventDefault();
+  app.__wiped = true;
+  try {
+    await session.defaultSession.clearStorageData();
+    await session.defaultSession.clearCache();
+    await session.fromPartition('osmo').clearStorageData();
+  } catch (err) {}
+  app.quit();
+});
 app.on('window-all-closed', () => app.quit());
