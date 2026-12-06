@@ -47,7 +47,16 @@ a.btn{color:var(--tx)}a.btn.p{color:#0b1030}
 #lock.go{transform:translateY(-100%);opacity:0;pointer-events:none}
 #lock .t{font:300 clamp(72px,15vw,140px)/1 var(--hd);text-shadow:0 4px 30px rgba(60,40,180,.6);font-variant-numeric:tabular-nums;text-align:center}
 #lock .d{text-align:center;color:var(--so);font-size:18px;margin-top:8px}
-#lock .h{position:absolute;bottom:40px;inset-inline:0;text-align:center;color:var(--mu);font-size:14px}
+#lock{cursor:default}
+.lk{display:grid;justify-items:center;gap:6px}
+#lf{margin-top:28px;width:min(320px,86vw);display:grid;gap:12px;padding:22px;border-radius:22px}
+#lf .lav{justify-self:center;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#0b1030;box-shadow:0 0 24px rgba(130,120,255,.5)}
+#lf .lav svg.i{width:32px;height:32px}
+.lfl{display:grid;gap:4px;font-size:13px;color:var(--so)}
+.lfl input{width:100%}
+.lerr{min-height:18px;text-align:center;color:var(--dg);font-size:13.5px}
+#lf.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
 .logo{width:72px;height:72px}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EE7FF"/><stop offset="1" stop-color="#A78BFA"/></linearGradient></defs></svg>
@@ -55,7 +64,11 @@ a.btn{color:var(--tx)}a.btn.p{color:#0b1030}
   <svg class="logo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="url(#lg)" stroke-width="6"/><circle cx="32" cy="32" r="9" fill="url(#lg)"/></svg>
   <h1>Osmo OS</h1><div class="bar"><i id="bp"></i></div><p id="bm">טוען ליבה…</p>
 </div></div>
-<div id="lock"><div><div class="t mono" id="lt">00:00</div><div class="d" id="ld"></div></div><div class="h">לחץ, הקש על מקש או החלק כדי להיכנס</div></div>
+<div id="lock"><div class="lk"><div class="t mono" id="lt">00:00</div><div class="d" id="ld"></div>
+ <form id="lf" class="glass" autocomplete="off"><div class="lav"><svg class="i" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg></div>
+  <label class="lfl">שם משתמש<input id="lu" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <label class="lfl">סיסמה<input id="lpw" type="password" dir="ltr" autocomplete="off"></label>
+  <button class="btn p" style="justify-content:center">כניסה</button><div class="lerr" id="lerr" role="alert"></div></form></div></div>
 
 <style>
 #desk{position:fixed;inset:0;background:#0a0e2e center/cover no-repeat}
@@ -203,7 +216,7 @@ a.btn{color:var(--tx)}a.btn.p{color:#0b1030}
   <div id="tray"><button id="asst" title="Osmo Assistant" aria-label="עוזר"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 11v2"/></svg></button><span class="dsep"></span><button id="dset" title="הגדרות" aria-label="הגדרות"></button><span class="dsep"></span><button id="pwr" title="נעילה" aria-label="נעילה"></button></div>
 </div>
 <div id="start"><div class="sh"><input id="sq" placeholder="חפש אפליקציה…" autocomplete="off"></div><div id="sapps"></div>
-  <div class="sf"><div class="us"><span class="av">RO</span>Rafi</div><div style="display:flex;gap:4px"><button class="btn" id="lockb">נעילה</button><button class="btn" id="rbt" title="הפעלה מחדש"></button></div></div></div>
+  <div class="sf"><div class="us"><span class="av">U</span>User</div><div style="display:flex;gap:4px"><button class="btn" id="lockb">התנתק</button><button class="btn" id="rbt" title="הפעלה מחדש"></button></div></div></div>
 <div id="ctx"></div><div id="toast"></div>
 
 <style>
@@ -1161,13 +1174,22 @@ $('#nr').onclick=()=>$('#rec').classList.contains('on')?$('#rec').classList.remo
 function clocks(){const d=new Date(),hm=d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}),dt=d.toLocaleDateString('he-IL');
  $('#clk').innerHTML=`${hm}<br>${dt}`;if($('#bct')){$('#bct').textContent=hm;$('#bcd').textContent=d.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}$('#sclk').textContent=hm;$('#lt').textContent=hm;$('#ld').textContent=d.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'})}
 setInterval(clocks,1000);clocks();
-function lock(){const l=$('#lock');l.style.display='grid';requestAnimationFrame(()=>l.classList.remove('go'))}
+/* sign-in: user "User", password "Demo" (only a SHA-256 hash of the pair is kept in the page) */
+const LOGIN_HASH='527b8fc902e84553f30a6de62ca3197916bbed0f7b1ea4d814efd4e14e8c4ac0';
+async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')}
+let failN=0,failUntil=0;
+const locked=()=>$('#lock').style.display!=='none'&&!$('#lock').classList.contains('go');
+function lock(){const l=$('#lock');l.style.display='grid';$('#lu').value='';$('#lpw').value='';$('#lerr').textContent='';requestAnimationFrame(()=>{l.classList.remove('go');setTimeout(()=>$('#lu').focus(),80)})}
 function unlock(){const l=$('#lock');if(l.classList.contains('go'))return;l.classList.add('go');setTimeout(()=>{l.style.display='none'},460)}
-$('#lock').addEventListener('click',unlock);
-let ty=null;$('#lock').addEventListener('pointerdown',e=>ty=e.clientY);$('#lock').addEventListener('pointerup',e=>{if(ty!==null&&ty-e.clientY>40)unlock();ty=null});
-addEventListener('keydown',e=>{if($('#lock').style.display!=='none'&&!$('#lock').classList.contains('go')){unlock();return}if(e.key==='Escape')closeStart();if(e.key==='Meta'&&!isPh())$('#stb').click()});
+$('#lf').addEventListener('submit',async e=>{e.preventDefault();const err=$('#lerr');
+ if(Date.now()<failUntil){err.textContent=`יותר מדי ניסיונות. נסה שוב בעוד ${Math.ceil((failUntil-Date.now())/1000)} שניות`;return}
+ let ok=false;try{ok=(await sha256($('#lu').value+'\n'+$('#lpw').value))===LOGIN_HASH}catch(x){ok=false;err.textContent='הדפדפן הזה לא תומך בכניסה מאובטחת';return}
+ if(ok){failN=0;err.textContent='';$('#lpw').value='';unlock();return}
+ failN++;if(failN>=5){failUntil=Date.now()+30000;failN=0}
+ err.textContent='שם המשתמש או הסיסמה שגויים';$('#lpw').value='';const f=$('#lf');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');$('#lpw').focus()});
+addEventListener('keydown',e=>{if(locked())return;if(e.key==='Escape')closeStart();if(e.key==='Meta'&&!isPh())$('#stb').click()});
 function boot(){const b=$('#boot'),bp=$('#bp'),bm=$('#bm'),M=['טוען ליבה…','מאתחל מערכת קבצים…','מפעיל שירותים…','מוכן'];b.style.display='grid';$('#lock').style.display='grid';$('#lock').classList.remove('go');let i=0;
- const st=()=>{bp.style.width=(i+1)/M.length*100+'%';bm.textContent=M[i];if(++i<M.length)setTimeout(st,380);else setTimeout(()=>{b.style.display='none'},350)};st()}
+ const st=()=>{bp.style.width=(i+1)/M.length*100+'%';bm.textContent=M[i];if(++i<M.length)setTimeout(st,380);else setTimeout(()=>{b.style.display='none';$('#lu').focus()},350)};st()}
 function reboot(){Object.keys(W).forEach(k=>closeWin(+k));boot()}
 
 addEventListener('resize',()=>{applyMode()});
