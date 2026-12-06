@@ -323,6 +323,26 @@ body.ph .wb button[data-a=min],body.ph .wb button[data-a=max],body.ph .rs{displa
 webview.wv{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
 webview.wv.h{visibility:hidden;pointer-events:none}
 .frw webview.wv{position:relative;flex:1}
+.ntl{display:flex;height:100%}
+.nside{flex:none;width:190px;padding:10px;display:flex;flex-direction:column;gap:2px;border-inline-end:1px solid var(--line);background:rgba(8,10,40,.25);overflow:auto}
+.nside button{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;text-align:start;color:var(--so);font-size:14px}
+.nside button:hover{background:rgba(255,255,255,.06)}.nside button.on{background:rgba(110,231,255,.14);color:var(--tx)}.nside svg.i{width:18px;height:18px;color:var(--ac)}
+.nmain{flex:1;overflow:auto;padding:18px 22px;user-select:text;-webkit-user-select:text}
+.nh{margin:0 0 4px;font:500 22px var(--hd)}.nd{margin:4px 0 12px;color:var(--so);font-size:14px}
+.nf{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.nf input{flex:1;min-width:200px}
+.ntab{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0}.ntab th,.ntab td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.ntab th{color:var(--so);font-weight:500;width:150px;white-space:nowrap}.ntab td{overflow-wrap:anywhere}
+.nt4 th{width:auto}
+.nbig{font:500 30px var(--mo);margin:6px 0 10px;overflow-wrap:anywhere;color:var(--ac)}
+.nbusy{display:flex;gap:10px;align-items:center;color:var(--so);padding:14px 0}.nbusy .spin{width:22px;height:22px;border-width:2px}
+.nerr{padding:12px 14px;border-radius:12px;background:rgba(255,107,139,.12);border:1px solid rgba(255,107,139,.35);color:#ffd0da;margin:8px 0}
+.nta{width:100%;min-height:96px;resize:vertical;margin-bottom:10px;font-size:14px}
+.nbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.nck{display:flex;gap:6px;align-items:center}
+.npre{background:rgba(5,8,30,.6);border:1px solid var(--line);border-radius:12px;padding:12px;font:13px var(--mo);white-space:pre-wrap;direction:ltr;text-align:left}
+.ntg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ntg button{display:grid;justify-items:center;gap:6px;padding:10px 4px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:12.5px;color:var(--tx)}
+.ntg button:hover{background:rgba(110,231,255,.14);border-color:var(--ls)}.ntg svg.i{color:var(--ac)}
+@media (max-width:640px){.nside{width:58px}.nside span{display:none}.nmain{padding:12px}}
 /* browser */
 .br{display:flex;flex-direction:column;height:100%}
 .btabs{display:flex;gap:2px;padding:6px 6px 0;background:rgba(5,8,13,.6);overflow-x:auto;scrollbar-width:none;flex:none}
@@ -396,7 +416,7 @@ pc:'M3 4h18v12H3zM8 20h8M12 16v4',
 globe:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20',
 back:'M19 12H5M12 19l-7-7 7-7',fwd:'M5 12h14M12 5l7 7-7 7',rel:'M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5',
 home:'M3 11l9-8 9 8M5 10v10h14V10',star:'M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z',
-grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2',metro:'M9 3h6l4 18H5zM12 17l5-11',store:'M3 9l1.5-5h15L21 9M3 9h18v11H3zM9 13h6',map:'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',pen:'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',book:'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5V21h16',down:'M12 3v12M7 10l5 5 5-5M5 21h14',upl:'M12 21V9M7 14l5-5 5 5M5 3h14',file:'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6',
+grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',dns:'M4 5h16v5H4zM4 14h16v5H4zM7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6',pin:'M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12zM12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',key:'M15 7a4 4 0 1 1-3.9 5H3v3h3v3h3v-3h2.1A4 4 0 0 1 15 7zM16 10h.01',hash:'M5 9h14M5 15h14M10 3L8 21M16 3l-2 18',code:'M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14',net:'M12 3v6M5 21v-4h14v4M12 13v4M8 9h8v4H8z',id:'M3 5h18v14H3zM8 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5 17a3 3 0 0 1 6 0M14 9h5M14 13h4',clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2',metro:'M9 3h6l4 18H5zM12 17l5-11',store:'M3 9l1.5-5h15L21 9M3 9h18v11H3zM9 13h6',map:'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',pen:'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z',book:'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5V21h16',down:'M12 3v12M7 10l5 5 5-5M5 21h14',upl:'M12 21V9M7 14l5-5 5 5M5 3h14',file:'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6',
 ext:'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'
 };
 const ico=k=>`<svg class="i" viewBox="0 0 24 24"><path d="${P[k]||P.note}"/></svg>`;
@@ -557,7 +577,8 @@ function applyMode(){document.body.classList.remove('ph');$('#rec').classList.re
 /* ---------- window manager ---------- */
 let Z=100,WID=0;const W={};
 function openApp(id,arg){
- const a=APPS[id];if(!a)return;closeStart();$('#rec').classList.remove('on');
+ const a=APPS[id];if(!a)return;
+ if(id==='net'&&arg){const ex=Object.values(W).find(w=>w.app==='net');if(ex){focus(ex.id);ex.go(arg);return ex}}closeStart();$('#rec').classList.remove('on');
  if(a.one){const ex=Object.values(W).find(w=>w.app===id);if(ex){ex.el.classList.remove('mn');focus(ex.id);return ex}}
  const wid=++WID,el=document.createElement('div');el.className='win';
  const n=Object.keys(W).length%6,vw=innerWidth,vh=innerHeight-52;
@@ -582,8 +603,8 @@ function drag(h,el,mode){h.addEventListener('pointerdown',e=>{
 function focus(id){for(const k in W)W[k].el.classList.toggle('fo',+k===id);const w=W[id];if(w){w.el.style.zIndex=++Z;w.el.classList.remove('mn');w.onfocus&&w.onfocus()}renderTasks()}
 function closeWin(id){const w=W[id];if(!w)return;w.off.forEach(f=>f());w.el.remove();delete W[id];const top=Object.values(W).filter(x=>!x.el.classList.contains('mn')).sort((a,b)=>b.el.style.zIndex-a.el.style.zIndex)[0];if(top)focus(top.id);renderTasks();if($('#rec').classList.contains('on'))showRec()}
 const focused=()=>Object.values(W).find(w=>w.el.classList.contains('fo'));
-const PIN=['files','web','piano','paint','notes','store'];
-const HUE={files:205,web:235,piano:265,paint:290,notes:215,store:250,term:200,calc:225,snake:160,set:240,task:190,about:230,remote:210,img:300};
+const PIN=['files','web','net','piano','paint','notes','store'];
+const HUE={net:170,files:205,web:235,piano:265,paint:290,notes:215,store:250,term:200,calc:225,snake:160,set:240,task:190,about:230,remote:210,img:300};
 function renderTasks(){document.body.classList.toggle('maxed',[...document.querySelectorAll('.win.mx')].some(w=>!w.classList.contains('mn')));const ws=Object.values(W),run=new Set(ws.map(w=>w.app)),f=focused(),extra=[...run].filter(a=>!PIN.includes(a));
  const b=a=>APPS[a]?`<button class="dk${run.has(a)?' run':''}${f&&f.app===a&&!f.el.classList.contains('mn')?' fo':''}" data-app="${a}" title="${esc(APPS[a].n)}" aria-label="${esc(APPS[a].n)}" style="--h:${HUE[a]??(a.length*37%360)}">${ico(APPS[a].ic)}</button>`:'';
  $('#tasks').innerHTML=PIN.map(b).join('')+(extra.length?'<span class="dsep"></span>'+extra.map(b).join(''):'')}
@@ -606,7 +627,8 @@ task:{n:'מנהל משימות',ic:'pulse',w:520,h:420,one:1,run:taskApp},
 set:{n:'הגדרות',ic:'gear',w:520,h:500,one:1,run:setApp},
 about:{n:'אודות',ic:'info',w:400,h:380,one:1,run:aboutApp},
 img:{n:'תמונה',ic:'img',w:560,h:440,hide:1,run:imgApp},
-store:{n:'Osmo Store',ic:'store',w:760,h:560,one:1,run:storeApp}};
+store:{n:'Osmo Store',ic:'store',w:760,h:560,one:1,run:storeApp},
+net:{n:'כלי רשת',ic:'shield',w:900,h:620,run:netApp}};
 
 function termApp(o,arg){
  let cwd=arg||HOME,hist=[],hi=0;
@@ -620,7 +642,7 @@ function termApp(o,arg){
  tm.addEventListener('click',()=>{if(!getSelection().toString())inp.focus()});
  pr(`<span class="c">Osmo OS 1.0</span> <span class="m">(Linux-style shell) — הקלד</span> help <span class="m">לרשימת פקודות</span>`);
  const C={
-  help:()=>p('ls [-l] [dir]   cd <dir>   pwd   mkdir <dir>   touch <file>\ncat <file>   echo text [> file | >> file]   rm [-r] <path>\nmv <src> <dst>   cp <src> <dst>   tree   nano <file>\nopen <app>  (web term files notes calc paint snake piano task set about)\nbrowse <url>   open https://...\napt list | apt install <app> | apt remove <app>\nclear   date   whoami   uname -a   neofetch   history   calc <expr>   reboot'),
+  help:()=>p('ls [-l] [dir]   cd <dir>   pwd   mkdir <dir>   touch <file>\ncat <file>   echo text [> file | >> file]   rm [-r] <path>\nmv <src> <dst>   cp <src> <dst>   tree   nano <file>\nopen <app>  (web term files notes calc paint snake piano task set about)\nbrowse <url>   open https://...\nmyip   dig <domain> [type]   nslookup   whois <domain|ip>   ipinfo [ip]   ipcalc <cidr>   sha256sum <text>\napt list | apt install <app> | apt remove <app>\nclear   date   whoami   uname -a   neofetch   history   calc <expr>   reboot'),
   pwd:()=>p(cwd),whoami:()=>p('rafi'),date:()=>p(new Date().toString()),
   uname:a=>p(a[0]==='-a'?'OsmoOS osmo 1.0.0-osmo #1 SMP web x86_64 GNU/Osmo':'OsmoOS'),
   clear:()=>{out.innerHTML=''},history:()=>p(hist.map((h,i)=>`${String(i+1).padStart(4)}  ${h}`).join('\n')),
@@ -640,6 +662,14 @@ function termApp(o,arg){
   tree:()=>{const lines=[sp()];const w=(n,pre)=>{const ks=Object.keys(n.c);ks.forEach((k,i)=>{const last=i===ks.length-1;lines.push(pre+(last?'└── ':'├── ')+k+(n.c[k].t==='d'?'/':''));if(n.c[k].t==='d')w(n.c[k],pre+(last?'    ':'│   '))})};w(node(cwd),'');p(lines.join('\n'))},
   nano:a=>{if(!a[0])return p('nano: missing file');const t=norm(a[0],cwd);if(!node(t))put(t,F());openApp('notes',t)},
   browse:a=>openApp('web',a[0]),
+  myip:()=>{p('…');NET.myip().then(r=>{const i=r.info||{};p(`IPv4: ${r.ip4||'-'}\nIPv6: ${r.ip6||'-'}\nISP:  ${i.connection&&i.connection.isp||'-'}\nGeo:  ${[i.city,i.country].filter(Boolean).join(', ')||'-'}`)}).catch(e=>p('myip: '+e.message)).finally(()=>{tm.scrollTop=tm.scrollHeight})},
+  dig:a=>{const t=(a.find(x=>/^[A-Za-z]{1,6}$/.test(x)&&DNSTYPE&&Object.values(DNSTYPE).includes(x.toUpperCase()))||'A').toUpperCase(),n=a.find(x=>x.includes('.'));if(!n)return p('usage: dig <domain> [A|AAAA|MX|NS|TXT|CNAME|SOA|CAA]');
+   NET.dns(n,t).then(j=>{p(`;; status: ${RCODE[j.Status]||j.Status}  AD: ${j.AD?1:0}\n;; ANSWER SECTION:\n`+((j.Answer||[]).map(x=>`${x.name.padEnd(28)} ${String(x.TTL).padStart(6)}  IN  ${(DNSTYPE[x.type]||x.type).padEnd(6)} ${x.data}`).join('\n')||';; (no records)'))}).catch(e=>p('dig: '+e.message)).finally(()=>{tm.scrollTop=tm.scrollHeight})},
+  nslookup:a=>C.dig(a),host:a=>C.dig(a),
+  whois:a=>{if(!a[0])return p('usage: whois <domain|ip>');NET.rdap(a[0]).then(({j})=>{const ev=k=>{const x=(j.events||[]).find(v=>v.eventAction===k);return x?x.eventDate.slice(0,10):'-'};p(`Name:        ${j.ldhName||j.name||a[0]}\nCreated:     ${ev('registration')}\nExpires:     ${ev('expiration')}\nStatus:      ${(j.status||[]).join(', ')||'-'}\nNameservers: ${(j.nameservers||[]).map(n=>n.ldhName).join(', ')||'-'}`)}).catch(()=>p('whois: no RDAP data for '+a[0])).finally(()=>{tm.scrollTop=tm.scrollHeight})},
+  ipinfo:a=>{(a[0]?NET.ipinfo(a[0]):NET.myip().then(r=>r.info)).then(i=>p(`IP:      ${i.ip}\nISP:     ${i.connection&&i.connection.isp||'-'}\nASN:     ${i.connection&&i.connection.asn?'AS'+i.connection.asn:'-'}\nCountry: ${i.country||'-'}\nCity:    ${i.city||'-'}`)).catch(e=>p('ipinfo: '+e.message)).finally(()=>{tm.scrollTop=tm.scrollHeight})},
+  ipcalc:a=>{const r=subnet(a.join(' '));p(r?r.map(([k,v])=>`${k}: ${v}`).join('\n'):'usage: ipcalc 192.168.1.10/24')},
+  sha256sum:a=>{hashes(a.join(' ')).then(h=>p(h[1][1]))},
   apt:a=>{const c=a[0],xs=a.slice(1);if(c==='list'){return p(catalog().map(x=>`${x.id.padEnd(12)} ${INST.includes(x.id)?'[installed]':'           '} ${x.n}`).join('\n'))}
    if(c==='install'){xs.forEach(x=>{const k=catalog().find(z=>z.id===x||z.n.toLowerCase()===x.toLowerCase());if(!k)return p(`E: Unable to locate package ${x}`);if(INST.includes(k.id))return p(`${k.id} is already installed`);p(`Get:1 osmo-store ${k.id} 1.0\nUnpacking ${k.id}…`);installApp(k.id,()=>{pr(`<span class="g">Setting up ${esc(k.id)} (1.0) … done</span>`);tm.scrollTop=tm.scrollHeight})});return}
    if(c==='remove'){xs.forEach(x=>{const k=catalog().find(z=>z.id===x);if(!k||!INST.includes(k.id))return p(`${x} is not installed`);removeApp(k.id);p(`Removing ${k.id} … done`)});return}
@@ -1017,6 +1047,89 @@ function watchApp(o){
   if(k==='rs'){run=false;clearInterval(iv);acc=0;laps=[];pl.innerHTML='';o.bd.querySelector('[data-k=go]').textContent='התחל';draw()}});
  o.off.push(()=>clearInterval(iv))}
 
+/* ---------- network tools (read-only lookups, Kali-style) ---------- */
+async function jget(url,ms=9000,opt={}){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{...opt,signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
+const NET={
+ myip:async()=>{const v4=await jget('https://api.ipify.org?format=json').catch(()=>null),v6=await jget('https://api64.ipify.org?format=json').catch(()=>null);
+  const ip=(v4&&v4.ip)||(v6&&v6.ip);if(!ip)throw new Error('אין חיבור לשירות');const info=await jget('https://ipwho.is/'+encodeURIComponent(ip)).catch(()=>null);
+  return {ip4:v4&&v4.ip,ip6:v6&&v6.ip!==(v4&&v4.ip)?v6.ip:'',info}},
+ ipinfo:async q=>{q=String(q||'').trim();if(!q)throw new Error('הזן כתובת IP או דומיין');let ip=q;if(!/^[\d.:a-f]+$/i.test(q)){const d=await NET.dns(q,'A');const a=d.Answer&&d.Answer.find(x=>x.type===1);if(!a)throw new Error('לא נמצאה כתובת IP לדומיין');ip=a.data}
+  const j=await jget('https://ipwho.is/'+encodeURIComponent(ip));if(j.success===false)throw new Error(j.message||'לא נמצא מידע');return j},
+ dns:(name,type)=>jget(`https://dns.google/resolve?name=${encodeURIComponent(String(name).trim().replace(/^https?:\/\//,'').replace(/\/.*$/,''))}&type=${encodeURIComponent(type)}`),
+ rdap:async q=>{q=String(q||'').trim().replace(/^https?:\/\//,'').replace(/\/.*$/,'');if(!q)throw new Error('הזן דומיין או כתובת IP');const kind=/^[\d.:a-f]+$/i.test(q)&&/[.:]/.test(q)&&!/[g-z]/i.test(q)?'ip':'domain';return {kind,q,j:await jget(`https://rdap.org/${kind}/${encodeURIComponent(q)}`,12000)}}
+};
+const DNSTYPE={1:'A',2:'NS',5:'CNAME',6:'SOA',12:'PTR',15:'MX',16:'TXT',28:'AAAA',33:'SRV',257:'CAA',65:'HTTPS',43:'DS',48:'DNSKEY',46:'RRSIG'};
+const RCODE={0:'NOERROR',1:'FORMERR',2:'SERVFAIL',3:'NXDOMAIN (הדומיין לא קיים)',5:'REFUSED'};
+function ipInt(a){const p=a.split('.').map(Number);if(p.length!==4||p.some(x=>!(x>=0&&x<=255)||!Number.isInteger(x)))return null;return ((p[0]<<24)>>>0)+(p[1]<<16)+(p[2]<<8)+p[3]}
+const ipStr=n=>[n>>>24,(n>>>16)&255,(n>>>8)&255,n&255].join('.');
+function subnet(cidr){const m=String(cidr).trim().match(/^([\d.]+)\s*(?:\/\s*(\d{1,2})|\s+([\d.]+))?$/);if(!m)return null;const ip=ipInt(m[1]);if(ip===null)return null;
+ let pre=m[2]!==undefined?+m[2]:m[3]?(()=>{const k=ipInt(m[3]);if(k===null)return -1;const b=k.toString(2).padStart(32,'0');return /^1*0*$/.test(b)?b.indexOf('0')<0?32:b.indexOf('0'):-1})():24;if(!(pre>=0&&pre<=32))return null;
+ const mask=pre?((0xffffffff<<(32-pre))>>>0):0,netw=(ip&mask)>>>0,bc=(netw|(~mask>>>0))>>>0,hosts=pre>=31?2**(32-pre):Math.max(0,2**(32-pre)-2);
+ const cls=(ip>>>24)<128?'A':(ip>>>24)<192?'B':(ip>>>24)<224?'C':(ip>>>24)<240?'D (multicast)':'E';
+ const priv=(ip>>>24)===10||((ip>>>20)===0xAC1)||((ip>>>16)===0xC0A8)?'כן (רשת פרטית)':(ip>>>24)===127?'loopback':(ip>>>16)===0xA9FE?'link-local':'לא (כתובת ציבורית)';
+ return [['כתובת',ipStr(ip)],['תחילית',`/${pre}`],['מסכה',ipStr(mask)],['Wildcard',ipStr((~mask)>>>0)],['רשת',ipStr(netw)],['Broadcast',ipStr(bc)],['מארח ראשון',pre>=31?ipStr(netw):ipStr(netw+1)],['מארח אחרון',pre>=31?ipStr(bc):ipStr(bc-1)],['מספר מארחים',hosts.toLocaleString('he-IL')],['מחלקה',cls],['פרטית',priv],['בינארי',ipStr(ip).split('.').map(x=>(+x).toString(2).padStart(8,'0')).join('.')]]}
+async function hashes(data){const enc=typeof data==='string'?new TextEncoder().encode(data):data;const out=[];for(const a of ['SHA-1','SHA-256','SHA-384','SHA-512']){const h=await crypto.subtle.digest(a,enc);out.push([a,Array.from(new Uint8Array(h),b=>b.toString(16).padStart(2,'0')).join('')])}return out}
+const b64e=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))),b64d=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/').replace(/\s/g,'')),c=>c.charCodeAt(0)));
+function genPass(len,o){const sets=[o.l&&'abcdefghijkmnopqrstuvwxyz',o.u&&'ABCDEFGHJKLMNPQRSTUVWXYZ',o.d&&'23456789',o.s&&'!@#$%^&*()-_=+[]{};:,.?/'].filter(Boolean);if(!sets.length)return '';const all=sets.join(''),r=new Uint32Array(len);crypto.getRandomValues(r);
+ let p=Array.from(r,x=>all[x%all.length]);sets.forEach((st,i)=>{const k=new Uint32Array(1);crypto.getRandomValues(k);p[i%len]=st[k[0]%st.length]});const sh=new Uint32Array(len);crypto.getRandomValues(sh);for(let i=len-1;i>0;i--){const j=sh[i]%(i+1);[p[i],p[j]]=[p[j],p[i]]}return p.join('')}
+function strength(pw){if(!pw)return [0,''];let pool=0;if(/[a-z]/.test(pw))pool+=26;if(/[A-Z]/.test(pw))pool+=26;if(/\d/.test(pw))pool+=10;if(/[^a-zA-Z\d]/.test(pw))pool+=33;const bits=Math.round(pw.length*Math.log2(pool||1));
+ return [bits,bits<40?'חלשה מאוד':bits<60?'חלשה':bits<80?'סבירה':bits<100?'חזקה':'חזקה מאוד']}
+const NTOOLS=[['myip','הכתובת שלי','pin'],['dns','בדיקת DNS','dns'],['whois','WHOIS','id'],['ipinfo','מידע על IP','globe'],['subnet','מחשבון רשת','net'],['hash','Hash','hash'],['enc','קידוד','code'],['pass','מחולל סיסמאות','key'],['jwt','מפענח JWT','shield'],['sys','מידע על הדפדפן','info']];
+function netApp(o,arg){
+ let cur=NTOOLS.some(t=>t[0]===arg)?arg:'myip';
+ o.bd.innerHTML=`<div class="ntl"><nav class="nside">${NTOOLS.map(([k,n,i])=>`<button data-t="${k}">${ico(i)}<span>${n}</span></button>`).join('')}</nav><section class="nmain"></section></div>`;
+ const main=o.bd.querySelector('.nmain');
+ const kv=rows=>`<table class="ntab">${rows.map(([k,v])=>`<tr><th>${esc(k)}</th><td class="mono">${esc(v==null||v===''?'—':v)}</td></tr>`).join('')}</table>`;
+ const busy=el=>{el.innerHTML='<div class="nbusy"><div class="spin"></div>בודק…</div>'};
+ const fail=(el,e)=>{el.innerHTML=`<div class="nerr">${esc(e&&e.message||e)}${CAN_FRAME?'':'<br><small>בגרסה הזו אין גישה לרשת. בכתובת osmomusic.github.io/osmo-os הכלים עובדים.</small>'}</div>`};
+ const copyBtn='<button class="btn" data-copy="1" style="min-height:32px;padding:4px 10px">העתק</button>';
+ const head=(t,d)=>`<h2 class="nh">${esc(t)}</h2><p class="nd">${esc(d)}</p>`;
+ const form=(ph,extra='',val='')=>`<form class="nf"><input class="mono" dir="ltr" placeholder="${esc(ph)}" value="${esc(val)}" aria-label="${esc(ph)}">${extra}<button class="btn p">בדוק</button></form><div class="nout"></div>`;
+ const V={
+  myip:async()=>{main.innerHTML=head('הכתובת שלי','כתובת ה-IP הציבורית שלך, ספק האינטרנט והמיקום המשוער שלה.')+'<div class="nout"></div><button class="btn" data-re="1">רענן</button>';const out=main.querySelector('.nout');busy(out);
+   try{const r=await NET.myip(),i=r.info||{};out.innerHTML=`<div class="nbig mono">${esc(r.ip4||r.ip6)}</div>`+kv([['IPv4',r.ip4],['IPv6',r.ip6||'אין / זהה'],['ספק (ISP)',i.connection&&i.connection.isp],['ארגון',i.connection&&i.connection.org],['ASN',i.connection&&i.connection.asn?'AS'+i.connection.asn:''],['מדינה',i.country],['עיר',[i.city,i.region].filter(Boolean).join(', ')],['אזור זמן',i.timezone&&i.timezone.id],['קואורדינטות',i.latitude!=null?`${i.latitude}, ${i.longitude}`:'']])+'<p class="nd">המיקום הוא לפי ספק האינטרנט, לא מיקום מדויק.</p>'}catch(e){fail(out,e)}},
+  dns:()=>{main.innerHTML=head('בדיקת DNS','רשומות DNS של דומיין, דרך Google Public DNS (כמו dig / nslookup).')+form('example.com',`<select aria-label="סוג רשומה">${['ALL','A','AAAA','MX','NS','TXT','CNAME','SOA','CAA','PTR'].map(t=>`<option>${t}</option>`).join('')}</select>`);
+   main.querySelector('.nf').onsubmit=async e=>{e.preventDefault();const out=main.querySelector('.nout'),q=e.target.querySelector('input').value.trim(),ty=e.target.querySelector('select').value;if(!q)return;busy(out);
+    try{let name=q;if(ty==='PTR'&&ipInt(q)!==null)name=q.split('.').reverse().join('.')+'.in-addr.arpa';
+     const types=ty==='ALL'?['A','AAAA','CNAME','MX','NS','TXT','SOA','CAA']:[ty];const res=await Promise.all(types.map(t=>NET.dns(name,t).then(j=>[t,j]).catch(x=>[t,{err:x.message}])));
+     let rows=[],flag='';res.forEach(([t,j])=>{if(j.err)return;if(j.Status&&j.Status!==0)flag=RCODE[j.Status]||('Status '+j.Status);if(j.AD)flag=flag||'';(j.Answer||[]).forEach(a=>rows.push([DNSTYPE[a.type]||a.type,a.name,a.TTL,a.data]))});
+     const seen=new Set();rows=rows.filter(r=>{const k=r.join('|');if(seen.has(k))return false;seen.add(k);return true});
+     const ad=res.some(([t,j])=>j&&j.AD);
+     out.innerHTML=(flag?`<div class="nerr">${esc(flag)}</div>`:'')+(rows.length?`<table class="ntab nt4"><tr><th>סוג</th><th>שם</th><th>TTL</th><th>ערך</th></tr>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="mono">${esc(r[1])}</td><td class="mono">${esc(r[2])}</td><td class="mono">${esc(r[3])}</td></tr>`).join('')}</table>`:'<div class="nd">לא נמצאו רשומות.</div>')+`<p class="nd">DNSSEC: ${ad?'מאומת':'לא מאומת או לא מוגדר'}</p>`}catch(x){fail(out,x)}}},
+  whois:()=>{main.innerHTML=head('WHOIS','בעלות ורישום של דומיין או כתובת IP, דרך RDAP (התחליף המודרני ל-WHOIS).')+form('example.com או 8.8.8.8');
+   main.querySelector('.nf').onsubmit=async e=>{e.preventDefault();const out=main.querySelector('.nout'),q=e.target.querySelector('input').value;busy(out);
+    try{const {kind,j}=await NET.rdap(q);const ev=k=>{const x=(j.events||[]).find(v=>v.eventAction===k);return x?new Date(x.eventDate).toLocaleDateString('he-IL'):''};
+     const ent=role=>{const en=(j.entities||[]).find(x=>(x.roles||[]).includes(role));if(!en)return '';const v=en.vcardArray&&en.vcardArray[1]&&en.vcardArray[1].find(x=>x[0]==='fn');return v?v[3]:en.handle||''};
+     out.innerHTML=kind==='domain'?kv([['דומיין',j.ldhName||j.unicodeName],['רשם',ent('registrar')],['נרשם',ev('registration')],['תפוגה',ev('expiration')],['עודכן',ev('last changed')],['סטטוס',(j.status||[]).join(', ')],['שרתי שמות',(j.nameservers||[]).map(n=>n.ldhName).join(', ')],['DNSSEC',j.secureDNS&&j.secureDNS.delegationSigned?'פעיל':'לא פעיל']])
+      :kv([['טווח',j.startAddress&&`${j.startAddress} – ${j.endAddress}`],['שם',j.name],['מדינה',j.country],['סוג',j.type],['בעלים',ent('registrant')||ent('administrative')],['עודכן',ev('last changed')]])}catch(x){fail(out,new Error('לא נמצא מידע RDAP. חלק מסיומות הדומיינים, כמו co.il, לא תומכות ב-RDAP.'))}}},
+  ipinfo:()=>{main.innerHTML=head('מידע על IP','מיקום משוער, ספק ו-ASN של כתובת IP או דומיין.')+form('1.1.1.1 או example.com');
+   main.querySelector('.nf').onsubmit=async e=>{e.preventDefault();const out=main.querySelector('.nout');busy(out);
+    try{const i=await NET.ipinfo(e.target.querySelector('input').value);out.innerHTML=kv([['IP',i.ip],['סוג',i.type],['ספק',i.connection&&i.connection.isp],['ארגון',i.connection&&i.connection.org],['ASN',i.connection&&i.connection.asn?'AS'+i.connection.asn:''],['דומיין',i.connection&&i.connection.domain],['מדינה',i.country],['עיר',[i.city,i.region].filter(Boolean).join(', ')],['אזור זמן',i.timezone&&i.timezone.id]])}catch(x){fail(out,x)}}},
+  subnet:()=>{main.innerHTML=head('מחשבון רשת','חישוב רשת, Broadcast, מסכה וטווח מארחים מכתובת CIDR (כמו ipcalc).')+form('192.168.1.10/24','', '192.168.1.10/24');
+   const go=()=>{const out=main.querySelector('.nout'),r=subnet(main.querySelector('.nf input').value);out.innerHTML=r?kv(r):'<div class="nerr">כתובת לא תקינה. דוגמה: 10.0.0.5/16 או 10.0.0.5 255.255.0.0</div>'};
+   main.querySelector('.nf').onsubmit=e=>{e.preventDefault();go()};main.querySelector('.nf input').oninput=go;go()},
+  hash:()=>{main.innerHTML=head('Hash','גיבוב SHA לטקסט או לקובץ. נחשב בדפדפן, שום דבר לא נשלח.')+'<textarea class="nta mono" dir="ltr" placeholder="טקסט לגיבוב" aria-label="טקסט"></textarea><label class="btn" style="width:max-content">בחר קובץ<input type="file" hidden></label><div class="nout"></div>';
+   const out=main.querySelector('.nout'),ta=main.querySelector('textarea');const show=async d=>{out.innerHTML=kv(await hashes(d))};ta.oninput=()=>show(ta.value);
+   main.querySelector('input[type=file]').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>200e6)return toast('הקובץ גדול מדי');out.innerHTML=`<p class="nd">${esc(f.name)} · ${(f.size/1024).toFixed(1)} KB</p>`;out.insertAdjacentHTML('beforeend',kv(await hashes(new Uint8Array(await f.arrayBuffer()))))};show('')},
+  enc:()=>{main.innerHTML=head('קידוד ופענוח','Base64, URL ו-Hex.')+`<textarea class="nta mono" dir="ltr" placeholder="טקסט" aria-label="טקסט"></textarea><div class="nbtns">${[['b64e','Base64 ←'],['b64d','Base64 →'],['urle','URL ←'],['urld','URL →'],['hexe','Hex ←'],['hexd','Hex →']].map(([k,n])=>`<button class="btn" data-e="${k}">${n}</button>`).join('')}</div><textarea class="nta mono nres" dir="ltr" readonly aria-label="תוצאה"></textarea>${copyBtn}`;
+   main.querySelector('.nbtns').onclick=e=>{const k=e.target.closest('[data-e]')?.dataset.e;if(!k)return;const t=main.querySelector('textarea').value,r=main.querySelector('.nres');
+    try{r.value=k==='b64e'?b64e(t):k==='b64d'?b64d(t):k==='urle'?encodeURIComponent(t):k==='urld'?decodeURIComponent(t):k==='hexe'?Array.from(new TextEncoder().encode(t),b=>b.toString(16).padStart(2,'0')).join(' '):new TextDecoder().decode(Uint8Array.from((t.match(/[0-9a-f]{2}/gi)||[]).map(h=>parseInt(h,16))))}catch(x){r.value='שגיאה: הקלט לא תקין לפענוח הזה'}}},
+  pass:()=>{main.innerHTML=head('מחולל סיסמאות','סיסמאות אקראיות חזקות, ובדיקת חוזק של סיסמה.')+`<div class="nbig mono npw" dir="ltr"></div><div class="nbtns"><label>אורך <input type="range" min="8" max="64" value="20" aria-label="אורך"> <b class="mono nlen">20</b></label>${[['l','a-z'],['u','A-Z'],['d','0-9'],['s','!@#']].map(([k,n])=>`<label class="nck"><input type="checkbox" data-o="${k}" checked>${n}</label>`).join('')}</div><div class="nbtns"><button class="btn p" data-g="1">צור סיסמה</button>${copyBtn}</div><h3 class="nh" style="font-size:16px;margin-top:18px">בדיקת חוזק</h3><input class="mono nchk" dir="ltr" type="text" placeholder="הקלד סיסמה לבדיקה" aria-label="סיסמה לבדיקה"><div class="nout"></div>`;
+   const gen=()=>{const len=+main.querySelector('input[type=range]').value,op={};main.querySelectorAll('[data-o]').forEach(c=>op[c.dataset.o]=c.checked);main.querySelector('.nlen').textContent=len;const p=genPass(len,op);const [b,l]=strength(p);main.querySelector('.npw').textContent=p;main.querySelector('.nres2')?.remove();main.querySelector('.npw').insertAdjacentHTML('afterend',`<p class="nd nres2">${b} ביט · ${l}</p>`)};
+   main.querySelector('[data-g]').onclick=gen;main.querySelector('input[type=range]').oninput=gen;main.querySelectorAll('[data-o]').forEach(c=>c.onchange=gen);
+   main.querySelector('.nchk').oninput=e=>{const [b,l]=strength(e.target.value);main.querySelector('.nout').innerHTML=e.target.value?`<div class="meter" style="height:8px;margin:8px 0"><i style="width:${Math.min(100,b)}%"></i></div><p class="nd">${b} ביט · ${l}</p>`:''};gen()},
+  jwt:()=>{main.innerHTML=head('מפענח JWT','מציג את ה-header וה-payload של טוקן JWT. לא מאמת חתימה.')+'<textarea class="nta mono" dir="ltr" placeholder="eyJhbGciOi…" aria-label="טוקן"></textarea><div class="nout"></div>';
+   main.querySelector('textarea').oninput=e=>{const out=main.querySelector('.nout'),p=e.target.value.trim().split('.');if(p.length<2){out.innerHTML='';return}
+    try{const h=JSON.parse(b64d(p[0])),pl=JSON.parse(b64d(p[1])),t=k=>pl[k]?new Date(pl[k]*1000).toLocaleString('he-IL'):'';out.innerHTML=`<h3 class="nh" style="font-size:15px">Header</h3><pre class="npre"></pre><h3 class="nh" style="font-size:15px">Payload</h3><pre class="npre"></pre>`+kv([['הונפק',t('iat')],['תוקף עד',t('exp')],['בתוקף',pl.exp?(pl.exp*1000>Date.now()?'כן':'פג תוקף'):'']]);
+     const pr=out.querySelectorAll('pre');pr[0].textContent=JSON.stringify(h,null,2);pr[1].textContent=JSON.stringify(pl,null,2)}catch(x){out.innerHTML='<div class="nerr">הטוקן לא תקין</div>'}}},
+  sys:()=>{const n=navigator,c=n.connection||{};let gl='';try{const g=document.createElement('canvas').getContext('webgl'),d=g&&g.getExtension('WEBGL_debug_renderer_info');gl=d?g.getParameter(d.UNMASKED_RENDERER_WEBGL):''}catch(e){}
+   main.innerHTML=head('מידע על הדפדפן','מה הדפדפן שלך חושף לאתרים, בלי לשלוח שום דבר.')+kv([['דפדפן',n.userAgent],['מערכת',n.userAgentData&&n.userAgentData.platform||n.platform],['שפות',(n.languages||[n.language]).join(', ')],['אזור זמן',Intl.DateTimeFormat().resolvedOptions().timeZone],['מסך',`${screen.width}×${screen.height} · ${devicePixelRatio}x`],['ליבות מעבד',n.hardwareConcurrency],['זיכרון (GB)',n.deviceMemory],['כרטיס מסך',gl],['חיבור',c.effectiveType?`${c.effectiveType}${c.downlink?` · ${c.downlink} Mbps`:''}`:''],['עוגיות',n.cookieEnabled?'פעילות':'חסומות'],['Do Not Track',n.doNotTrack==='1'?'פעיל':'כבוי'],['מקוון',n.onLine?'כן':'לא']])}
+ };
+ const show=k=>{cur=k;o.bd.querySelectorAll('.nside button').forEach(b=>b.classList.toggle('on',b.dataset.t===k));o.title('כלי רשת — '+NTOOLS.find(t=>t[0]===k)[1]);V[k]();const i=main.querySelector('.nf input,textarea');if(i)setTimeout(()=>i.focus(),30)};
+ o.bd.querySelector('.nside').onclick=e=>{const b=e.target.closest('[data-t]');if(b)show(b.dataset.t)};
+ main.addEventListener('click',e=>{if(e.target.closest('[data-re]'))V.myip();if(e.target.closest('[data-copy]')){const t=(main.querySelector('.nres')||{}).value||(main.querySelector('.npw')||{}).textContent||'';navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>toast('הועתק')).catch(()=>toast('ההעתקה נחסמה'))}});
+ o.go=k=>show(k);show(cur)}
+
 const T0=Date.now();const upt=()=>{const s=(Date.now()-T0)/1000|0;return `${s/3600|0}h ${(s%3600)/60|0}m ${s%60}s`};
 function taskApp(o){
  o.bd.innerHTML=`<div class="met"><div><small>מעבד</small><b class="mono" data-k="cpu">0%</b><div class="meter"><i data-m="cpu"></i></div></div><div><small>זיכרון</small><b class="mono" data-k="ram">0%</b><div class="meter"><i data-m="ram"></i></div></div><div><small>זמן פעולה</small><b class="mono" data-k="up" style="font-size:18px">0</b></div></div><div class="pl"></div>`;
@@ -1134,9 +1247,11 @@ function buildWidgets(){
   <div class="ctl"><button data-m="prev" aria-label="הקודם"><svg class="i" viewBox="0 0 24 24"><path d="M19 20L9 12l10-8zM5 19V5" stroke-width="2"/></svg></button><button class="pp" data-m="pp"></button><button data-m="next" aria-label="הבא"><svg class="i" viewBox="0 0 24 24"><path d="M5 4l10 8-10 8zM19 5v14" stroke-width="2"/></svg></button></div></div>`;
  $('#wgr').innerHTML=`<div class="wcard glass sysw" id="sysw"><div class="ring"><svg viewBox="0 0 120 120"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EE7FF"/><stop offset="1" stop-color="#A78BFA"/></linearGradient></defs><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9"/><circle class="arc" cx="60" cy="60" r="52" fill="none" stroke="url(#rg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 400"/></svg><div><b>0<sup>%</sup></b><small>מערכת</small></div></div>
   <div class="mets">${[['cpu','מעבד','M9 3v2M15 3v2M9 19v2M15 19v2M3 9h2M3 15h2M19 9h2M19 15h2M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM9 9h6v6H9z'],['mem','זיכרון','M4 7h16v10H4zM8 7v10M12 7v10M16 7v10M4 20h16'],['sto','אחסון','M4 6h16v5H4zM4 13h16v5H4zM7 8.5h.01M7 15.5h.01']].map(([k,n,d])=>`<div class="met2"><svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg><span>${n}</span><span data-v="${k}" class="mono">0%</span><div class="mb" data-b="${k}"><i style="width:0"></i></div></div>`).join('')}</div></div>
+ <div class="wcard glass ntw"><div class="wh">${ico('shield')}כלי רשת</div><div class="ntg">${NTOOLS.slice(0,6).map(([k,n,i])=>`<button data-nt="${k}">${ico(i)}<span>${n}</span></button>`).join('')}</div></div>
  <div class="wcard glass ai"><div class="hd"><div class="orb"></div><div><b>Osmo Assistant</b><small>איך אפשר לעזור היום?</small></div></div>
   <form id="aif"><input placeholder="פתח אפליקציה, חפש, נגן…" aria-label="פקודה לעוזר"><button type="button" class="mic" aria-label="דיבור" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button aria-label="שלח"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button></form></div>`;
  const evf=$('#wgl .evf');
+ $('#wgr').addEventListener('click',e=>{const b=e.target.closest('[data-nt]');if(b)openApp('net',b.dataset.nt)});
  $('#wgl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.evadd){evf.hidden=!evf.hidden;if(!evf.hidden)evf.querySelector('input[type=time]').focus()}
   if(b.dataset.del){EVS=EVS.filter(x=>x.id!==b.dataset.del);LS.set('osmo-events',EVS);evRender()}
