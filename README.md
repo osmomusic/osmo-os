@@ -7,6 +7,14 @@
 | **Osmo OS (ממשק)** | GitHub Pages | שולחן עבודה בדפדפן: חלונות, טרמינל, קבצים, דפדפן, משחקים. מצב טלפון בסגנון אנדרואיד |
 | **מחשב מרוחק** | GitHub Codespaces | מחשב לינוקס אמיתי בענן עם Google Chrome, נפתח בכל דפדפן |
 
+## דפדפן ענן: גלישה אמיתית בתוך Osmo OS שבדפדפן
+
+Chrome אמיתי רץ ב-GitHub Codespaces (`cloud-browser/server.js`) ומוזרם ישירות לחלון הדפדפן של Osmo OS. הכרטיסיות, שורת הכתובת, המועדפים וההיסטוריה הם של Osmo, וכל אתר עובד בתוך החלון.
+1. מדליקים את ה-Codespace ב-https://github.com/codespaces. השרת עולה לבד על פורט 8787.
+2. בדף הבית של הדפדפן ב-Osmo OS מדביקים את כתובת ה-Codespace (`…github.dev`) ולוחצים **חבר**.
+3. החיבור הראשון מקשר את השרת למפתח של ה-Osmo OS שלך, ומשם רק הוא יכול להשתמש בו. לקישור מחדש מריצים `rm ~/.osmo-cloud-key` בטרמינל של ה-Codespace.
+קבצים שמורידים מאתרים מגיעים למחשב שלך. אין שמע (הווידאו מתנגן בלי קול).
+
 ## Osmo OS ל-Windows: גלישה בכל אתר בתוך המערכת
 
 **[הורד את Osmo-OS-Setup.exe](https://github.com/osmomusic/osmo-os/releases/latest/download/Osmo-OS-Setup.exe)**
@@ -44,6 +52,8 @@
 ## קבצים
 
 - `index.html`: ממשק Osmo OS
+- `cloud-browser/server.js`: שרת דפדפן הענן (Node 22, בלי תלויות)
+- `.devcontainer/cloud.sh`: מפעיל את שרת דפדפן הענן ב-Codespace
 - `desktop/`: אפליקציית Windows (Electron): `main.js`, `preload.js`, `package.json`
 - `.devcontainer/devcontainer.json`: הגדרת המחשב המרוחק (Ubuntu עם שולחן עבודה בדפדפן דרך noVNC)
 - `.devcontainer/setup.sh`: התקנת Google Chrome וגופנים בעברית (רץ פעם אחת)

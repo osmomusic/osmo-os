@@ -210,6 +210,14 @@ body.ph .wb button[data-a=min],body.ph .wb button[data-a=max],body.ph .rs{displa
 .mbpm{font:700 72px/1 var(--hd);font-variant-numeric:tabular-nums}
 .dots{display:flex;gap:10px}.dots i{width:16px;height:16px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--ac)}.dots i.on:first-child{background:var(--a2)}
 .bin{position:absolute;inset:0;overflow:auto}
+.cvw{position:absolute;inset:0;background:#fff;overflow:hidden}
+.cvw.h{visibility:hidden;pointer-events:none}
+.cvw canvas{position:absolute;inset:0;width:100%;height:100%;outline:none;touch-action:none;cursor:default}
+.cst{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:20px;background:var(--bg2);color:var(--tx)}
+.cst[hidden]{display:none}.cst small{color:var(--so);max-width:420px}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--ac);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cloudbox{width:100%;display:grid;gap:10px;padding:14px;border:1px solid var(--ls);border-radius:14px;background:var(--sfs)}
 webview.wv{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
 webview.wv.h{visibility:hidden;pointer-events:none}
 .frw webview.wv{position:relative;flex:1}
@@ -529,6 +537,79 @@ function pianoApp(o){
 const NATIVE=!!window.osmoNative,WIN_DL='https://github.com/osmomusic/osmo-os/releases/latest/download/Osmo-OS-Setup.exe';
 const CAN_FRAME=NATIVE||/\.github\.io$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)||location.protocol==='file:';
 const NOFRAME=['beatport.com','youtube.com','mail.google.com','accounts.google.com','drive.google.com','facebook.com','instagram.com','x.com','twitter.com','github.com','soundcloud.com','spotify.com','whatsapp.com','linkedin.com','tiktok.com','netflix.com','amazon.com','paypal.com','ampsuite.com'];
+/* ---------- Osmo Cloud Browser: a real Chrome on the server, streamed into the window ---------- */
+const CLOUD={url:LS.get('osmo-cloud-url',''),key:LS.get('osmo-cloud-key',''),ws:null,state:'off',views:new Map(),active:null,fbuf:{},q:[]};
+if(!CLOUD.key){try{CLOUD.key=Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('')}catch(e){CLOUD.key=(Math.random().toString(36)+Date.now().toString(36)+Math.random().toString(36)).slice(2)}LS.set('osmo-cloud-key',CLOUD.key)}
+const cloudOn=()=>!NATIVE&&!!CLOUD.url;
+function cloudNorm(v){v=String(v||'').trim();if(!v)return '';if(!/^https?:\/\//.test(v))v='https://'+v;try{const x=new URL(v);let h=x.host;
+ const m=h.match(/^(.+?)(-\d+)?\.app\.github\.dev$/);if(m)h=m[1]+'-8787.app.github.dev';else{const g=h.match(/^([a-z0-9-]+)\.github\.dev$/);if(g)h=g[1]+'-8787.app.github.dev'}
+ return (x.protocol==='http:'?'http://':'https://')+h}catch(e){return ''}}
+function cloudSet(v){CLOUD.url=cloudNorm(v);LS.set('osmo-cloud-url',CLOUD.url);if(CLOUD.ws){const w=CLOUD.ws;CLOUD.ws=null;try{w.close()}catch(e){}}CLOUD.state='off';if(CLOUD.url)cloudConnect();cloudStatus(CLOUD.url?CLOUD.state:'off');refreshAll()}
+function cloudSend(m){if(CLOUD.state==='ok'&&CLOUD.ws&&CLOUD.ws.readyState===1)CLOUD.ws.send(JSON.stringify(m));else{if(m.t!=='mouse'&&m.t!=='key')CLOUD.q.push(m);cloudConnect()}}
+function cloudStatus(st,msg){CLOUD.state=st;CLOUD.msg=msg||'';CLOUD.views.forEach(v=>v.status());document.querySelectorAll('.cpill').forEach(e=>cloudPill(e))}
+function cloudPill(e){const L={ok:['מחובר','var(--a2)'],wait:['מתחבר…','var(--wr)'],down:['כבוי','var(--dg)'],denied:['שייך לחיבור אחר','var(--dg)'],bad:['כתובת לא תקינה','var(--dg)'],off:['לא מוגדר','var(--mu)']}[CLOUD.state]||['',''];e.textContent=L[0];e.style.color=L[1]}
+function cloudConnect(){if(!cloudOn()||(CLOUD.ws&&CLOUD.ws.readyState<2))return;const x=CLOUD.url.replace(/^http/,'ws')+'/ws';
+ let ws;try{ws=new WebSocket(x)}catch(e){return cloudStatus('bad')}CLOUD.ws=ws;ws.binaryType='blob';cloudStatus('wait');
+ ws.onopen=()=>ws.send(JSON.stringify({t:'auth',key:CLOUD.key}));
+ ws.onmessage=ev=>{if(typeof ev.data!=='string'){const v=CLOUD.active;if(v)v.frame(ev.data.slice(1));return}let m;try{m=JSON.parse(ev.data)}catch(e){return}cloudMsg(m)};
+ ws.onclose=()=>{if(CLOUD.ws!==ws)return;CLOUD.ws=null;const was=CLOUD.state;cloudStatus(was==='denied'?'denied':'down');clearTimeout(CLOUD.rt);if(CLOUD.views.size&&was!=='denied')CLOUD.rt=setTimeout(cloudConnect,5000)}}
+function cloudMsg(m){
+ if(m.t==='ok'){cloudStatus('ok');(m.tabs||[]).forEach(t=>{if(!CLOUD.views.has(t.id))CLOUD.ws.send(JSON.stringify({t:'close',id:t.id}))});
+  CLOUD.views.forEach(v=>v.reopen());const q=CLOUD.q;CLOUD.q=[];q.forEach(x=>CLOUD.ws.send(JSON.stringify(x)));if(CLOUD.active)CLOUD.active.activate();return}
+ if(m.t==='denied'){cloudStatus('denied');return}
+ const v=typeof m.id==='string'&&CLOUD.views.get(m.id);
+ if(m.t==='info'&&v)return v.info(String(m.url||''),String(m.title||''));
+ if(m.t==='gone'&&v)return v.gone();
+ if(m.t==='popup'){const id=String(m.id),u=String(m.url||'');const w=Object.values(W).filter(x=>x.app==='web'&&x.adoptCloud).sort((a,b)=>b.el.style.zIndex-a.el.style.zIndex)[0];
+  if(w){focus(w.id);w.adoptCloud(id,u)}else{const o=openApp('web','osmo://adopt');o&&o.adoptCloud&&o.adoptCloud(id,u,true)}return}
+ if(m.t==='dl'){const n=String(m.name||'');toast(m.state==='start'?'מוריד: '+n:m.state==='completed'?'ההורדה הסתיימה: '+n:m.state==='big'?'הקובץ גדול מ-300MB ונשאר בשרת: '+n:'ההורדה בוטלה: '+n);return}
+ if(m.t==='file'){const fid=String(m.fid),b=CLOUD.fbuf[fid]||(CLOUD.fbuf[fid]=[]);b[m.i]=m.data;if(b.filter(Boolean).length===m.n){delete CLOUD.fbuf[fid];
+  const blob=new Blob(b.map(x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0)))),name=String(m.name||'download').replace(/[\\/]/g,'_');
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+  if(blob.size<1.5e6){const r=new FileReader();r.onload=()=>put(uniq(HOME+'/Downloads',name.replace(/(\.[^.]+)?$/,''),(name.match(/\.[^.]+$/)||[''])[0]),F(r.result));TXTX.test(name)?r.readAsText(blob):r.readAsDataURL(blob)}}return}
+ if(m.t==='err')toast('דפדפן הענן: '+String(m.m||''))}
+const KC={Enter:13,Backspace:8,Tab:9,Escape:27,ArrowLeft:37,ArrowUp:38,ArrowRight:39,ArrowDown:40,Delete:46,Home:36,End:35,PageUp:33,PageDown:34,' ':32,Shift:16,Control:17,Alt:18,Meta:91,Insert:45,F5:116};
+function CloudView(id,box,cb){
+ const el=document.createElement('div');el.className='cvw';el.innerHTML='<canvas tabindex="0" aria-label="דף אינטרנט בדפדפן הענן"></canvas><div class="cst"></div>';box.appendChild(el);
+ const cv=el.querySelector('canvas'),cx=cv.getContext('2d'),st=el.querySelector('.cst');
+ const v={id,el,opened:false,url:'',got:false};let lw=0,lh=0,mt=0,last=null,busy=false,nextB=null;
+ v.frame=b=>{if(busy){nextB=b;return}busy=true;createImageBitmap(b).then(bm=>{if(cv.width!==bm.width||cv.height!==bm.height){cv.width=bm.width;cv.height=bm.height}cx.drawImage(bm,0,0);bm.close();if(!v.got){v.got=true;v.status()}}).catch(()=>{}).finally(()=>{busy=false;if(nextB){const n=nextB;nextB=null;v.frame(n)}})};
+ v.status=()=>{const s=CLOUD.state;if(s==='ok'&&v.got){st.hidden=true;return}st.hidden=false;
+  st.innerHTML=s==='ok'||s==='wait'?`<div class="spin"></div><b>${s==='ok'?'טוען את הדף…':'מתחבר לדפדפן הענן…'}</b>`:
+  s==='denied'?`<b>דפדפן הענן הזה מקושר ל-Osmo OS אחר</b><small>כדי לקשר אותו מחדש, הרץ בטרמינל של ה-Codespace: <span class="mono">rm ~/.osmo-cloud-key</span></small>`:
+  `<b>דפדפן הענן כבוי</b><small>הדלק את ה-Codespace שלך ב-GitHub, ואחרי כדקה הדף ייטען כאן לבד.</small><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><a class="btn p" href="https://github.com/codespaces" target="_blank" rel="noopener" style="text-decoration:none">${ico('pow')} הדלק ב-GitHub</a><button class="btn" data-cretry="1">נסה שוב</button></div>`;
+  const r=st.querySelector('[data-cretry]');if(r)r.onclick=()=>cloudConnect()};
+ v.load=u=>{v.url=u;v.got=v.got&&v.opened;if(!v.opened){v.opened=true;cloudSend({t:'open',id,url:u})}else cloudSend({t:'go',id,url:u});v.status()};
+ v.reopen=()=>{if(v.opened&&v.url&&CLOUD.ws)CLOUD.ws.send(JSON.stringify({t:'open',id,url:v.url}))};
+ v.activate=()=>{CLOUD.active=v;size(true);cloudSend({t:'show',id})};
+ v.info=(u,t)=>{if(/^https?:/.test(u)&&u!==v.seen){v.seen=u;v.url=u;cb.nav(u)}if(t&&!u.includes(t))cb.title(t)};
+ v.gone=()=>{v.opened=false;cb.gone&&cb.gone()};
+ v.show=on=>{el.classList.toggle('h',!on);if(on){v.activate();v.status()}};
+ v.remove=()=>{cloudSend({t:'close',id});CLOUD.views.delete(id);if(CLOUD.active===v)CLOUD.active=null;ro.disconnect();el.remove()};
+ v.cmd=t=>cloudSend({t,id});
+ function size(force){if(CLOUD.active!==v||el.classList.contains('h'))return;const r=el.getBoundingClientRect(),w=Math.round(r.width),h=Math.round(r.height);if(!w||!h||(!force&&w===lw&&h===lh))return;lw=w;lh=h;clearTimeout(v.szt);v.szt=setTimeout(()=>cloudSend({t:'size',w,h}),force?0:180)}
+ const ro=new ResizeObserver(()=>size());ro.observe(el);
+ const pos=e=>{const r=cv.getBoundingClientRect();return {x:Math.round((e.clientX-r.left)*(cv.width||r.width)/r.width),y:Math.round((e.clientY-r.top)*(cv.height||r.height)/r.height)}};
+ const mods=e=>({a:e.altKey,c:e.ctrlKey,m:e.metaKey,s:e.shiftKey});
+ const BTN=['left','middle','right'];
+ cv.addEventListener('pointerdown',e=>{cv.focus({preventScroll:true});cv.setPointerCapture(e.pointerId);const p=pos(e);cloudSend({t:'mouse',id,type:'mousePressed',...p,button:BTN[e.button]||'left',buttons:e.buttons,clickCount:e.detail||1,mods:mods(e)});e.preventDefault()});
+ cv.addEventListener('pointerup',e=>{const p=pos(e);cloudSend({t:'mouse',id,type:'mouseReleased',...p,button:BTN[e.button]||'left',buttons:e.buttons,clickCount:e.detail||1,mods:mods(e)})});
+ cv.addEventListener('pointermove',e=>{last=e;if(mt)return;mt=requestAnimationFrame(()=>{mt=0;const p=pos(last);cloudSend({t:'mouse',id,type:'mouseMoved',...p,button:last.buttons&1?'left':'none',buttons:last.buttons,mods:mods(last)})})});
+ cv.addEventListener('wheel',e=>{e.preventDefault();const k=e.deltaMode===1?40:e.deltaMode===2?800:1,p=pos(e);cloudSend({t:'mouse',id,type:'mouseWheel',...p,dx:e.deltaX*k,dy:e.deltaY*k,mods:mods(e)})},{passive:false});
+ cv.addEventListener('contextmenu',e=>e.preventDefault());
+ const key=(e,type)=>{const printable=e.key.length===1&&!e.ctrlKey&&!e.metaKey;const kc=KC[e.key]||(e.key.length===1?e.key.toUpperCase().charCodeAt(0):e.keyCode||0);
+  cloudSend({t:'key',id,type,key:e.key,code:e.code,kc,text:type==='down'&&printable?e.key:'',mods:mods(e)})};
+ cv.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='v')return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='l')return;e.preventDefault();e.stopPropagation();key(e,'down')});
+ cv.addEventListener('keyup',e=>{e.preventDefault();key(e,'up')});
+ cv.addEventListener('paste',e=>{const t=e.clipboardData&&e.clipboardData.getData('text');if(t){e.preventDefault();cloudSend({t:'text',id,text:t})}});
+ CLOUD.views.set(id,v);v.status();return v}
+function cloudBox(){return `<div class="cloudbox"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b style="display:flex;gap:8px;align-items:center">${ico('globe')} דפדפן ענן: גלישה אמיתית בכל אתר</b><span class="cpill mono"></span></div>
+ <small style="color:var(--so)">Chrome אמיתי רץ ב-GitHub Codespaces ומוצג כאן, בתוך החלון. Beatport, יוטיוב, Gmail וכל אתר אחר.</small>
+ <form class="cform" style="display:flex;gap:8px;flex-wrap:wrap"><input class="mono" dir="ltr" placeholder="כתובת ה-Codespace (…github.dev)" aria-label="כתובת דפדפן הענן" style="flex:1;min-width:200px"><button class="btn p">חבר</button>${CLOUD.url?'<button class="btn" type="button" data-coff="1">נתק</button>':''}</form>
+ <small style="color:var(--mu)">אין לך Codespace? <a href="https://codespaces.new/${REPO}?quickstart=1" target="_blank" rel="noopener" style="color:var(--ac)">צור אחד ב-GitHub</a>. הוא נכבה לבד כשלא גולשים; כדי להדליק שוב: <a href="https://github.com/codespaces" target="_blank" rel="noopener" style="color:var(--ac)">github.com/codespaces</a></small></div>`}
+function cloudBoxWire(root){const f=root.querySelector('.cform');if(!f)return;const i=f.querySelector('input');i.value=CLOUD.url;root.querySelectorAll('.cpill').forEach(e=>cloudPill(e));
+ f.addEventListener('submit',e=>{e.preventDefault();if(!cloudNorm(i.value))return toast('הכתובת לא תקינה');cloudSet(i.value);toast('מתחבר לדפדפן הענן…')});
+ const off=f.querySelector('[data-coff]');if(off)off.onclick=()=>{cloudSet('');toast('דפדפן הענן נותק')}}
 const BM0=[['Google','https://www.google.com'],['YouTube','https://www.youtube.com'],['Beatport · Osmo Music','https://www.beatport.com/label/osmo-music/110720'],['SoundCloud','https://soundcloud.com'],['Gmail','https://mail.google.com'],['ynet','https://www.ynet.co.il'],['Reversal Agency','https://reversalagency.com/artists/rafael-osmo'],['GitHub','https://github.com/osmomusic']];
 let BM=LS.get('osmo-bm',null)||BM0,BH=LS.get('osmo-bh',[]);
 function browserApp(o,arg){
@@ -537,7 +618,16 @@ function browserApp(o,arg){
  const q=s=>o.bd.querySelector(s),url=q('.url'),box=q('.bpg');box.innerHTML='<div class="bin"></div>';const pg=box.querySelector('.bin');
  o.newTab=u=>newTab(u);
  const stamp=()=>new Date().toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'});
- const hideWv=()=>{pg.style.visibility='';tabs.forEach(t=>t.wv&&t.wv.classList.add('h'))};
+ const hideWv=()=>{pg.style.visibility='';tabs.forEach(t=>{t.wv&&t.wv.classList.add('h');t.cv&&t.cv.el.classList.add('h')})};
+ function showCv(t,u){pg.style.visibility='hidden';pg.innerHTML='';
+  if(!t.cv){t.cv=CloudView('o'+Math.random().toString(36).slice(2,10),box,{nav:x=>navd(t,x),title:x=>{t.title=x;if(t===T())o.title('דפדפן — '+x);tabsR()},gone:()=>{}});t.own=true;t.wvUrl=u;t.cv.load(u)}
+  else if(t.wvUrl!==u||!t.cv.opened){t.own=true;t.wvUrl=u;t.cv.load(u)}
+  t.cv.show(true)}
+ o.adoptCloud=(id,u,rep)=>{if(rep&&tabs.length===1&&tabs[0].h.length===1&&/^osmo:/.test(tabs[0].h[0]))tabs.pop();
+  const t={h:[/^https?:/.test(u)?u:'about:blank'],i:0,own:!/^https?:/.test(u)};tabs.push(t);cur=tabs.length-1;
+  t.cv=CloudView(id,box,{nav:x=>navd(t,x),title:x=>{t.title=x;if(t===T())o.title('דפדפן — '+x);tabsR()},gone:()=>{}});t.cv.opened=true;t.cv.url=u;t.wvUrl=t.h[0];render()};
+ o.onfocus=()=>{const t=T();if(t&&t.cv&&!t.cv.el.classList.contains('h'))t.cv.activate()};
+ o.off.push(()=>tabs.forEach(t=>t.cv&&t.cv.remove()));
  function showWv(t,u){pg.style.visibility='hidden';pg.innerHTML='';
   if(!t.wv){const w=document.createElement('webview');w.className='wv';w.setAttribute('partition','persist:osmo');w.setAttribute('allowpopups','');t.own=true;t.wvUrl=u;w.setAttribute('src',u);
    w.addEventListener('did-navigate',ev=>navd(t,ev.url));w.addEventListener('did-navigate-in-page',ev=>{if(ev.isMainFrame)navd(t,ev.url)});
@@ -554,12 +644,12 @@ function browserApp(o,arg){
  const T=()=>tabs[cur],U=()=>T().h[T().i];
  const titleOf=u=>{if(u==='osmo://home')return 'כרטיסייה חדשה';if(u==='osmo://history')return 'היסטוריה';if(u==='osmo://bookmarks')return 'מועדפים';if(u.startsWith('file://'))return split(u.slice(7))[1]||'/';const g=u.match(/google\.com\/search\?q=([^&]+)/);if(g)return decodeURIComponent(g[1])+' - חיפוש';const b=BM.find(x=>x[1]===u);return b?b[0]:host(u)};
  const saveB=()=>{LS.set('osmo-bm',BM);LS.set('osmo-bh',BH.slice(0,200))};
- function tabsR(){q('.btabs').innerHTML=tabs.map((t,j)=>`<div class="btab${j===cur?' on':''}" data-t="${j}" role="button" tabindex="0"><span>${esc(t.title&&NATIVE&&/^https?:/.test(t.h[t.i])?t.title:titleOf(t.h[t.i]))}</span><i data-c="${j}" aria-label="סגור כרטיסייה">${ico('x')}</i></div>`).join('')+`<button class="bnt" data-n="1" aria-label="כרטיסייה חדשה">${ico('plus')}</button>`}
+ function tabsR(){q('.btabs').innerHTML=tabs.map((t,j)=>`<div class="btab${j===cur?' on':''}" data-t="${j}" role="button" tabindex="0"><span>${esc(t.title&&(NATIVE||cloudOn())&&/^https?:/.test(t.h[t.i])?t.title:titleOf(t.h[t.i]))}</span><i data-c="${j}" aria-label="סגור כרטיסייה">${ico('x')}</i></div>`).join('')+`<button class="bnt" data-n="1" aria-label="כרטיסייה חדשה">${ico('plus')}</button>`}
  function bmR(){q('.bmb').innerHTML=BM.map(b=>`<button data-go="${esc(b[1])}">${fav(b[1],b[0])}${esc(b[0])}</button>`).join('')}
  function render(){const u=U();url.value=u.startsWith('osmo://home')?'':u;o.title('דפדפן — '+titleOf(u));
   q('[data-k=b]').disabled=T().i===0;q('[data-k=f]').disabled=T().i>=T().h.length-1;q('.st').classList.toggle('on',BM.some(b=>b[1]===u));tabsR();
   pg.scrollTop=0;hideWv();
-  if(u==='osmo://home'){pg.innerHTML=`<div class="bhome"><svg class="logo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="url(#lg)" stroke-width="6"/><circle cx="32" cy="32" r="9" fill="url(#lg)"/></svg><h2>Osmo Browser</h2><form class="hs"><input placeholder="חפש בגוגל או הקלד כתובת" aria-label="חיפוש"><button class="btn p">חפש</button></form><div class="dial">${BM.map(b=>`<button data-go="${esc(b[1])}">${fav(b[1],b[0])}<span>${esc(b[0])}</span></button>`).join('')}</div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn" data-go="osmo://history">היסטוריה</button><button class="btn" data-go="osmo://bookmarks">ניהול מועדפים</button><button class="btn" data-go="file:///home/rafi">הקבצים שלי</button>${NATIVE?'':`<a class="btn p" href="${WIN_DL}" target="_blank" rel="noopener" style="text-decoration:none">${ico('down')} Osmo OS ל-Windows — גלישה בכל אתר</a>`}</div></div>`;return}
+  if(u==='osmo://home'){setTimeout(()=>cloudBoxWire(pg),0);pg.innerHTML=`<div class="bhome"><svg class="logo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="url(#lg)" stroke-width="6"/><circle cx="32" cy="32" r="9" fill="url(#lg)"/></svg><h2>Osmo Browser</h2><form class="hs"><input placeholder="חפש בגוגל או הקלד כתובת" aria-label="חיפוש"><button class="btn p">חפש</button></form>${NATIVE?'':cloudBox()}<div class="dial">${BM.map(b=>`<button data-go="${esc(b[1])}">${fav(b[1],b[0])}<span>${esc(b[0])}</span></button>`).join('')}</div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn" data-go="osmo://history">היסטוריה</button><button class="btn" data-go="osmo://bookmarks">ניהול מועדפים</button><button class="btn" data-go="file:///home/rafi">הקבצים שלי</button>${NATIVE?'':`<a class="btn p" href="${WIN_DL}" target="_blank" rel="noopener" style="text-decoration:none">${ico('down')} Osmo OS ל-Windows — גלישה בכל אתר</a>`}</div></div>`;return}
   if(u==='osmo://history'){pg.innerHTML=`<div class="bpage"><h3>היסטוריית גלישה</h3>${BH.length?BH.map(h=>`<div class="r"><button class="lk mono" data-go="${esc(h.u)}">${esc(h.u)}</button><small class="mono" style="color:var(--mu)">${esc(h.t)}</small></div>`).join('')+'<button class="btn d" data-clr="1" style="justify-self:start">נקה היסטוריה</button>':'<p style="color:var(--mu)">אין היסטוריה עדיין</p>'}</div>`;return}
   if(u==='osmo://bookmarks'){pg.innerHTML=`<div class="bpage"><h3>מועדפים</h3>${BM.map((b,j)=>`<div class="r"><span style="display:flex;gap:10px;align-items:center;overflow:hidden">${fav(b[1],b[0])}<button class="lk" data-go="${esc(b[1])}">${esc(b[0])}</button></span><button class="btn d" data-rb="${j}">הסר</button></div>`).join('')}<button class="btn" data-rst="1" style="justify-self:start">שחזר מועדפים ברירת מחדל</button></div>`;return}
   if(u.startsWith('file://')){const p=norm(u.slice(7)||'/','/'),n=node(p);
@@ -568,6 +658,7 @@ function browserApp(o,arg){
    pg.innerHTML=/^data:image\//.test(n.d)?`<div class="iv"><img alt="${esc(split(p)[1])}"></div>`:`<div class="bpage"><h3>${esc(split(p)[1])}</h3><pre></pre></div>`;
    if(/^data:image\//.test(n.d))pg.querySelector('img').src=n.d;else pg.querySelector('pre').textContent=n.d;return}
   if(NATIVE&&/^https?:/.test(u)){T().title='';showWv(T(),u);return}
+  if(cloudOn()&&(/^https?:/.test(u)||(T().cv&&u==='about:blank'))){showCv(T(),u);return}
   const yt=u.match(/(?:youtube\.com\/watch\?(?:.*&)?v=|youtu\.be\/)([\w-]{6,})/);
   const blocked=!yt&&NOFRAME.some(d=>host(u)===d||host(u).endsWith('.'+d));
   if(CAN_FRAME&&blocked){pg.innerHTML=`<div class="ext">${fav(u)}<h3 style="margin:0;font:700 22px var(--hd)">${esc(titleOf(u))}</h3><span class="mono" style="color:var(--so);word-break:break-all">${esc(u)}</span><p style="margin:0;color:var(--so)">האתר הזה חוסם הצגה בתוך מערכות אחרות, ולכן הוא לא נטען בתוך החלון.</p><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn p" data-rem="1">${ico('pc')} פתח במחשב המרוחק</button><a class="btn" target="_blank" rel="noopener noreferrer">${ico('ext')} פתח בחוץ</a></div><small>בגרסת Windows של Osmo OS כל אתר נפתח כאן, בתוך החלון: <a href="${WIN_DL}" target="_blank" rel="noopener" style="color:var(--ac)">הורד את Osmo OS ל-Windows</a></small></div>`;pg.querySelector('a').href=u;pg.querySelector('[data-rem]').onclick=()=>openApp('remote');return}
@@ -577,12 +668,12 @@ function browserApp(o,arg){
   pg.querySelector('a').href=u}
  function go(raw,push=true){const u=fix(raw),t=T();if(push){t.h=t.h.slice(0,t.i+1);if(t.h[t.i]!==u){t.h.push(u);t.i++}}
   if(/^https?:/.test(u)){BH.unshift({u,t:new Date().toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'})});saveB()}render()}
- function newTab(u){tabs.push({h:['osmo://home'],i:0});cur=tabs.length-1;if(u)go(u);else{render();setTimeout(()=>url.focus(),30)}}
- function closeTab(j){tabs[j].wv&&tabs[j].wv.remove();tabs.splice(j,1);if(!tabs.length)return closeWin(o.id);if(cur>=tabs.length||cur>j)cur=Math.max(0,cur-1);render()}
+ function newTab(u){tabs.push({h:['osmo://home'],i:0});cur=tabs.length-1;if(u==='osmo://adopt')return render();if(u)go(u);else{render();setTimeout(()=>url.focus(),30)}}
+ function closeTab(j){tabs[j].wv&&tabs[j].wv.remove();tabs[j].cv&&tabs[j].cv.remove();tabs.splice(j,1);if(!tabs.length)return closeWin(o.id);if(cur>=tabs.length||cur>j)cur=Math.max(0,cur-1);render()}
  q('.bnav form').addEventListener('submit',e=>{e.preventDefault();go(url.value);url.blur()});
  url.addEventListener('focus',()=>url.select());
  q('.bnav').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.k;const t=T();
-  if(k==='b'&&t.i>0){t.i--;render()}if(k==='f'&&t.i<t.h.length-1){t.i++;render()}if(k==='r'){if(NATIVE&&t.wv&&/^https?:/.test(U()))t.wv.reload();else render()}if(k==='h')go('osmo://home');
+  if(k==='b'&&t.i>0){t.i--;render()}if(k==='f'&&t.i<t.h.length-1){t.i++;render()}if(k==='r'){if(NATIVE&&t.wv&&/^https?:/.test(U()))t.wv.reload();else if(cloudOn()&&t.cv&&/^https?:/.test(U()))t.cv.cmd('reload');else render()}if(k==='h')go('osmo://home');
   if(k==='s'){const u=U();const j=BM.findIndex(b=>b[1]===u);if(j>=0){BM.splice(j,1);toast('הוסר מהמועדפים')}else{BM.push([titleOf(u),u]);toast('נוסף למועדפים')}saveB();bmR();render()}});
  q('.btabs').addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c){e.stopPropagation();return closeTab(+c.dataset.c)}if(e.target.closest('[data-n]'))return newTab();const t=e.target.closest('[data-t]');if(t){cur=+t.dataset.t;render()}});
  q('.btabs').addEventListener('auxclick',e=>{const t=e.target.closest('[data-t]');if(t&&e.button===1)closeTab(+t.dataset.t)});
