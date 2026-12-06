@@ -1,0 +1,55 @@
+name: Build Osmo OS for Windows
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'desktop/**'
+      - '.github/workflows/build-windows.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Copy the Osmo OS interface into the app
+        shell: bash
+        run: |
+          mkdir -p desktop/app
+          cp index.html desktop/app/index.html
+
+      - name: Install
+        working-directory: desktop
+        run: npm install --no-audit --no-fund
+
+      - name: Build the Windows installer
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npx electron-builder --win nsis --publish never
+
+      - name: Publish the installer as a GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Osmo OS for Windows 1.0.${{ github.run_number }}
+          make_latest: true
+          body: |
+            **Osmo OS for Windows** — Osmo Softwares
+
+            Download **Osmo-OS-Setup.exe**, run it, and Osmo OS opens on your desktop.
+            The built-in browser opens any website inside the system (Beatport, YouTube, Gmail…).
+
+            Windows may show "Windows protected your PC" because the installer is not code-signed:
+            click **More info** → **Run anyway**.
+          files: desktop/dist/Osmo-OS-Setup.exe

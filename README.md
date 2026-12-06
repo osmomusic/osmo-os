@@ -7,6 +7,14 @@
 | **Osmo OS (ממשק)** | GitHub Pages | שולחן עבודה בדפדפן: חלונות, טרמינל, קבצים, דפדפן, משחקים. מצב טלפון בסגנון אנדרואיד |
 | **מחשב מרוחק** | GitHub Codespaces | מחשב לינוקס אמיתי בענן עם Google Chrome, נפתח בכל דפדפן |
 
+## Osmo OS ל-Windows: גלישה בכל אתר בתוך המערכת
+
+**[הורד את Osmo-OS-Setup.exe](https://github.com/osmomusic/osmo-os/releases/latest/download/Osmo-OS-Setup.exe)**
+
+גרסת Windows מריצה את Osmo OS עם מנוע Chromium אמיתי. הדפדפן שבתוך המערכת פותח כל אתר, כולל Beatport, יוטיוב ו-Gmail, עם כרטיסיות, היסטוריה, מועדפים והורדות לתיקיית ההורדות של Windows. F11 עובר למסך מלא.
+את קובץ ההתקנה בונה GitHub Actions אוטומטית בכל עדכון (`.github/workflows/build-windows.yml`), והוא מתפרסם ב-Releases.
+ההתקנה לא חתומה דיגיטלית, ולכן Windows עשוי להציג "Windows protected your PC". לוחצים **More info** ואז **Run anyway**.
+
 ## 1. הפעלת הממשק (GitHub Pages)
 
 1. ב-GitHub: **Settings → Pages**
@@ -36,6 +44,7 @@
 ## קבצים
 
 - `index.html`: ממשק Osmo OS
+- `desktop/`: אפליקציית Windows (Electron): `main.js`, `preload.js`, `package.json`
 - `.devcontainer/devcontainer.json`: הגדרת המחשב המרוחק (Ubuntu עם שולחן עבודה בדפדפן דרך noVNC)
 - `.devcontainer/setup.sh`: התקנת Google Chrome וגופנים בעברית (רץ פעם אחת)
 - `.devcontainer/start.sh`: פתיחת Chrome אוטומטית בכל הפעלה

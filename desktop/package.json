@@ -1,0 +1,33 @@
+{
+  "name": "osmo-os",
+  "productName": "Osmo OS",
+  "version": "1.0.0",
+  "description": "Osmo OS — desktop system with a full built-in web browser. By Osmo Softwares.",
+  "author": "Osmo Softwares",
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --publish never"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.osmosoftwares.osmoos",
+    "productName": "Osmo OS",
+    "copyright": "Osmo Softwares",
+    "files": ["main.js", "preload.js", "app/**"],
+    "directories": { "output": "dist" },
+    "win": { "target": "nsis", "icon": "icon.png" },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Osmo-OS-Setup.${ext}",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Osmo OS"
+    }
+  }
+}
