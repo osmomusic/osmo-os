@@ -2,6 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Osmo OS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -144,8 +145,9 @@ a.btn{color:var(--tx)}a.btn.p{color:#0b1030}
 <style>
 .win{position:fixed;display:flex;flex-direction:column;background:linear-gradient(160deg,rgba(34,42,116,.74),rgba(18,20,66,.82));backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 24px 70px rgba(4,6,30,.6),inset 0 1px 0 rgba(255,255,255,.1);overflow:hidden;animation:pop .18s ease-out}
 .win.fo{border-color:var(--ls);box-shadow:0 0 0 1px rgba(167,139,250,.25),0 28px 80px rgba(4,6,30,.7),inset 0 1px 0 rgba(255,255,255,.14)}
-.win.mx{left:12px!important;top:56px!important;width:calc(100% - 24px)!important;height:calc(100% - 56px - 100px)!important}
+.win.mx{left:0!important;top:0!important;width:100%!important;height:calc(100% - 94px)!important;border-radius:0;border-width:0 0 1px 0;z-index:4900}
 .win.mn{display:none}
+body.maxed #top{display:none}
 .win:fullscreen{left:0!important;top:0!important;width:100vw!important;height:100vh!important;border-radius:0;border:0}
 @keyframes pop{from{transform:scale(.96);opacity:0}}
 .tb{height:42px;flex:none;display:flex;align-items:center;justify-content:space-between;padding-inline:14px 6px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border-bottom:1px solid var(--line);cursor:grab;touch-action:none}
@@ -214,7 +216,7 @@ a.btn{color:var(--tx)}a.btn.p{color:#0b1030}
   <button id="stb" title="כל האפליקציות" aria-label="כל האפליקציות"><svg class="i" viewBox="0 0 24 24"><path d="M5 4h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM15 4h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM5 14h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zM15 14h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1z"/></svg></button>
   <label class="dsearch"><svg class="i" viewBox="0 0 24 24"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"/></svg><input id="dq" placeholder="חפש הכל…" autocomplete="off" aria-label="חיפוש"></label>
   <div id="tasks"></div>
-  <div id="tray"><button id="asst" title="Osmo Assistant" aria-label="עוזר"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 11v2"/></svg></button><span class="dsep"></span><button id="dset" title="הגדרות" aria-label="הגדרות"></button><span class="dsep"></span><button id="pwr" title="נעילה" aria-label="נעילה"></button></div>
+  <div id="tray"><button id="asst" title="Osmo Assistant" aria-label="עוזר"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 11v2"/></svg></button><span class="dsep"></span><button id="dfull" title="מסך מלא" aria-label="מסך מלא"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="dset" title="הגדרות" aria-label="הגדרות"></button><span class="dsep"></span><button id="pwr" title="נעילה" aria-label="נעילה"></button></div>
 </div>
 <div id="start"><div class="sh"><input id="sq" placeholder="חפש אפליקציה…" autocomplete="off"></div><div id="sapps"></div>
   <div class="sf"><div class="us"><span class="av">U</span>User</div><div style="display:flex;gap:4px"><button class="btn" id="lockb">התנתק</button><button class="btn" id="rbt" title="הפעלה מחדש"></button></div></div></div>
@@ -566,9 +568,9 @@ function openApp(id,arg){
  const o={id:wid,app:id,el,bd:el.querySelector('.bd'),title:t=>{el.querySelector('.tt').textContent=t;o.t=t;renderTasks()},t:a.n,off:[]};
  W[wid]=o;
  el.addEventListener('pointerdown',()=>focus(wid),true);
- el.querySelector('.wb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.a;if(k==='x')closeWin(wid);else if(k==='min'){el.classList.add('mn');el.classList.remove('fo');renderTasks()}else el.classList.toggle('mx')});
+ el.querySelector('.wb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.a;if(k==='x')closeWin(wid);else if(k==='min'){el.classList.add('mn');el.classList.remove('fo');renderTasks()}else el.classList.toggle('mx');renderTasks()});
  drag(el.querySelector('.tb'),el,'m');drag(el.querySelector('.rs'),el,'r');
- el.querySelector('.tb').addEventListener('dblclick',e=>{if(!e.target.closest('button'))el.classList.toggle('mx')});
+ el.querySelector('.tb').addEventListener('dblclick',e=>{if(!e.target.closest('button')){el.classList.toggle('mx');renderTasks()}});
  if(a.max)el.classList.add('mx');
  a.run(o,arg);focus(wid);return o}
 function drag(h,el,mode){h.addEventListener('pointerdown',e=>{
@@ -582,7 +584,7 @@ function closeWin(id){const w=W[id];if(!w)return;w.off.forEach(f=>f());w.el.remo
 const focused=()=>Object.values(W).find(w=>w.el.classList.contains('fo'));
 const PIN=['files','web','piano','paint','notes','store'];
 const HUE={files:205,web:235,piano:265,paint:290,notes:215,store:250,term:200,calc:225,snake:160,set:240,task:190,about:230,remote:210,img:300};
-function renderTasks(){const ws=Object.values(W),run=new Set(ws.map(w=>w.app)),f=focused(),extra=[...run].filter(a=>!PIN.includes(a));
+function renderTasks(){document.body.classList.toggle('maxed',[...document.querySelectorAll('.win.mx')].some(w=>!w.classList.contains('mn')));const ws=Object.values(W),run=new Set(ws.map(w=>w.app)),f=focused(),extra=[...run].filter(a=>!PIN.includes(a));
  const b=a=>APPS[a]?`<button class="dk${run.has(a)?' run':''}${f&&f.app===a&&!f.el.classList.contains('mn')?' fo':''}" data-app="${a}" title="${esc(APPS[a].n)}" aria-label="${esc(APPS[a].n)}" style="--h:${HUE[a]??(a.length*37%360)}">${ico(APPS[a].ic)}</button>`:'';
  $('#tasks').innerHTML=PIN.map(b).join('')+(extra.length?'<span class="dsep"></span>'+extra.map(b).join(''):'')}
 $('#tasks').addEventListener('click',e=>{const b=e.target.closest('.dk');if(!b)return;const ws=Object.values(W).filter(x=>x.app===b.dataset.app).sort((p,q)=>q.el.style.zIndex-p.el.style.zIndex);if(!ws.length)return openApp(b.dataset.app);const w=ws[0];if(w.el.classList.contains('fo')&&!w.el.classList.contains('mn')){w.el.classList.add('mn');w.el.classList.remove('fo');renderTasks()}else focus(w.id)});
@@ -900,7 +902,7 @@ function browserApp(o,arg){
  url.addEventListener('focus',()=>url.select());
  q('.bnav').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.k;const t=T();
   if(k==='b'&&t.i>0){t.i--;render()}if(k==='f'&&t.i<t.h.length-1){t.i++;render()}if(k==='r'){if(NATIVE&&t.wv&&/^https?:/.test(U()))t.wv.reload();else if(cloudOn()&&t.cv&&/^https?:/.test(U()))t.cv.cmd('reload');else render()}if(k==='h')go('osmo://home');
-  if(k==='fs'){const el=o.el;try{document.fullscreenElement?document.exitFullscreen():el.requestFullscreen()}catch(e){el.classList.add('mx')}}
+  if(k==='fs'){const el=o.el;if(document.fullscreenElement===el){document.exitFullscreen().catch(()=>{})}else{el.classList.add('mx');(el.requestFullscreen?el.requestFullscreen():Promise.reject()).catch(()=>{})}}
   if(k==='s'){const u=U();const j=BM.findIndex(b=>b[1]===u);if(j>=0){BM.splice(j,1);toast('הוסר מהמועדפים')}else{BM.push([titleOf(u),u]);toast('נוסף למועדפים')}saveB();bmR();render()}});
  q('.btabs').addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c){e.stopPropagation();return closeTab(+c.dataset.c)}if(e.target.closest('[data-n]'))return newTab();const t=e.target.closest('[data-t]');if(t){cur=+t.dataset.t;render()}});
  q('.btabs').addEventListener('auxclick',e=>{const t=e.target.closest('[data-t]');if(t&&e.button===1)closeTab(+t.dataset.t)});
@@ -1160,6 +1162,7 @@ $('#dq').addEventListener('focus',()=>{renderStart($('#dq').value);$('#start').c
 $('#dq').addEventListener('input',e=>{renderStart(e.target.value);$('#start').classList.add('on')});
 $('#dq').addEventListener('keydown',e=>{if(e.key==='Enter'){const v=e.target.value.trim(),b=$('#sapps .di');closeStart();e.target.value='';e.target.blur();if(b&&v)openApp(b.dataset.app);else runCmd(v)}if(e.key==='Escape'){closeStart();e.target.blur()}});
 $('#asst').onclick=()=>{if(!S.widgets){S.widgets=true;applySet()}setTimeout(()=>$('#aif input').focus(),50)};
+$('#dfull').onclick=()=>{document.fullscreenElement?document.exitFullscreen().catch(()=>{}):goFull()};
 $('#dset').innerHTML=ico('gear');$('#dset').onclick=()=>openApp('set');
 $('#pwr').innerHTML=ico('pow');$('#pwr').onclick=()=>lock();
 addEventListener('resize',()=>{clearTimeout(sceneT);sceneT=setTimeout(()=>{if(S.wall>=0&&(WALL[S.wall]||{}).scene)applySet()},400)});
@@ -1181,13 +1184,14 @@ setInterval(clocks,1000);clocks();
 const LOGIN_HASH='527b8fc902e84553f30a6de62ca3197916bbed0f7b1ea4d814efd4e14e8c4ac0';
 async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')}
 let failN=0,failUntil=0;
+function goFull(){const d=document.documentElement;if(document.fullscreenElement||!d.requestFullscreen)return;d.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}
 const locked=()=>$('#lock').style.display!=='none'&&!$('#lock').classList.contains('go');
 function lock(){const l=$('#lock');l.style.display='grid';$('#lu').value='';$('#lpw').value='';$('#lerr').textContent='';requestAnimationFrame(()=>{l.classList.remove('go');setTimeout(()=>$('#lu').focus(),80)})}
 function unlock(){const l=$('#lock');if(l.classList.contains('go'))return;l.classList.add('go');setTimeout(()=>{l.style.display='none'},460)}
 $('#lf').addEventListener('submit',async e=>{e.preventDefault();const err=$('#lerr');
  if(Date.now()<failUntil){err.textContent=`יותר מדי ניסיונות. נסה שוב בעוד ${Math.ceil((failUntil-Date.now())/1000)} שניות`;return}
  let ok=false;try{ok=(await sha256($('#lu').value+'\n'+$('#lpw').value))===LOGIN_HASH}catch(x){ok=false;err.textContent='הדפדפן הזה לא תומך בכניסה מאובטחת';return}
- if(ok){failN=0;err.textContent='';$('#lpw').value='';unlock();return}
+ if(ok){failN=0;err.textContent='';$('#lpw').value='';unlock();goFull();return}
  failN++;if(failN>=5){failUntil=Date.now()+30000;failN=0}
  err.textContent='שם המשתמש או הסיסמה שגויים';$('#lpw').value='';const f=$('#lf');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');$('#lpw').focus()});
 addEventListener('keydown',e=>{if(locked())return;if(e.key==='Escape')closeStart();if(e.key==='Meta'&&!isPh())$('#stb').click()});
