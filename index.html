@@ -343,6 +343,20 @@ webview.wv.h{visibility:hidden;pointer-events:none}
 .ntg button{display:grid;justify-items:center;gap:6px;padding:10px 4px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:12.5px;color:var(--tx)}
 .ntg button:hover{background:rgba(110,231,255,.14);border-color:var(--ls)}.ntg svg.i{color:var(--ac)}
 @media (max-width:640px){.nside{width:58px}.nside span{display:none}.nmain{padding:12px}}
+.fx{display:flex;height:100%}
+.fside{flex:none;width:170px;padding:10px;display:flex;flex-direction:column;gap:2px;border-inline-end:1px solid var(--line);background:rgba(8,10,40,.25);overflow:auto}
+.fside button{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;text-align:start;color:var(--so);font-size:14px}
+.fside button:hover{background:rgba(255,255,255,.06)}.fside button.on{background:rgba(110,231,255,.14);color:var(--tx)}.fside svg.i{width:18px;height:18px;color:var(--ac)}
+.fmain{flex:1;display:flex;flex-direction:column;min-width:0}
+.fmain .fg{flex:1;overflow:auto;align-content:start}
+.crumb{flex:1 1 220px;display:flex;align-items:center;gap:2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;direction:ltr;white-space:nowrap;min-height:40px;padding:0 8px;border-radius:12px;background:rgba(10,14,52,.45);border:1px solid var(--line);font-size:14px}
+.crumb button{padding:4px 6px;border-radius:8px}.crumb button:hover{background:rgba(255,255,255,.1)}.crumb span{color:var(--mu)}
+.fg .di{height:auto;padding:10px 4px}.fg .empty{grid-column:1/-1}
+.fmain .tool .btn{white-space:nowrap}
+@media (max-width:1100px){.fmain .tool .btn .lbl{display:none}}.fg .di small{color:var(--mu);font-size:11px}
+.fren{width:90px;padding:2px 6px;font-size:13px;text-align:center}
+.fst{flex:none;padding:6px 14px;font-size:12px;color:var(--mu);border-top:1px solid var(--line);direction:ltr;text-align:right}
+@media (max-width:640px){.fside{width:56px}.fside span{display:none}}
 /* browser */
 .br{display:flex;flex-direction:column;height:100%}
 .btabs{display:flex;gap:2px;padding:6px 6px 0;background:rgba(5,8,13,.6);overflow-x:auto;scrollbar-width:none;flex:none}
@@ -662,12 +676,12 @@ function termApp(o,arg){
   tree:()=>{const lines=[sp()];const w=(n,pre)=>{const ks=Object.keys(n.c);ks.forEach((k,i)=>{const last=i===ks.length-1;lines.push(pre+(last?'└── ':'├── ')+k+(n.c[k].t==='d'?'/':''));if(n.c[k].t==='d')w(n.c[k],pre+(last?'    ':'│   '))})};w(node(cwd),'');p(lines.join('\n'))},
   nano:a=>{if(!a[0])return p('nano: missing file');const t=norm(a[0],cwd);if(!node(t))put(t,F());openApp('notes',t)},
   browse:a=>openApp('web',a[0]),
-  myip:()=>{p('…');NET.myip().then(r=>{const i=r.info||{};p(`IPv4: ${r.ip4||'-'}\nIPv6: ${r.ip6||'-'}\nISP:  ${i.connection&&i.connection.isp||'-'}\nGeo:  ${[i.city,i.country].filter(Boolean).join(', ')||'-'}`)}).catch(e=>p('myip: '+e.message)).finally(()=>{tm.scrollTop=tm.scrollHeight})},
+  myip:()=>{p('…');NET.myip().then(r=>{const i=r.info||{};p(r.anon?`Anonymous IP: ${r.anon}  (cloud browser exit)\nOwner:        ${i.connection&&(i.connection.org||i.connection.isp)||'-'}\nReal IP:      hidden`:'Real IP: hidden. Connect the cloud browser for an anonymous address.')}).catch(e=>p('myip: '+e.message)).finally(()=>{tm.scrollTop=tm.scrollHeight})},
   dig:a=>{const t=(a.find(x=>/^[A-Za-z]{1,6}$/.test(x)&&DNSTYPE&&Object.values(DNSTYPE).includes(x.toUpperCase()))||'A').toUpperCase(),n=a.find(x=>x.includes('.'));if(!n)return p('usage: dig <domain> [A|AAAA|MX|NS|TXT|CNAME|SOA|CAA]');
    NET.dns(n,t).then(j=>{p(`;; status: ${RCODE[j.Status]||j.Status}  AD: ${j.AD?1:0}\n;; ANSWER SECTION:\n`+((j.Answer||[]).map(x=>`${x.name.padEnd(28)} ${String(x.TTL).padStart(6)}  IN  ${(DNSTYPE[x.type]||x.type).padEnd(6)} ${x.data}`).join('\n')||';; (no records)'))}).catch(e=>p('dig: '+e.message)).finally(()=>{tm.scrollTop=tm.scrollHeight})},
   nslookup:a=>C.dig(a),host:a=>C.dig(a),
   whois:a=>{if(!a[0])return p('usage: whois <domain|ip>');NET.rdap(a[0]).then(({j})=>{const ev=k=>{const x=(j.events||[]).find(v=>v.eventAction===k);return x?x.eventDate.slice(0,10):'-'};p(`Name:        ${j.ldhName||j.name||a[0]}\nCreated:     ${ev('registration')}\nExpires:     ${ev('expiration')}\nStatus:      ${(j.status||[]).join(', ')||'-'}\nNameservers: ${(j.nameservers||[]).map(n=>n.ldhName).join(', ')||'-'}`)}).catch(()=>p('whois: no RDAP data for '+a[0])).finally(()=>{tm.scrollTop=tm.scrollHeight})},
-  ipinfo:a=>{(a[0]?NET.ipinfo(a[0]):NET.myip().then(r=>r.info)).then(i=>p(`IP:      ${i.ip}\nISP:     ${i.connection&&i.connection.isp||'-'}\nASN:     ${i.connection&&i.connection.asn?'AS'+i.connection.asn:'-'}\nCountry: ${i.country||'-'}\nCity:    ${i.city||'-'}`)).catch(e=>p('ipinfo: '+e.message)).finally(()=>{tm.scrollTop=tm.scrollHeight})},
+  ipinfo:a=>{if(!a[0])return p('usage: ipinfo <ip|domain>');(NET.ipinfo(a[0])).then(i=>p(`IP:      ${i.ip}\nISP:     ${i.connection&&i.connection.isp||'-'}\nASN:     ${i.connection&&i.connection.asn?'AS'+i.connection.asn:'-'}\nCountry: ${i.country||'-'}\nCity:    ${i.city||'-'}`)).catch(e=>p('ipinfo: '+e.message)).finally(()=>{tm.scrollTop=tm.scrollHeight})},
   ipcalc:a=>{const r=subnet(a.join(' '));p(r?r.map(([k,v])=>`${k}: ${v}`).join('\n'):'usage: ipcalc 192.168.1.10/24')},
   sha256sum:a=>{hashes(a.join(' ')).then(h=>p(h[1][1]))},
   apt:a=>{const c=a[0],xs=a.slice(1);if(c==='list'){return p(catalog().map(x=>`${x.id.padEnd(12)} ${INST.includes(x.id)?'[installed]':'           '} ${x.n}`).join('\n'))}
@@ -699,24 +713,40 @@ function termApp(o,arg){
 
 function filesApp(o,arg){
  let cwd=arg&&node(arg)?.t==='d'?arg:HOME,sel=null;
- o.bd.innerHTML=`<div class="tool"><button class="btn" data-k="up" title="למעלה" aria-label="תיקייה למעלה">${ico('up')}</button><input class="pth mono" aria-label="נתיב"><button class="btn" data-k="nd">${ico('plus')} תיקייה</button><button class="btn" data-k="nf">${ico('note')} קובץ</button><button class="btn" data-k="ul" title="העלה קבצים מהמחשב">${ico('upl')} העלה</button><button class="btn" data-k="dl" title="הורד למחשב">${ico('down')} הורד</button><button class="btn d" data-k="rm" aria-label="מחק">${ico('trash')}</button><input type="file" multiple hidden></div><div class="fg"></div>`;
+ const PL=[['בית',HOME,'home'],['שולחן עבודה',HOME+'/Desktop','pc'],['מסמכים',HOME+'/Documents','note'],['מוזיקה',HOME+'/Music','music'],['תמונות',HOME+'/Pictures','img'],['הורדות',HOME+'/Downloads','down']];
+ o.bd.innerHTML=`<div class="fx"><nav class="fside">${PL.map(([n,p,i])=>`<button data-p="${esc(p)}">${ico(i)}<span>${n}</span></button>`).join('')}</nav><div class="fmain"><div class="tool"><button class="btn" data-k="up" title="למעלה" aria-label="תיקייה למעלה">${ico('up')}</button><div class="crumb"></div><button class="btn" data-k="nd" title="תיקייה חדשה" aria-label="תיקייה חדשה">${ico('plus')}<span class="lbl">תיקייה</span></button><button class="btn" data-k="nf" title="קובץ חדש" aria-label="קובץ חדש">${ico('note')}<span class="lbl">קובץ</span></button><button class="btn" data-k="ul" title="העלה קבצים מהמחשב" aria-label="העלה">${ico('upl')}<span class="lbl">העלה</span></button><input type="file" multiple hidden></div><div class="fg"></div><div class="fst"></div></div></div>`;
  const fin=o.bd.querySelector('input[type=file]');
  fin.addEventListener('change',()=>{[...fin.files].forEach(f=>{if(f.size>1.5e6)return toast(f.name+': גדול מדי (עד 1.5MB)');const r=new FileReader();r.onload=()=>{put(uniq(cwd,f.name.replace(/(\.[^.]+)?$/,''),(f.name.match(/\.[^.]+$/)||[''])[0]),F(r.result));toast('הועלה: '+f.name)};TXTX.test(f.name)?r.readAsText(f):r.readAsDataURL(f)});fin.value=''});
- const g=o.bd.querySelector('.fg'),pth=o.bd.querySelector('.pth');
- o.refresh=()=>{const n=node(cwd);if(!n){cwd=HOME;return o.refresh()}pth.value=cwd;o.title('קבצים — '+(split(cwd)[1]||'/'));
+ const g=o.bd.querySelector('.fg'),cr=o.bd.querySelector('.crumb'),st=o.bd.querySelector('.fst');
+ const full=k=>cwd+(cwd==='/'?'':'/')+k;
+ const sz=v=>v.t==='d'?`${Object.keys(v.c).length} פריטים`:(()=>{const b=/^data:/.test(v.d)?Math.round((v.d.length-v.d.indexOf(',')-1)*.75):new Blob([v.d]).size;return b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(1)+' MB'})();
+ o.refresh=()=>{const n=node(cwd);if(!n){cwd=HOME;return o.refresh()}o.title('קבצים — '+(split(cwd)[1]||'/'));
+  const parts=cwd.split('/').filter(Boolean);cr.innerHTML=`<button data-c="/">/</button>`+parts.map((p,i)=>`<span>›</span><button data-c="${esc('/'+parts.slice(0,i+1).join('/'))}">${esc(p)}</button>`).join('');
+  o.bd.querySelectorAll('.fside button').forEach(b=>b.classList.toggle('on',b.dataset.p===cwd));
   const ks=Object.keys(n.c).sort((x,y)=>(n.c[y].t==='d')-(n.c[x].t==='d')||x.localeCompare(y));
-  g.innerHTML=ks.length?ks.map(k=>`<button class="di${sel===k?' sel':''}" data-n="${esc(k)}"><span class="ib">${ico(fIcon(k,n.c[k]))}</span><span>${esc(k)}</span></button>`).join(''):'<div class="empty">התיקייה ריקה</div>'};
- g.addEventListener('click',e=>{const b=e.target.closest('.di');sel=b?b.dataset.n:null;o.refresh();if(b&&isPh())go(b.dataset.n)});
- g.addEventListener('dblclick',e=>{const b=e.target.closest('.di');if(b)go(b.dataset.n)});
- const go=k=>{const t=norm(k,cwd),n=node(t);if(n.t==='d'){cwd=t;sel=null;o.refresh()}else openPath(t)};
- pth.addEventListener('change',()=>{const t=norm(pth.value,'/');if(node(t)?.t==='d'){cwd=t;o.refresh()}else{toast('הנתיב לא קיים');pth.value=cwd}});
- o.bd.querySelector('.tool').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.k;
+  g.innerHTML=ks.length?ks.map(k=>`<button class="di${sel===k?' sel':''}" data-n="${esc(k)}" title="${esc(k)}"><span class="ib">${ico(fIcon(k,n.c[k]))}</span><span>${esc(k)}</span><small>${esc(sz(n.c[k]))}</small></button>`).join(''):'<div class="empty">התיקייה ריקה. אפשר ליצור כאן תיקייה או קובץ, או להעלות מהמחשב.</div>';
+  st.textContent=`${ks.length} פריטים · ${cwd}`};
+ const go=k=>{const t=full(k),n=node(t);if(!n)return;if(n.t==='d'){cwd=t;sel=null;o.refresh()}else openPath(t)};
+ g.addEventListener('click',e=>{const b=e.target.closest('.di');if(b)go(b.dataset.n)});
+ g.addEventListener('keydown',e=>{const b=e.target.closest('.di');if(!b)return;if(e.key==='Delete'){menuDo('rm',b.dataset.n)}if(e.key==='F2')menuDo('mv',b.dataset.n)});
+ const menuDo=(c,k)=>{const t=full(k);
+  if(c==='open')go(k);
+  if(c==='dl'){const n=node(t);if(n&&n.t==='d')return toast('אפשר להוריד רק קבצים');dl(t)}
+  if(c==='rm'){del(t);toast('נמחק: '+k);sel=null}
+  if(c==='mv'){const b=g.querySelector(`.di[data-n="${CSS.escape(k)}"]`);if(!b)return;const inp=document.createElement('input');inp.value=k;inp.className='fren';const box=document.createElement('div');box.className='di sel';box.innerHTML=b.querySelector('.ib').outerHTML;box.appendChild(inp);b.replaceWith(box);const t0=Date.now();setTimeout(()=>{inp.focus();inp.select()},0);
+   let fin2=false;const done=ok=>{if(fin2)return;fin2=true;const nn=inp.value.trim().replace(/[\/]/g,'');if(ok&&nn&&nn!==k){if(node(full(nn)))return toast('כבר קיים פריט בשם הזה'),o.refresh();const v=node(t);del(t);put(full(nn),v);toast('השם שונה')}else o.refresh()};
+   inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();done(true)}if(e.key==='Escape'){e.preventDefault();done(false)}});inp.addEventListener('click',e=>e.stopPropagation());inp.addEventListener('blur',()=>{if(Date.now()-t0<400){setTimeout(()=>inp.focus(),0);return}done(true)})}};
+ g.addEventListener('contextmenu',e=>{const b=e.target.closest('.di');if(!b)return;e.preventDefault();e.stopPropagation();const k=b.dataset.n;sel=k;g.querySelectorAll('.di').forEach(x=>x.classList.toggle('sel',x===b));const isD=node(full(k)).t==='d';
+  const m=$('#ctx');m.innerHTML=`<button data-f="open">${ico(isD?'fold':'ext')} פתח</button>${isD?'':`<button data-f="dl">${ico('down')} הורד למחשב</button>`}<button data-f="mv">${ico('pen')} שנה שם</button><button data-f="rm" style="color:var(--dg)">${ico('trash')} מחק</button>`;
+  Object.assign(m.style,{display:'block',left:Math.min(e.clientX,innerWidth-210)+'px',top:Math.min(e.clientY,innerHeight-200)+'px'});
+  m.onclick=ev=>{const c=ev.target.closest('[data-f]')?.dataset.f;m.style.display='none';m.onclick=null;if(c)menuDo(c,k)}});
+ cr.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cwd=b.dataset.c;sel=null;o.refresh()}});
+ o.bd.querySelector('.fside').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b&&node(b.dataset.p)){cwd=b.dataset.p;sel=null;o.refresh()}});
+ o.bd.querySelector('.tool').addEventListener('click',e=>{const k=e.target.closest('button[data-k]')?.dataset.k;
   if(k==='up'){cwd=split(cwd)[0];sel=null;o.refresh()}
   if(k==='nd')put(uniq(cwd,'תיקייה חדשה',''),D());
   if(k==='nf')put(uniq(cwd,'מסמך חדש','.txt'),F());
-  if(k==='ul')fin.click();
-  if(k==='dl'){if(!sel)return toast('בחר קובץ קודם');dl(cwd+(cwd==='/'?'':'/')+sel)}
-  if(k==='rm'){if(!sel)return toast('בחר קובץ או תיקייה קודם');del(cwd+(cwd==='/'?'':'/')+sel);toast('נמחק: '+sel);sel=null}});
+  if(k==='ul')fin.click()});
  o.refresh()}
 
 function notesApp(o,arg){
@@ -811,7 +841,9 @@ function cloudConnect(){if(!cloudOn()||(CLOUD.ws&&CLOUD.ws.readyState<2))return;
  ws.onopen=()=>ws.send(JSON.stringify({t:'auth',key:CLOUD.key}));
  ws.onmessage=ev=>{if(typeof ev.data!=='string'){const u8=new Uint8Array(ev.data),n=u8[1],fid=new TextDecoder().decode(u8.subarray(2,2+n)),v=CLOUD.views.get(fid);if(v&&v===CLOUD.active)v.frame(new Blob([u8.subarray(2+n)],{type:'image/jpeg'}));return}let m;try{m=JSON.parse(ev.data)}catch(e){return}cloudMsg(m)};
  ws.onclose=()=>{if(CLOUD.ws!==ws)return;CLOUD.ws=null;const was=CLOUD.state;cloudStatus(was==='denied'?'denied':'down');clearTimeout(CLOUD.rt);if(CLOUD.views.size&&was!=='denied')CLOUD.rt=setTimeout(cloudConnect,5000)}}
-function cloudMsg(m){
+const CWAIT={};let cwN=0;
+function cloudAsk(m,ms){return new Promise((res,rej)=>{const id='q'+(++cwN);CWAIT[id]=res;cloudSend({...m,rid:id});setTimeout(()=>{if(CWAIT[id]){delete CWAIT[id];rej(new Error('timeout'))}},ms||10000)})}
+function cloudMsg(m){if(m.rid&&CWAIT[m.rid]){const f=CWAIT[m.rid];delete CWAIT[m.rid];f(m);return}
  if(m.t==='ok'){cloudStatus('ok');(m.tabs||[]).forEach(t=>{if(!CLOUD.views.has(t.id))CLOUD.ws.send(JSON.stringify({t:'close',id:t.id}))});
   CLOUD.views.forEach(v=>v.reopen());const q=CLOUD.q;CLOUD.q=[];q.forEach(x=>CLOUD.ws.send(JSON.stringify(x)));if(CLOUD.active)CLOUD.active.activate();return}
  if(m.t==='denied'){cloudStatus('denied');return}
@@ -1050,9 +1082,9 @@ function watchApp(o){
 /* ---------- network tools (read-only lookups, Kali-style) ---------- */
 async function jget(url,ms=9000,opt={}){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{...opt,signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
 const NET={
- myip:async()=>{const v4=await jget('https://api.ipify.org?format=json').catch(()=>null),v6=await jget('https://api64.ipify.org?format=json').catch(()=>null);
-  const ip=(v4&&v4.ip)||(v6&&v6.ip);if(!ip)throw new Error('אין חיבור לשירות');const info=await jget('https://ipwho.is/'+encodeURIComponent(ip)).catch(()=>null);
-  return {ip4:v4&&v4.ip,ip6:v6&&v6.ip!==(v4&&v4.ip)?v6.ip:'',info}},
+ // the real address is never shown: only the anonymous exit address of the cloud browser
+ myip:async()=>{if(!cloudOn())return {anon:null,reason:'off'};const r=await cloudAsk({t:'myip'},15000).catch(()=>null);if(!r||!r.ip)return {anon:null,reason:'down'};
+  const info=await jget('https://ipwho.is/'+encodeURIComponent(r.ip)).catch(()=>null);return {anon:r.ip,info}},
  ipinfo:async q=>{q=String(q||'').trim();if(!q)throw new Error('הזן כתובת IP או דומיין');let ip=q;if(!/^[\d.:a-f]+$/i.test(q)){const d=await NET.dns(q,'A');const a=d.Answer&&d.Answer.find(x=>x.type===1);if(!a)throw new Error('לא נמצאה כתובת IP לדומיין');ip=a.data}
   const j=await jget('https://ipwho.is/'+encodeURIComponent(ip));if(j.success===false)throw new Error(j.message||'לא נמצא מידע');return j},
  dns:(name,type)=>jget(`https://dns.google/resolve?name=${encodeURIComponent(String(name).trim().replace(/^https?:\/\//,'').replace(/\/.*$/,''))}&type=${encodeURIComponent(type)}`),
@@ -1086,8 +1118,10 @@ function netApp(o,arg){
  const head=(t,d)=>`<h2 class="nh">${esc(t)}</h2><p class="nd">${esc(d)}</p>`;
  const form=(ph,extra='',val='')=>`<form class="nf"><input class="mono" dir="ltr" placeholder="${esc(ph)}" value="${esc(val)}" aria-label="${esc(ph)}">${extra}<button class="btn p">בדוק</button></form><div class="nout"></div>`;
  const V={
-  myip:async()=>{main.innerHTML=head('הכתובת שלי','כתובת ה-IP הציבורית שלך, ספק האינטרנט והמיקום המשוער שלה.')+'<div class="nout"></div><button class="btn" data-re="1">רענן</button>';const out=main.querySelector('.nout');busy(out);
-   try{const r=await NET.myip(),i=r.info||{};out.innerHTML=`<div class="nbig mono">${esc(r.ip4||r.ip6)}</div>`+kv([['IPv4',r.ip4],['IPv6',r.ip6||'אין / זהה'],['ספק (ISP)',i.connection&&i.connection.isp],['ארגון',i.connection&&i.connection.org],['ASN',i.connection&&i.connection.asn?'AS'+i.connection.asn:''],['מדינה',i.country],['עיר',[i.city,i.region].filter(Boolean).join(', ')],['אזור זמן',i.timezone&&i.timezone.id],['קואורדינטות',i.latitude!=null?`${i.latitude}, ${i.longitude}`:'']])+'<p class="nd">המיקום הוא לפי ספק האינטרנט, לא מיקום מדויק.</p>'}catch(e){fail(out,e)}},
+  myip:async()=>{main.innerHTML=head('הכתובת שלי','הכתובת האמיתית שלך מוסתרת ולא מוצגת בשום מקום במערכת.')+'<div class="nout"></div><button class="btn" data-re="1">רענן</button>';const out=main.querySelector('.nout');busy(out);
+   try{const r=await NET.myip(),i=r.info||{};
+    if(!r.anon){out.innerHTML=`<div class="nbig mono">•••.•••.•••.•••</div><p class="nd">הכתובת האמיתית מוסתרת. ${r.reason==='off'?'חבר את דפדפן הענן (בדף הבית של הדפדפן) כדי לגלוש עם כתובת אנונימית.':'דפדפן הענן כבוי כרגע. הדלק את ה-Codespace כדי לקבל כתובת אנונימית.'}</p>`;return}
+    out.innerHTML=`<span class="live">כתובת אנונימית</span><div class="nbig mono">${esc(r.anon)}</div>`+kv([['מי מחזיק בכתובת',i.connection&&(i.connection.org||i.connection.isp)],['ASN',i.connection&&i.connection.asn?'AS'+i.connection.asn:''],['מדינה',i.country],['הכתובת האמיתית שלך','מוסתרת']])+'<p class="nd">זו הכתובת שאתרים רואים כשגולשים דרך דפדפן הענן של Osmo OS. היא שייכת לשרת של GitHub, לא לך.</p>'}catch(e){fail(out,e)}},
   dns:()=>{main.innerHTML=head('בדיקת DNS','רשומות DNS של דומיין, דרך Google Public DNS (כמו dig / nslookup).')+form('example.com',`<select aria-label="סוג רשומה">${['ALL','A','AAAA','MX','NS','TXT','CNAME','SOA','CAA','PTR'].map(t=>`<option>${t}</option>`).join('')}</select>`);
    main.querySelector('.nf').onsubmit=async e=>{e.preventDefault();const out=main.querySelector('.nout'),q=e.target.querySelector('input').value.trim(),ty=e.target.querySelector('select').value;if(!q)return;busy(out);
     try{let name=q;if(ty==='PTR'&&ipInt(q)!==null)name=q.split('.').reverse().join('.')+'.in-addr.arpa';
@@ -1181,7 +1215,7 @@ $('#sapps').addEventListener('click',e=>{const b=e.target.closest('.di');if(b)op
 $('#lockb').onclick=()=>{closeStart();lock()};$('#rbt').innerHTML=ico('pow');$('#rbt').onclick=()=>{closeStart();reboot()};
 
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#start,#stb,.dsearch'))closeStart();if(!e.target.closest('#npanel,#bell'))$('#npanel').classList.remove('on');if(!e.target.closest('#ctx'))$('#ctx').style.display='none'});
-$('#desk').addEventListener('contextmenu',e=>{e.preventDefault();const m=$('#ctx');
+$('#desk').addEventListener('contextmenu',e=>{if(e.target.closest('.win'))return;e.preventDefault();const m=$('#ctx');$('#ctx').onclick=null;
  m.innerHTML=`<button data-c="nd">${ico('fold')} תיקייה חדשה</button><button data-c="nf">${ico('note')} מסמך טקסט חדש</button><button data-c="t">${ico('term')} פתח טרמינל כאן</button><button data-c="s">${ico('gear')} התאמה אישית</button>`;
  Object.assign(m.style,{display:'block',left:Math.min(e.clientX,innerWidth-200)+'px',top:Math.min(e.clientY,innerHeight-200)+'px'})});
 $('#ctx').addEventListener('click',e=>{const c=e.target.closest('button')?.dataset.c;$('#ctx').style.display='none';const d=HOME+'/Desktop';

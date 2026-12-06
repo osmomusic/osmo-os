@@ -335,6 +335,13 @@ function onClient(ws) {
           else if (id) { const nt = await openTab(id, url); await show(nt); }
           break;
         }
+        case 'myip': {
+          // the server's public address: what websites see when browsing through the cloud browser
+          let ip = '';
+          try { ip = (await (await fetch('https://api.ipify.org?format=json')).json()).ip; } catch (e) {}
+          ws.sendText(JSON.stringify({ t: 'myip', rid: String(m.rid || ''), ip }));
+          break;
+        }
         case 'go': if (t) await navigate(t, String(m.url || '')); break;
         case 'show': if (t) await show(t); break;
         case 'back': case 'fwd': {
