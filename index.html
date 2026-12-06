@@ -32,6 +32,106 @@ a.btn{color:var(--tx)}a.btn.p{color:#0b1030}
 .btn.d{color:var(--dg);border-color:rgba(255,93,115,.35)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* Fluent-style theme (light / dark): light surfaces, centered taskbar, centered start menu, square caption buttons */
+:root[data-ot=fluent]{color-scheme:light;--bg:#f3f3f3;--bg2:#ffffff;--sf:rgba(243,243,243,.9);--sfs:#fbfbfb;--line:rgba(0,0,0,.08);--ls:rgba(0,0,0,.16);--tx:#1b1b1b;--mu:#6b6b6b;--so:#424242;--a2:#0067c0;--wr:#9d5d00;--dg:#c42b1c;--glass:rgba(249,249,249,.8);--win:rgba(249,249,249,.96);--tbar:rgba(238,241,246,.85);--hover:rgba(0,0,0,.05);--input:#fff;--card:#fff;--l:42%}
+:root[data-ot=fluentdark]{color-scheme:dark;--bg:#202020;--bg2:#272727;--sf:rgba(44,44,44,.9);--sfs:#2d2d2d;--line:rgba(255,255,255,.08);--ls:rgba(255,255,255,.16);--tx:#fff;--mu:#a8a8a8;--so:#d6d6d6;--a2:#4cc2ff;--dg:#ff99a4;--glass:rgba(40,40,40,.82);--win:rgba(32,32,32,.96);--tbar:rgba(28,28,28,.86);--hover:rgba(255,255,255,.07);--input:rgba(255,255,255,.06);--card:#2d2d2d;--l:66%}
+:root[data-ot^=fluent]{--he:'Segoe UI Variable Text','Segoe UI','Heebo',system-ui,sans-serif;--hd:'Segoe UI Variable Display','Segoe UI','Heebo',sans-serif;--r:8px;--grad:var(--ac)}
+:root[data-ot^=fluent] body{font-size:14px}
+:root[data-ot^=fluent] input,:root[data-ot^=fluent] select,:root[data-ot^=fluent] textarea{background:var(--input);border:1px solid var(--line);border-bottom-color:var(--ls);border-radius:4px;font-size:14px}
+:root[data-ot^=fluent] input:focus,:root[data-ot^=fluent] textarea:focus{border-bottom:2px solid var(--ac);outline:none}
+:root[data-ot^=fluent] .btn{border-radius:4px;background:var(--card);border:1px solid var(--line);min-height:32px;padding:5px 12px}
+:root[data-ot^=fluent] .btn:hover{background:var(--hover);border-color:var(--ls)}
+:root[data-ot^=fluent] .btn.p,:root[data-ot^=fluent] a.btn.p{background:var(--ac);color:#fff;border-color:transparent;font-weight:600}
+:root[data-ot=fluentdark] .btn.p,:root[data-ot=fluentdark] a.btn.p{color:#000}
+:root[data-ot^=fluent] .btn.p:hover{box-shadow:none;filter:brightness(1.08)}
+:root[data-ot^=fluent] .btn.d{color:var(--dg)}
+:root[data-ot^=fluent] .glass{background:var(--glass);border:1px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.14);backdrop-filter:blur(30px) saturate(125%);-webkit-backdrop-filter:blur(30px) saturate(125%)}
+:root[data-ot^=fluent] .win{background:var(--win);border:1px solid var(--ls);border-radius:8px;box-shadow:0 8px 32px rgba(0,0,0,.22);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px)}
+:root[data-ot^=fluent] .win.fo{box-shadow:0 14px 44px rgba(0,0,0,.3);border-color:var(--ls)}
+:root[data-ot^=fluent] .win.mx{height:calc(100% - 48px)!important;border-radius:0}
+:root[data-ot^=fluent] .tb{height:34px;padding-inline:12px 0;background:transparent;border-bottom:0}
+:root[data-ot^=fluent] .tb .ti{font-weight:400;font-size:12.5px}
+:root[data-ot^=fluent] .tb .ti svg{color:var(--ac);width:16px;height:16px}
+:root[data-ot^=fluent] .wb button{width:46px;height:34px;border-radius:0!important;color:var(--tx)}
+:root[data-ot^=fluent] .wb button:hover{background:var(--hover)}
+:root[data-ot^=fluent] .wb button[data-a=x]:hover{background:#c42b1c;color:#fff}
+:root[data-ot^=fluent] .rs{background:none}
+:root[data-ot^=fluent] .tool{background:transparent;border-bottom:1px solid var(--line)}
+:root[data-ot^=fluent] #desk{background-color:#cfe2f7}
+:root[data-ot^=fluent] #lock{display:none!important}
+:root[data-ot^=fluent] #tbar{inset:auto 0 0 0;height:48px;border-radius:0;justify-content:center;gap:4px;padding:0 8px;background:var(--tbar);border:0;border-top:1px solid var(--line);box-shadow:none;backdrop-filter:blur(30px) saturate(125%);-webkit-backdrop-filter:blur(30px) saturate(125%)}
+:root[data-ot^=fluent] #tbar::after{display:none}
+:root[data-ot^=fluent] #tasks{flex:none;gap:2px;padding:0}
+:root[data-ot^=fluent] #stb{width:40px;height:40px;border-radius:6px;color:var(--ac)}
+:root[data-ot^=fluent] #stb:hover,:root[data-ot^=fluent] #stb.on{background:var(--hover)}
+:root[data-ot^=fluent] .dsearch{width:210px;height:34px;border-radius:17px;background:var(--input);border:1px solid var(--line);color:var(--mu)}
+:root[data-ot^=fluent] .dk{width:40px;height:40px;border-radius:6px;background:transparent;border:0;box-shadow:none;color:hsl(var(--h),75%,var(--l))}
+:root[data-ot^=fluent] .dk:hover{transform:none;background:var(--hover)}
+:root[data-ot^=fluent] .dk svg.i{width:24px;height:24px;filter:none;stroke-width:1.9}
+:root[data-ot^=fluent] .dk.run::after{bottom:1px;width:6px;height:3px;border-radius:2px;background:var(--mu)}
+:root[data-ot^=fluent] .dk.fo{background:var(--hover)}:root[data-ot^=fluent] .dk.fo::after{width:16px;background:var(--ac)}
+:root[data-ot^=fluent] .dsep{height:24px}
+:root[data-ot^=fluent] #tray{position:absolute;right:6px;gap:0}
+:root[dir=ltr][data-ot^=fluent] #tray{right:auto;left:6px}
+:root[dir=ltr][data-ot^=fluent] #top{left:auto;right:6px}
+:root[dir=ltr][data-ot^=fluent] #npanel{left:auto;right:8px}
+:root[dir=ltr] #top{left:auto;right:24px}
+:root[dir=ltr] .bnav [data-k=b] svg,:root[dir=ltr] .bnav [data-k=f] svg,:root[dir=ltr] [data-k=up] svg{transform:scaleX(-1)}
+:root[dir=ltr] #npanel{left:auto;right:16px}
+:root[data-ot^=fluent] #tray button{width:40px;height:40px;border-radius:6px;color:var(--so)}
+:root[data-ot^=fluent] #tray .dsep{display:none}
+:root[data-ot^=fluent] #asst{background:transparent!important;color:var(--so)!important}
+:root[data-ot^=fluent] #tray button:hover{background:var(--hover)}
+:root[data-ot^=fluent] #top{top:auto;bottom:0;left:6px;height:48px;gap:2px;color:var(--tx);text-shadow:none;z-index:5001;font:400 12px var(--he)}
+:root[data-ot^=fluent] body.maxed #top{display:flex}
+:root[data-ot^=fluent] #top>button,:root[data-ot^=fluent] #top>#bat,:root[data-ot^=fluent] #top>#wifi{padding:6px 7px;border-radius:6px;display:flex;align-items:center;gap:4px}
+:root[data-ot^=fluent] #top>button:hover{background:var(--hover)}
+:root[data-ot^=fluent] #top svg.i{width:17px;height:17px}
+:root[data-ot^=fluent] #top .bsep{display:none}
+:root[data-ot^=fluent] #clk{display:block;text-align:right;line-height:1.35;font:400 12px var(--he);padding:4px 8px;border-radius:6px;direction:ltr}
+:root[data-ot^=fluent] #npanel{top:auto;bottom:56px;left:8px;border-radius:8px;background:var(--glass)}
+:root[data-ot^=fluent] #npanel .n{background:var(--hover)}
+:root[data-ot^=fluent] #toast{bottom:60px}
+:root[data-ot^=fluent] .ts{background:var(--win);border:1px solid var(--line);color:var(--tx);border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+:root[data-ot^=fluent] #ctx{background:var(--win);border-radius:8px;border:1px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.2)}
+:root[data-ot^=fluent] #ctx button:hover{background:var(--hover)}
+:root[data-ot^=fluent] #start{left:50%!important;right:auto;inset-inline-start:auto;transform:translateX(-50%);bottom:58px;width:min(650px,calc(100vw - 24px));max-height:min(700px,calc(100vh - 80px));background:var(--glass);border-radius:8px;border:1px solid var(--line);box-shadow:0 16px 48px rgba(0,0,0,.25);backdrop-filter:blur(40px) saturate(125%)}
+:root[data-ot^=fluent] #start.on{animation:fup .18s ease-out}
+@keyframes fup{from{opacity:0;transform:translate(-50%,24px)}}
+:root[data-ot^=fluent] #start .sh{padding:26px 30px 6px}
+:root[data-ot^=fluent] #start .sh input{border-radius:17px;height:36px;padding-inline:16px}
+:root[data-ot^=fluent] #sapps{grid-template-columns:repeat(6,minmax(0,1fr));padding:0 22px 6px;gap:2px}
+:root[data-ot^=fluent] #start .sf{background:rgba(0,0,0,.03);border-top:1px solid var(--line);padding:12px 30px}
+:root[data-ot^=fluent] .av{background:var(--ac);color:#fff}
+:root[data-ot^=fluent] .di{color:var(--tx)}
+:root[data-ot^=fluent] .di:hover,:root[data-ot^=fluent] .di.sel{background:var(--hover);border-color:transparent}
+:root[data-ot^=fluent] .di .ib{background:transparent;border:0;box-shadow:none;color:hsl(var(--h,215),75%,var(--l))}
+:root[data-ot^=fluent] .di .ib svg.i{width:30px;height:30px}
+:root[data-ot^=fluent] .di span{text-shadow:none}
+:root[data-ot^=fluent] #icons{top:12px;bottom:60px;inset-inline-start:8px!important;grid-template-rows:repeat(auto-fill,92px);gap:2px}
+:root[data-ot^=fluent] #icons .di{width:82px;height:86px;border-radius:4px}
+:root[data-ot^=fluent] #icons .di:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.3)}
+:root[data-ot^=fluent] #icons .di .ib{width:46px;height:46px;border-radius:10px;background:rgba(255,255,255,.92);box-shadow:0 2px 6px rgba(0,0,0,.18)}
+:root[data-ot^=fluent] #icons .di span:not(.ib){color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+:root[data-ot^=fluent] #icons .di .ib{color:hsl(var(--h,215),75%,42%)}
+:root[data-ot^=fluent] .shd{display:flex;justify-content:space-between;align-items:center;padding:10px 34px 6px;font-weight:600;font-size:14px}
+:root[data-ot^=fluent] .shd button{font-size:12px;padding:3px 10px;border-radius:4px;background:var(--card);border:1px solid var(--line)}
+:root[data-ot^=fluent] .nside,:root[data-ot^=fluent] .fside{background:transparent}
+:root[data-ot^=fluent] .nside button.on,:root[data-ot^=fluent] .fside button.on{background:var(--hover)}
+:root[data-ot^=fluent] .crumb{background:var(--input)}
+:root[data-ot^=fluent] .btabs{background:rgba(0,0,0,.04)}:root[data-ot^=fluent] .btab.on{background:var(--bg2)}
+:root[data-ot^=fluent] .bnav,:root[data-ot^=fluent] .bmb{background:var(--bg2)}
+:root[data-ot^=fluent] .bpg{background:var(--bg)}
+:root[data-ot^=fluent] .ai form{background:var(--input)}
+:root[data-ot^=fluent] .ntg button{background:var(--hover)}
+:root[data-ot^=fluent] .mus .bar{background:rgba(127,127,127,.25)}
+:root[data-ot=fluent] .nerr{color:#a4262c;background:#fde7e9;border-color:#f1bbbc}
+:root[data-ot=fluent] .npre{background:#f3f3f3}
+:root[data-ot^=fluent] .wclock .t,:root[data-ot^=fluent] .wclock .d{color:#fff}
+:root[data-ot^=fluent] .sc,:root[data-ot^=fluent] .met div,:root[data-ot^=fluent] .cloudbox{background:var(--card)}
+:root[data-ot^=fluent] .live::before{background:#107c10}
+</style>
 </head>
 <body>
 
@@ -48,6 +148,15 @@ a.btn{color:var(--tx)}a.btn.p{color:#0b1030}
 #lock.go{transform:translateY(-100%);opacity:0;pointer-events:none}
 #lock .t{font:300 clamp(72px,15vw,140px)/1 var(--hd);text-shadow:0 4px 30px rgba(60,40,180,.6);font-variant-numeric:tabular-nums;text-align:center}
 #lock .d{text-align:center;color:var(--so);font-size:18px;margin-top:8px}
+#langp{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;background:radial-gradient(1000px 600px at 50% 30%,#1f4fa8,transparent 70%),#0b1530;color:#fff}
+#langp[hidden]{display:none}
+#langp .lpc{display:grid;justify-items:center;gap:10px;text-align:center}
+#langp h1{margin:0;font:600 34px 'Segoe UI','Heebo',sans-serif}
+#langp p{margin:0 0 14px;color:#c9d6f2;font-size:16px}
+#langp .lpb{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+#langp .lpb button{width:200px;padding:22px 16px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;display:grid;gap:4px}
+#langp .lpb button:hover,#langp .lpb button:focus-visible{background:rgba(255,255,255,.2);border-color:#fff}
+#langp b{font-size:24px;font-weight:600}#langp small{color:#c9d6f2}
 #lock{cursor:default}
 .lk{display:grid;justify-items:center;gap:6px}
 #lf{margin-top:28px;width:min(320px,86vw);display:grid;gap:12px;padding:22px;border-radius:22px}
@@ -65,6 +174,7 @@ a.btn{color:var(--tx)}a.btn.p{color:#0b1030}
   <svg class="logo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="url(#lg)" stroke-width="6"/><circle cx="32" cy="32" r="9" fill="url(#lg)"/></svg>
   <h1>Osmo OS</h1><div class="bar"><i id="bp"></i></div><p id="bm">טוען ליבה…</p>
 </div></div>
+<div id="langp" hidden><div class="lpc"><svg class="logo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="url(#lg)" stroke-width="6"/><circle cx="32" cy="32" r="9" fill="url(#lg)"/></svg><h1>Osmo OS</h1><p>בחר שפה · Choose your language</p><div class="lpb"><button data-lang="he"><b>עברית</b><small>מימין לשמאל</small></button><button data-lang="en"><b>English</b><small>Left to right</small></button></div></div></div>
 <div id="lock"><div class="lk"><div class="t mono" id="lt">00:00</div><div class="d" id="ld"></div>
  <form id="lf" class="glass" autocomplete="off"><div class="lav"><svg class="i" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg></div>
   <label class="lfl">שם משתמש<input id="lu" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
@@ -82,6 +192,7 @@ a.btn{color:var(--tx)}a.btn.p{color:#0b1030}
 .di .ib svg.i{width:24px;height:24px}
 .di span{max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 3px #000}
 #icons.off{display:none}
+.wcol[hidden]{display:none!important}
 .wcol{position:absolute;top:24px;bottom:104px;width:340px;display:flex;flex-direction:column;gap:16px;z-index:1;overflow:hidden}
 #wgl{inset-inline-start:24px}#wgr{inset-inline-end:24px;top:64px}
 .wcard{border-radius:20px;padding:16px 18px;color:var(--tx)}
@@ -199,6 +310,13 @@ body.maxed #top{display:none}
 #start.on{display:flex;animation:pop .14s}
 #start .sh{padding:14px}
 #start .sh input{width:100%}
+.shd{padding:8px 18px 4px;font-weight:600;font-size:14px}
+#recl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:0 22px 14px}
+#recl button{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:6px;text-align:start}
+#recl button:hover{background:var(--hover,rgba(255,255,255,.06))}
+#recl button svg{color:var(--ac)}
+#recl small{display:block;color:var(--mu);font-size:11.5px}
+#recl .e{grid-column:1/-1;color:var(--mu);font-size:13px;padding:8px 10px}
 #sapps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:0 10px 10px;overflow:auto}
 #sapps .di{width:auto}
 #start .sf{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-top:1px solid var(--line);background:rgba(8,10,40,.35)}
@@ -218,8 +336,8 @@ body.maxed #top{display:none}
   <div id="tasks"></div>
   <div id="tray"><button id="asst" title="Osmo Assistant" aria-label="עוזר"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 11v2"/></svg></button><span class="dsep"></span><button id="dfull" title="מסך מלא" aria-label="מסך מלא"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="dset" title="הגדרות" aria-label="הגדרות"></button><span class="dsep"></span><button id="pwr" title="נעילה" aria-label="נעילה"></button></div>
 </div>
-<div id="start"><div class="sh"><input id="sq" placeholder="חפש אפליקציה…" autocomplete="off"></div><div id="sapps"></div>
-  <div class="sf"><div class="us"><span class="av">U</span>User</div><div style="display:flex;gap:4px"><button class="btn" id="lockb">התנתק</button><button class="btn" id="rbt" title="הפעלה מחדש"></button></div></div></div>
+<div id="start"><div class="sh"><input id="sq" placeholder="חפש אפליקציות, הגדרות ומסמכים" autocomplete="off"></div><div class="shd">מוצמדים</div><div id="sapps"></div><div class="shd">מומלצים</div><div id="recl"></div>
+  <div class="sf"><div class="us"><span class="av">U</span>User</div><div style="display:flex;gap:4px"><button class="btn" id="lockb">הפעלה מחדש</button><button class="btn" id="rbt" title="הפעלה מחדש"></button></div></div></div>
 <div id="ctx"></div><div id="toast"></div>
 
 <style>
@@ -442,12 +560,27 @@ try{for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&
 const LS={get(k,d){if(KEEPCLOUD&&KEEP.includes(k)){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}return MEM.has(k)?JSON.parse(MEM.get(k)):d},
  set(k,v){if(KEEPCLOUD&&KEEP.includes(k)){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}return}MEM.set(k,JSON.stringify(v))}};
 function setKeepCloud(on){KEEPCLOUD=on;try{localStorage.setItem('osmo-keep-cloud',on?'1':'0');if(on){localStorage.setItem('osmo-cloud-url',JSON.stringify(CLOUD.url));localStorage.setItem('osmo-cloud-key',JSON.stringify(CLOUD.key))}else KEEP.forEach(k=>localStorage.removeItem(k))}catch(e){}}
-function toast(m){try{NOTI.push({m:String(m),t:new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})});if(NOTI.length>30)NOTI.shift();topRender()}catch(e){}const t=document.createElement('div');t.className='ts';t.textContent=m;$('#toast').appendChild(t);setTimeout(()=>t.remove(),2600)}
+function toast(m){try{NOTI.push({m:String(m),t:new Date().toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'})});if(NOTI.length>30)NOTI.shift();topRender()}catch(e){}const t=document.createElement('div');t.className='ts';t.textContent=m;$('#toast').appendChild(t);setTimeout(()=>t.remove(),2600)}
 
+/* ---------- language: Hebrew (default) or English, chosen at startup ---------- */
+let LANG='he';const LOC=()=>LANG==='en'?'en-US':'he-IL';
+const I18N=[["שום דבר לא נשמר במכשיר: קבצים, הגדרות, היסטוריה, מועדפים ואפליקציות מותקנות נמחקים כשסוגרים או מרעננים את החלון. דפדפן הענן סוגר את Chrome ומוחק כניסות לחשבונות, עוגיות והורדות כשהחלון נסגר.", "Nothing is saved on this device: files, settings, history, bookmarks and installed apps are erased when you close or refresh the window. The cloud browser closes Chrome and erases sign-ins, cookies and downloads when the window closes."], ["זו מערכת הפעלה וירטואלית שרצה בדפדפן, במצב מאובטח: שום דבר לא נשמר. כשסוגרים או מרעננים את החלון, כל הקבצים וההגדרות נמחקים.", "This is a virtual operating system running in your browser, in secure mode: nothing is saved. When you close or refresh the window, all files and settings are erased."], ["חשבון חינמי: 120 שעות ליבה בחודש (כ-60 שעות על 2 ליבות). המחשב נכבה לבד כשלא משתמשים בו, והקבצים נשמרים.", "Free account: 120 core hours a month (about 60 hours on 2 cores). The computer turns off by itself when idle, and its files are kept."], ["שומר רק את כתובת ה-Codespace והמפתח שחוסם אנשים אחרים. בלי זה, בכל פתיחה צריך לקשר את דפדפן הענן מחדש.", "Keeps only the Codespace address and the key that locks others out. Without it, you need to re-link the cloud browser every time."], ["Chrome אמיתי רץ ב-GitHub Codespaces ומוצג כאן, בתוך החלון. Beatport, יוטיוב, Gmail וכל אתר אחר.", "A real Chrome runs in GitHub Codespaces and is shown here, inside the window. Beatport, YouTube, Gmail and any other site."], ["זו הכתובת שאתרים רואים כשגולשים דרך דפדפן הענן של Osmo OS. היא שייכת לשרת של GitHub, לא לך.", "This is the address websites see when you browse through the Osmo OS cloud browser. It belongs to a GitHub server, not to you."], ["הכתובת האמיתית מוסתרת. חבר את דפדפן הענן (בדף הבית של הדפדפן) כדי לגלוש עם כתובת אנונימית.", "Your real address is hidden. Connect the cloud browser (on the browser's home page) to browse with an anonymous address."], ["הכתובת האמיתית מוסתרת. דפדפן הענן כבוי כרגע. הדלק את ה-Codespace כדי לקבל כתובת אנונימית.", "Your real address is hidden. The cloud browser is off right now. Turn on the Codespace to get an anonymous address."], ["האתר יופיע כאפליקציה בשולחן העבודה. אתרים שחוסמים הצגה בתוך מערכת אחרת לא ייטענו בחלון.", "The site will appear as an app on the desktop. Sites that block being shown inside another system won't load in the window."], ["פורט ציבורי פתוח לכל מי שיש לו את הכתובת, עם הסיסמה בלבד. החזר אותו ל-Private כשסיימת.", "A public port is open to anyone with the address, protected only by the password. Set it back to Private when you're done."], ["בעלות ורישום של דומיין או כתובת IP, דרך RDAP (התחליף המודרני ל-WHOIS).", "Ownership and registration of a domain or IP address, via RDAP (the modern replacement for WHOIS)."], ["אין אפליקציה שפותחת את הקובץ הזה. אפשר להוריד אותו מאפליקציית קבצים", "No app opens this file. You can download it from the Files app"], ["האתר הזה חוסם הצגה בתוך מערכות אחרות, ולכן הוא לא נטען בתוך החלון.", "This site blocks being shown inside other systems, so it doesn't load in the window."], ["חישוב רשת, Broadcast, מסכה וטווח מארחים מכתובת CIDR (כמו ipcalc).", "Network, broadcast, mask and host range from a CIDR address (like ipcalc)."], ["רשומות DNS של דומיין, דרך Google Public DNS (כמו dig / nslookup).", "DNS records of a domain, via Google Public DNS (like dig / nslookup)."], ["התיקייה ריקה. אפשר ליצור כאן תיקייה או קובץ, או להעלות מהמחשב.", "This folder is empty. You can create a folder or file here, or upload from your computer."], ["במחשב המרוחק אפשר להוריד ולהתקין כל תוכנת לינוקס. בטרמינל שם:", "On the remote computer you can download and install any Linux software. In its terminal:"], ["כתובת לא תקינה. דוגמה: 10.0.0.5/16 או 10.0.0.5 255.255.0.0", "Invalid address. Example: 10.0.0.5/16 or 10.0.0.5 255.255.0.0"], ["גיבוב SHA לטקסט או לקובץ. נחשב בדפדפן, שום דבר לא נשלח.", "SHA hashes for text or a file. Computed in your browser; nothing is sent."], ["מציג את ה-header וה-payload של טוקן JWT. לא מאמת חתימה.", "Shows the header and payload of a JWT token. Doesn't verify the signature."], ["האתר לא נטען? חלק מהאתרים חוסמים הצגה בתוך מערכת אחרת.", "Site not loading? Some sites block being shown inside another system."], ["הכתובת האמיתית שלך מוסתרת ולא מוצגת בשום מקום במערכת.", "Your real address is hidden and never shown anywhere in the system."], ["ככל שתשתמש במערכת, הקבצים האחרונים שפתחת יופיעו כאן.", "As you use the system, the files you opened recently will appear here."], ["ומוחק כניסות לחשבונות, עוגיות והורדות כשהחלון נסגר.", "and erases sign-ins, cookies and downloads when the window closes."], ["חלק מסיומות הדומיינים, כמו co.il, לא תומכות ב-RDAP.", "Some domain endings, like co.il, don't support RDAP."], ["מחשב לינוקס אמיתי בענן של GitHub, עם Google Chrome.", "A real Linux computer in GitHub's cloud, with Google Chrome."], ["בגרסה הזו אתרים חיצוניים נפתחים בכרטיסייה רגילה.", "In this version external sites open in a regular tab."], ["בכתובת osmomusic.github.io/osmo-os הכלים עובדים.", "At osmomusic.github.io/osmo-os the tools work."], ["כדי לקשר אותו מחדש, הרץ בטרמינל של ה-Codespace:", "To link it again, run in the Codespace terminal:"], ["עורך תמונות מלא בסגנון Photoshop, רץ בתוך חלון.", "A full Photoshop-style image editor, running in a window."], ["מה הדפדפן שלך חושף לאתרים, בלי לשלוח שום דבר.", "What your browser reveals to websites, without sending anything."], ["מחברים אריחים עם אותו מספר עד שמגיעים ל-2048.", "Merge tiles with the same number until you reach 2048."], ["שלב 2: הדבק את כתובת שולחן העבודה (פורט 6080)", "Step 2: paste the desktop address (port 6080)"], ["מיקום משוער, ספק ו-ASN של כתובת IP או דומיין.", "Approximate location, provider and ASN of an IP address or domain."], ["סיסמאות אקראיות חזקות, ובדיקת חוזק של סיסמה.", "Strong random passwords, and a password strength check."], ["הורדות מ-Chrome נשמרות בתיקיית Downloads.", "Downloads from Chrome are saved in the Downloads folder."], ["הוא נכבה לבד כשלא גולשים; כדי להדליק שוב:", "It turns off by itself when idle; to turn it on again:"], ["בגרסה הזו אפליקציות אינטרנט נפתחות בחוץ.", "In this version web apps open outside."], ["שעון עצר עם הקפות, וטיימר לספירה לאחור.", "A stopwatch with laps."], ["אמיתי יש את אפליקציית \"מחשב מרוחק\".", "real browsing there's the \"Remote computer\" app."], ["זכור את חיבור דפדפן הענן במכשיר הזה", "Remember the cloud browser link on this device"], ["דפדפן הענן הזה מקושר ל-Osmo OS אחר", "This cloud browser is linked to another Osmo OS"], ["התקנה במחשב המרוחק (לינוקס אמיתי)", "Install on the remote computer (real Linux)"], ["הדפדפן הזה לא תומך בכניסה מאובטחת", "This browser doesn't support secure sign-in"], ["הדלק את ה-Codespace שלך ב-GitHub,", "Turn on your Codespace on GitHub,"], ["טאפ טמפו והדגשה של ספירה ראשונה.", "tap tempo and an accented first beat."], ["יותר מדי ניסיונות. נסה שוב בעוד", "Too many attempts. Try again in"], ["דפדפן ענן: גלישה אמיתית בכל אתר", "Cloud browser: real browsing on any site"], ["נפתח כאן, בתוך חלון של Osmo OS.", "opens here, in an Osmo OS window."], ["כתובת ה-Codespace (…github.dev)", "Codespace address (…github.dev)"], ["שגיאה: הקלט לא תקין לפענוח הזה", "Error: the input isn't valid for this decoding"], ["חיבור דפדפן הענן יישמר במכשיר", "The cloud browser link will be saved on this device"], ["ואחרי כדקה הדף ייטען כאן לבד.", "and after about a minute the page will load here by itself."], ["כאן הוא נפתח בכרטיסייה נפרדת.", "here it opens in a separate tab."], ["חפש אפליקציות, הגדרות ומסמכים", "Search apps, settings and documents"], ["שלב 1: הפעל את המחשב ב-GitHub", "Step 1: start the computer on GitHub"], ["האנציקלופדיה החופשית בעברית.", "The free encyclopedia in Hebrew."], ["אין חיבור לשירות מזג האוויר", "No connection to the weather service"], ["כל אתר נפתח כאן, בתוך החלון", "every site opens here, inside the window"], ["ומצב טלפון בסגנון אנדרואיד.", "and an Android-style phone mode."], ["לוח שרטוט ותרשימים בכתב יד.", "A hand-drawn style whiteboard and diagrams."], ["הוסף אפליקציית אינטרנט משלך", "Add your own web app"], ["לחץ שוב לאישור — הכל יימחק", "Click again to confirm — everything will be erased"], ["שם המשתמש או הסיסמה שגויים", "Wrong username or password"], ["חיבור דפדפן הענן לא יישמר", "The cloud browser link will not be saved"], ["הוא נפתח בתוך חלון במערכת", "it opens in a window in the system"], ["נקה עכשיו את מערכת הקבצים", "Clear the file system now"], ["לא נמצאה כתובת IP לדומיין", "No IP address found for the domain"], ["בגרסה הזו אין גישה לרשת.", "This version has no network access."], ["כדי לקבל כתובת אנונימית.", "to get an anonymous address."], ["השמע לא זמין בדפדפן הזה", "Sound isn't available in this browser"], ["לא ניתן לקרוא את התמונה", "Can't read the image"], ["שחזר מועדפים ברירת מחדל", "Restore default bookmarks"], ["חצים במקלדת או הכפתורים", "Arrow keys or the buttons"], ["חפש בגוגל או הקלד כתובת", "Search Google or type an address"], ["פתח אפליקציה, חפש, נגן…", "Open an app, search, play…"], ["ומוצג כאן, בתוך החלון.", "and shown here, inside the window."], ["הכתובת האמיתית מוסתרת.", "Your real address is hidden."], ["איפה מוצאים את הכתובת?", "Where do I find the address?"], ["דף אינטרנט בדפדפן הענן", "Web page in the cloud browser"], ["הזן דומיין או כתובת IP", "Enter a domain or IP address"], ["הזן כתובת IP או דומיין", "Enter an IP address or domain"], ["example.com או 8.8.8.8", "example.com or 8.8.8.8"], ["כבר קיים פריט בשם הזה", "An item with this name already exists"], ["לא מאומת או לא מוגדר", "not validated or not configured"], ["אפשר להוריד רק קבצים", "Only files can be downloaded"], ["תיקיית היעד לא קיימת", "The target folder doesn't exist"], ["אין אפליקציות פתוחות", "No open apps"], ["איך אפשר לעזור היום?", "How can I help today?"], ["חצים במקלדת או החלקה", "Arrow keys or swipe"], ["פתח את שולחן העבודה", "Open the desktop"], ["פתח את המחשב המרוחק", "Open the remote computer"], ["סמלים בשולחן העבודה", "Desktop icons"], ["גדול מדי (עד 1.5MB)", "too large (up to 1.5MB)"], ["לא נמצא מידע RDAP.", "No RDAP data found."], ["מערכת הקבצים אופסה", "File system reset"], ["מחשב מרוחק — מחובר", "Remote computer — connected"], ["הדיבור לא זמין כאן", "Speech isn't available here"], ["לא (כתובת ציבורית)", "No (public address)"], ["לא נמצאו אפליקציות", "No apps found"], ["השתק / הפעל מוזיקה", "Mute / unmute music"], ["אין היסטוריה עדיין", "No history yet"], ["מתחבר לדפדפן הענן…", "Connecting to the cloud browser…"], ["מאתחל מערכת קבצים…", "Initializing file system…"], ["Base64, URL ו-Hex.", "Base64, URL and Hex."], ["העלה קבצים מהמחשב", "Upload files from your computer"], ["מזג אוויר לא זמין", "Weather unavailable"], ["שולחן עבודה מרוחק", "Remote desktop"], ["אפליקציות אחרונות", "Recent apps"], ["הקלד סיסמה לבדיקה", "Type a password to check"], ["אין לך Codespace?", "Don't have a Codespace?"], ["Osmo OS ל-Windows", "Osmo OS for Windows"], ["רקע שולחן העבודה", "Desktop background"], ["לא נמצאו רשומות.", "No records found."], ["כתובת דפדפן הענן", "Cloud browser address"], ["פתח במחשב המרוחק", "Open on the remote computer"], ["אין אירועים היום", "No events today"], ["צור אחד ב-GitHub", "Create one on GitHub"], ["דפדפן הענן נותק", "Cloud browser disconnected"], ["הכתובת לא תקינה", "Invalid address"], ["הדומיין לא קיים", "domain does not exist"], ["העלה תמונה משלך", "Upload your own image"], ["דפדפן הענן כבוי", "The cloud browser is off"], ["מי מחזיק בכתובת", "Address owner"], ["היסטוריית גלישה", "Browsing history"], ["עיר למזג האוויר", "City for weather"], ["כל אתר נפתח כאן", "every site opens here"], ["המוזיקה הושתקה", "Music muted"], ["כן (רשת פרטית)", "Yes (private network)"], ["הקובץ גדול מדי", "File too large"], ["אין עוד מהלכים", "No more moves"], ["בחר קובץ תמונה", "Choose an image file"], ["הוסר מהמועדפים", "Removed from bookmarks"], ["לא מאמת חתימה.", "Doesn't verify the signature."], ["כתובת אנונימית", "Anonymous address"], ["מידע על הדפדפן", "Browser info"], ["ההורדה הסתיימה", "Download finished"], ["מפעיל שירותים…", "Starting services…"], ["מדבר שני ירחים", "Two-moon desert"], ["כתובת או חיפוש", "Address or search"], ["שפה · Language", "Language"], ["קליק לפי BPM,", "Click by BPM,"], ["DNSSEC: מאומת", "DNSSEC: validated"], ["בחר קובץ קודם", "Choose a file first"], ["העיר לא נמצאה", "City not found"], ["מלא שם וכתובת", "Fill in a name and address"], ["נוסף למועדפים", "Added to bookmarks"], ["מסמך טקסט חדש", "New text document"], ["רץ בתוך חלון.", "runs in a window."], ["כל האפליקציות", "All apps"], ["סגור כרטיסייה", "Close tab"], ["הוסף למועדפים", "Add to bookmarks"], ["ניהול מועדפים", "Manage bookmarks"], ["הטוקן לא תקין", "Invalid token"], ["כרטיסייה חדשה", "New tab"], ["מחולל סיסמאות", "Password generator"], ["גלישה בכל אתר", "browsing on any site"], ["חפש אפליקציה…", "Search apps…"], ["ההעתקה נחסמה", "Copy was blocked"], ["נקה היסטוריה", "Clear history"], ["קידוד ופענוח", "Encode and decode"], ["לא נמצא מידע", "No information found"], ["אגם הערפילית", "Nebula lake"], ["שם האפליקציה", "App name"], ["קליק ימני על", "Right-click"], ["קריית ביאליק", "Kiryat Bialik"], ["ההורדה נכשלה", "Download failed"], ["ההורדה בוטלה", "Download canceled"], ["תיקייה למעלה", "Up one folder"], ["טוען את הדף…", "Loading page…"], ["ברוכים הבאים", "Welcome"], ["סיסמה לבדיקה", "Password to check"], ["שולחן העבודה", "the desktop"], ["זרימה כחולה", "Blue flow"], ["זרימה לילית", "Night flow"], ["התאמה אישית", "Personalize"], ["פתח את האתר", "Open the site"], ["מספר מארחים", "Host count"], ["פותח על ידי", "Developed by"], ["תיקייה חדשה", "New folder"], ["שולחן עבודה", "Desktop"], ["מעונן חלקית", "Partly cloudy"], ["חיפוש בחנות", "Search the store"], ["פקודה לעוזר", "Command for the assistant"], ["מנהל משימות", "Task manager"], ["טקסט לגיבוב", "Text to hash"], ["קואורדינטות", "Coordinates"], ["השמע הופעל", "Sound on"], ["הרקע הוחלף", "Background changed"], ["הוסף אירוע", "Add event"], ["אין התראות", "No notifications"], ["סופת רעמים", "Thunderstorm"], ["מארח ראשון", "First host"], ["מארח אחרון", "Last host"], ["חיבור לרשת", "Network connection"], ["בדיקת חוזק", "Strength check"], ["נתיב שמירה", "Save path"], ["זוהר צפוני", "Northern lights"], ["הקבצים שלי", "My files"], ["הורד למחשב", "Download to computer"], ["הכתובת שלי", "My IP address"], ["מחשב מרוחק", "Remote computer"], ["המשחק נגמר", "Game over"], ["דפדפן הענן", "cloud browser"], ["תמונה משלך", "Your own image"], ["הפעלה מחדש", "Restart"], ["מחשבון רשת", "Subnet calculator"], ["התמונה שלי", "My image"], ["מצב מאובטח", "Secure mode"], ["טוען ליבה…", "Loading kernel…"], ["מידע על IP", "IP info"], ["ליבות מעבד", "CPU cores"], ["רשת סייבר", "Cyber grid"], ["צבע הדגשה", "Accent color"], ["שרתי שמות", "Name servers"], ["סינתווייב", "Synthwave"], ["עוצמת שמע", "Volume"], ["ערכת נושא", "Theme"], ["חלשה מאוד", "very weak"], ["לילה כחול", "Blue night"], ["סוג רשומה", "Record type"], ["מזג אוויר", "Weather"], ["כרטיס מסך", "Graphics card"], ["שם האירוע", "Event name"], ["צור סיסמה", "Generate password"], ["בדיקת DNS", "DNS lookup"], ["מפענח JWT", "JWT decoder"], ["חזקה מאוד", "very strong"], ["זמן פעולה", "Uptime"], ["אין / זהה", "None / same"], ["ספק (ISP)", "ISP"], ["לוח משחק", "Game board"], ["סגור הכל", "Close all"], ["אזור זמן", "Time zone"], ["משחק חדש", "New game"], ["וידג'טים", "Widgets"], ["קובץ חדש", "New file"], ["היסטוריה", "History"], ["פתח בחוץ", "Open outside"], ["לא מוגדר", "not set"], ["שחור נקי", "Pure black"], ["בחר קובץ", "Choose file"], ["ויקיפדיה", "Wikipedia"], ["דרון חלל", "Space drone"], ["שעון עצר", "Stopwatch"], ["חפש הכל…", "Search everything…"], ["תוקף עד", "Valid until"], ["אמביינט", "Ambient"], ["מומלצים", "Recommended"], ["צורת גל", "Waveform"], ["נסה שוב", "Try again"], ["דף הבית", "Home page"], ["מה השעה", "What time is it"], ["מותקנות", "Installed"], ["ערפילית", "Nebula"], ["מוצמדים", "Pinned"], ["מועדפים", "Bookmarks"], ["מטרונום", "Metronome"], ["מסך מלא", "Full screen"], ["כלי רשת", "Network tools"], ["לא פעיל", "Inactive"], ["פג תוקף", "Expired"], ["מידע על", "Info about"], ["גלקסיה", "Galaxy"], ["דומיין", "Domain"], ["משחקים", "Games"], ["רשומות", "records"], ["התראות", "Notifications"], ["מסמכים", "Documents"], ["הורדות", "Downloads"], ["מוזיקה", "Music"], ["אורורה", "Aurora"], ["בינוני", "Medium"], ["פריטים", "items"], ["תחילית", "Prefix"], ["טרמינל", "Terminal"], ["יוטיוב", "YouTube"], ["בינארי", "Binary"], ["תמונות", "Pictures"], ["שנה שם", "Rename"], ["תיקייה", "Folder"], ["הגדרות", "Settings"], ["מתחבר…", "Connecting…"], ["מתקין…", "Installing…"], ["זיכרון", "Memory"], ["מחשבון", "Calculator"], ["פעילות", "enabled"], ["חסומות", "blocked"], ["מוסתרת", "hidden"], ["עוגיות", "Cookies"], ["אודות", "About"], ["תפוגה", "Expires"], ["מוריד", "Downloading"], ["מדינה", "Country"], ["שגיאה", "Error"], ["סנייק", "Snake"], ["מפענח", "Decoder"], ["עודכן", "Updated"], ["מחובר", "Connected"], ["הקודם", "Previous"], ["ניקוד", "Score"], ["נעילה", "Lock"], ["מקלדת", "Keyboard"], ["אירוע", "Event"], ["מרוחק", "Remote"], ["פקודה", "Command"], ["מחלקה", "Class"], ["סטטוס", "Status"], ["ארגון", "Organization"], ["דפדפן", "Browser"], ["כתובת", "Address"], ["תוצאה", "Result"], ["דיבור", "Speech"], ["קדימה", "Forward"], ["פסנתר", "Piano"], ["בעלים", "Owner"], ["קידוד", "Encoding"], ["אחורה", "Back"], ["אתרים", "Sites"], ["כניסה", "Sign in"], ["בתוקף", "Valid"], ["הונפק", "Issued"], ["מערכת", "System"], ["הותקן", "Installed"], ["פרטית", "Private"], ["חיפוש", "Search"], ["מעונן", "Cloudy"], ["הועלה", "Uploaded"], ["אחסון", "Storage"], ["מקוון", "Online"], ["חיבור", "Connection"], ["מועדף", "Favorite"], ["תמונה", "Image"], ["סיסמה", "Password"], ["סבירה", "fair"], ["בודק…", "Checking…"], ["קבצים", "Files"], ["מאומת", "validated"], ["למעלה", "Up"], ["מסמך", "Document"], ["עוזר", "Assistant"], ["ערפל", "Fog"], ["מעבד", "CPU"], ["הקפה", "Lap"], ["קובץ", "File"], ["העתק", "Copy"], ["בהיר", "Light"], ["הוסף", "Add"], ["העלה", "Upload"], ["כלים", "Tools"], ["מסכה", "Mask"], ["צייר", "Paint"], ["עובי", "Width"], ["טקסט", "Text"], ["סגור", "Close"], ["חזור", "Back"], ["התחל", "Start"], ["המשך", "Resume"], ["חלשה", "weak"], ["חזקה", "strong"], ["גשום", "Rainy"], ["רענן", "Refresh"], ["עצור", "Stop"], ["היום", "Today"], ["אורך", "Length"], ["נמחק", "Deleted"], ["מוכן", "Ready"], ["התקן", "Install"], ["הפעל", "Start"], ["בדוק", "Check"], ["סיים", "End"], ["מזער", "Minimize"], ["הגדל", "Maximize"], ["טוקן", "Token"], ["עדכן", "Update"], ["כבוי", "off"], ["שפות", "Languages"], ["נרשם", "Registered"], ["שמור", "Save"], ["פנקס", "Notepad"], ["הוסר", "Removed"], ["צליל", "Sound"], ["השהה", "Pause"], ["ציור", "Drawing"], ["פעיל", "Active"], ["כהה", "Dark"], ["עבה", "Thick"], ["שלי", "My"], ["רשם", "Registrar"], ["שלח", "Send"], ["שיא", "Best"], ["הבא", "Next"], ["ביט", "bits"], ["פתח", "Open"], ["אפס", "Reset"], ["לוח", "Board"], ["מזג", "Weather"], ["נתק", "Disconnect"], ["מסך", "Screen"], ["ספק", "ISP"], ["טאפ", "Tap"], ["צבע", "Color"], ["שלג", "Snow"], ["נגן", "Play"], ["שעה", "Time"], ["בית", "Home"], ["סוג", "Type"], ["הסר", "Remove"], ["רשת", "Network"], ["הכל", "All"], ["מחק", "Delete"], ["חפש", "Search"], ["נקה", "Clear"], ["ערך", "Value"], ["חבר", "Connect"], ["מפה", "Map"], ["עיר", "City"], ["אין", "None"], ["דק", "Thin"], ["שם", "Name"], ["כן", "Yes"], ["לא", "No"]];
+const I18M=new Map(I18N);
+const I18R=new RegExp('(?<![\\u0590-\\u05FF])('+I18N.map(p=>p[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\u0590-\\u05FF])','g');
+const HEB=/[\u0590-\u05FF]/;
+const trS=t=>t&&HEB.test(t)?t.replace(I18R,m=>I18M.get(m)??m).replace(/\b1 items\b/,'1 item').replace(/\b1 records\b/,'1 record'):t;
+function trNode(root){if(LANG!=='en')return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;return p&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)&&HEB.test(n.nodeValue)?1:2}});
+ const L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(n=>{const v=trS(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v});
+ if(root.querySelectorAll)[root,...root.querySelectorAll('[placeholder],[title],[aria-label]')].forEach(el=>{if(!el.getAttribute)return;for(const a of ['placeholder','title','aria-label']){const v=el.getAttribute(a);if(v&&HEB.test(v)){const t=trS(v);if(t!==v)el.setAttribute(a,t)}}})}
+let trObs=null;
+function setLang(l){LANG=l;document.documentElement.lang=l==='en'?'en':'he';document.documentElement.dir=l==='en'?'ltr':'rtl';
+ if(l==='en'){trNode(document.body);if(!trObs){trObs=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData'){const n=m.target;if(n.parentNode&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)&&HEB.test(n.nodeValue)){const v=trS(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}}else if(m.type==='attributes'){trNode(m.target)}else m.addedNodes.forEach(n=>{if(n.nodeType===3){if(HEB.test(n.nodeValue)&&n.parentNode&&n.parentNode.nodeName!=='TEXTAREA'){const t=trS(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t}}else if(n.nodeType===1)trNode(n)})}});trObs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']})}}
+ else{if(trObs){trObs.disconnect();trObs=null}}}
 /* ---------- virtual file system ---------- */
 const HOME='/home/rafi';
 const D=c=>({t:'d',c:c||{}}),F=d=>({t:'f',d:d||''});
-const freshFS=()=>D({bin:D(),etc:D({hostname:F('osmo'),'os-release':F('NAME="Osmo OS"\nVERSION="1.0"\nVENDOR="Osmo Softwares"')}),tmp:D(),
+const freshFS=()=>LANG==='en'?D({bin:D(),etc:D({hostname:F('osmo'),'os-release':F('NAME="Osmo OS"\nVERSION="1.0"\nVENDOR="Osmo Softwares"')}),tmp:D(),home:D({rafi:D({Desktop:D({'Welcome.txt':F('Welcome to Osmo OS!\n\nThis is a virtual operating system running in your browser, in secure mode: nothing is saved. When you close or refresh the window, all files and settings are erased.\nOpen the terminal and type help to see the commands.')}),Documents:D({'Track ideas.txt':F('Undertone 2 — main melody in A minor\nBPM 124')}),Music:D(),Pictures:D(),Downloads:D()})})}):D({bin:D(),etc:D({hostname:F('osmo'),'os-release':F('NAME="Osmo OS"\nVERSION="1.0"\nVENDOR="Osmo Softwares"')}),tmp:D(),
  home:D({rafi:D({Desktop:D({'ברוכים הבאים.txt':F('ברוך הבא ל-Osmo OS!\n\nזו מערכת הפעלה וירטואלית שרצה בדפדפן, במצב מאובטח: שום דבר לא נשמר. כשסוגרים או מרעננים את החלון, כל הקבצים וההגדרות נמחקים.\nפתח את הטרמינל והקלד help כדי לראות את הפקודות.\n')}),
  Documents:D({'רעיונות לטראקים.txt':F('Undertone 2 — מלודיה ראשית בסולם A מינור\nBPM 124\nלנסות באס ארפ מ-DUALCORE')}),Music:D(),Pictures:D(),Downloads:D()})})});
 let FS=LS.get('osmo-os-fs',null)||freshFS();
@@ -460,7 +593,8 @@ function del(p){const [d,nm]=split(p),pn=node(d);if(!pn||!pn.c[nm])return false;
 const IMGX=/\.(png|jpe?g|gif|webp|svg)$/i,TXTX=/\.(txt|md|json|csv|html?|css|js|xml|log|ini|cfg|sh|py)$/i;
 const fIcon=(n,v)=>v.t==='d'?'fold':IMGX.test(n)?'img':TXTX.test(n)||!/\.[a-z0-9]+$/i.test(n)?'note':/\.(mp3|wav|flac|ogg|m4a|aiff?)$/i.test(n)?'music':'file';
 const uniq=(dir,base,ext)=>{let n=base+ext,i=2;while(node(dir+'/'+n))n=`${base} ${i++}${ext}`;return dir+'/'+n};
-function openPath(p){const n=node(p);if(!n)return;if(n.t==='d')openApp('files',p);else if(IMGX.test(p))openApp('img',p);else if(/^data:/.test(n.d))toast('אין אפליקציה שפותחת את הקובץ הזה. אפשר להוריד אותו מאפליקציית קבצים');else openApp('notes',p)}
+const RECENT=[];
+function openPath(p){const n=node(p);if(!n)return;if(n.t!=='d'){const i=RECENT.indexOf(p);if(i>=0)RECENT.splice(i,1);RECENT.unshift(p);RECENT.length=Math.min(RECENT.length,12)}if(n.t==='d')openApp('files',p);else if(IMGX.test(p))openApp('img',p);else if(/^data:/.test(n.d))toast('אין אפליקציה שפותחת את הקובץ הזה. אפשר להוריד אותו מאפליקציית קבצים');else openApp('notes',p)}
 function dl(p){const n=node(p);if(!n||n.t!=='f')return toast('בחר קובץ קודם');const a=document.createElement('a');a.download=split(p)[1];a.href=/^data:/.test(n.d)?n.d:URL.createObjectURL(new Blob([n.d],{type:'text/plain;charset=utf-8'}));document.body.appendChild(a);a.click();a.remove();toast('מוריד: '+split(p)[1])}
 
 /* ---------- settings ---------- */
@@ -563,10 +697,23 @@ function paintGalaxy(W0,H0){const [c,x,W,H,dpr]=cnv(W0,H0),R=rnd(53);x.fillStyle
  let g=x.createRadialGradient(cx,cy,0,cx,cy,Rm*.35);g.addColorStop(0,'rgba(255,230,190,.9)');g.addColorStop(.4,'rgba(255,170,220,.25)');g.addColorStop(1,'rgba(120,80,255,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
  for(let i=0;i<6;i++){const nx=R()*W,ny=R()*H,nr=W*(.1+R()*.15);g=x.createRadialGradient(nx,ny,0,nx,ny,nr);g.addColorStop(0,`hsla(${200+R()*100},80%,50%,.08)`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}
  x.globalCompositeOperation='source-over';return c.toDataURL('image/jpeg',.9)}
-const PAINT={nebula:paintScene,aurora:paintAurora,synth:paintSynth,dunes:paintDunes,galaxy:paintGalaxy};
+function paintFlow(W0,H0,dark){const [c,x,W,H,dpr]=cnv(W0,H0),R=rnd(71);
+ let g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,dark?'#06142c':'#dfeefc');g.addColorStop(.55,dark?'#0a2350':'#aecff4');g.addColorStop(1,dark?'#040b1c':'#eef5fd');x.fillStyle=g;x.fillRect(0,0,W,H);
+ g=x.createRadialGradient(W*.55,H*.62,0,W*.55,H*.62,Math.max(W,H)*.6);g.addColorStop(0,dark?'rgba(30,110,255,.35)':'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+ if(dark)x.globalCompositeOperation='screen';
+ for(let k=0;k<7;k++){const y=H*(.42+k*.075),amp=H*(.22+R()*.1),th=H*(.035+R()*.05),ph=R()*6,pts=[];
+  for(let i=0;i<=80;i++){const u=i/80;pts.push([-W*.1+u*W*1.2,y+Math.sin(u*3+ph+k*.5)*amp*.45+Math.sin(u*8+ph)*amp*.05-u*H*.3])}
+  x.beginPath();x.moveTo(pts[0][0],pts[0][1]);pts.forEach(p=>x.lineTo(p[0],p[1]));for(let i=80;i>=0;i--){const u=i/80;x.lineTo(pts[i][0],pts[i][1]+th*(.3+Math.sin(u*Math.PI)*1.4))}x.closePath();
+  g=x.createLinearGradient(0,y-amp,W,y+amp*.6);g.addColorStop(0,dark?'rgba(0,90,255,.9)':'rgba(0,70,200,.9)');g.addColorStop(.5,dark?'rgba(40,170,255,.7)':'rgba(30,130,240,.65)');g.addColorStop(1,dark?'rgba(140,220,255,.25)':'rgba(170,215,255,.25)');
+  x.save();x.shadowColor=dark?'rgba(40,140,255,.7)':'rgba(0,80,220,.45)';x.shadowBlur=36*dpr;x.globalAlpha=.42+k*.07;x.fillStyle=g;x.fill();x.restore();
+  x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.strokeStyle=dark?'rgba(150,215,255,.6)':'rgba(255,255,255,.8)';x.lineWidth=1.4*dpr;x.stroke()}
+ x.globalCompositeOperation='source-over';return c.toDataURL('image/jpeg',.92)}
+const PAINT={flow:(w,h)=>paintFlow(w,h,false),flowdark:(w,h)=>paintFlow(w,h,true),nebula:paintScene,aurora:paintAurora,synth:paintSynth,dunes:paintDunes,galaxy:paintGalaxy};
 let sceneT=0;const SCN={};
 function sceneBg(kind){kind=PAINT[kind]?kind:'nebula';const k=kind+innerWidth+'x'+innerHeight;if(!SCN[k])SCN[k]=PAINT[kind](innerWidth,innerHeight);return SCN[k]}
 const WALL=[
+ {n:'זרימה כחולה',scene:'flow',sw:'linear-gradient(160deg,#dfeefc,#3d8bf0 55%,#0046c8 70%,#eef5fd)'},
+ {n:'זרימה לילית',scene:'flowdark',sw:'linear-gradient(160deg,#06142c,#1e7bff 55%,#8cdcff 65%,#040b1c)'},
  {n:'אגם הערפילית',scene:'nebula',sw:'linear-gradient(170deg,#0a1050,#2c2f8f 55%,#c9b2ff 64%,#141850 66%)'},
  {n:'זוהר צפוני',scene:'aurora',sw:'linear-gradient(170deg,#020617,#0e4a5a 45%,#3ee6a8 52%,#1d3a4f 60%,#0b1b2a)'},
  {n:'סינתווייב',scene:'synth',sw:'linear-gradient(180deg,#0d0221,#a4136d 50%,#ffe66d 52%,#2a0845 60%,#07010f)'},
@@ -576,14 +723,15 @@ const WALL=[
  {n:'אורורה',v:'radial-gradient(900px 500px at 20% 0%,rgba(61,220,132,.28),transparent 60%),radial-gradient(800px 600px at 90% 30%,rgba(34,211,238,.26),transparent 60%),#05080D'},
  {n:'לילה כחול',v:'linear-gradient(160deg,#0b1d33 0%,#05080D 70%)'},
  {n:'שחור נקי',v:'#020305'}];
-const ACC=['#6EE7FF','#A78BFA','#F472B6','#3DDC84'];
-let S=Object.assign({wall:0,acc:0,mode:'auto',widgets:true,icons:false,v:2},LS.get('osmo-os-set',{}));
-if(S.v!==2){S.v=2;S.wall=0;S.acc=0;S.widgets=true;S.icons=false}
-function applySet(){const w=WALL[S.wall]||WALL[0],d=$('#desk');if(S.wall===-1&&!S.custom)S.wall=0;
+const ACCS={nebula:['#6EE7FF','#A78BFA','#F472B6','#3DDC84'],fluent:['#0067c0','#8764b8','#c239b3','#107c10'],fluentdark:['#4cc2ff','#b4a0ff','#f7a8e6','#6ccb5f']};
+let ACC=ACCS.fluent;
+let S=Object.assign({theme:'fluent',wall:0,acc:0,mode:'auto',widgets:false,icons:true,v:3},LS.get('osmo-os-set',{}));
+if(S.v!==3){Object.assign(S,{v:3,theme:'fluent',wall:0,acc:0,widgets:false,icons:true})}
+function applySet(){document.documentElement.dataset.ot=S.theme;ACC=ACCS[S.theme]||ACCS.fluent;const w=WALL[S.wall]||WALL[0],d=$('#desk');if(S.wall===-1&&!S.custom)S.wall=0;
  if(S.custom&&S.wall===-1){d.style.background=`#0a0e2e url(${S.custom}) center/cover no-repeat`;$('#lock').style.backgroundImage=`url(${S.custom})`}
- else if(w.scene){const u=sceneBg(w.scene);d.style.background=`#0a0e2e url(${u}) center/cover no-repeat`;$('#lock').style.backgroundImage=`url(${u})`}else{d.style.background=w.v;$('#lock').style.backgroundImage=''}
+ else if(w.scene){const u=sceneBg(w.scene);d.style.background=`${S.theme==='fluent'?'#cfe2f7':'#0a0e2e'} url(${u}) center/cover no-repeat`;$('#lock').style.backgroundImage=`url(${u})`}else{d.style.background=w.v;$('#lock').style.backgroundImage=''}
  document.documentElement.style.setProperty('--ac',ACC[S.acc]||ACC[0]);
- $('#wgl').hidden=$('#wgr').hidden=!S.widgets;$('#icons').classList.toggle('off',S.widgets&&!S.icons);$('#icons').style.insetInlineStart=S.widgets?'':'24px';
+ $('#wgl').hidden=$('#wgr').hidden=!S.widgets;$('#icons').classList.toggle('off',S.widgets&&!S.icons);$('#icons').style.insetInlineStart=S.widgets&&S.theme==='nebula'?'':'24px';renderIcons();
  LS.set('osmo-os-set',S);applyMode()}
 function isPh(){return false}
 function applyMode(){document.body.classList.remove('ph');$('#rec').classList.remove('on')}
@@ -907,7 +1055,7 @@ function browserApp(o,arg){
  o.bd.innerHTML=`<div class="br"><div class="btabs"></div><div class="bnav"><button data-k="b" aria-label="אחורה">${ico('fwd')}</button><button data-k="f" aria-label="קדימה">${ico('back')}</button><button data-k="r" aria-label="רענן">${ico('rel')}</button><button data-k="h" aria-label="דף הבית">${ico('home')}</button><form><input class="url mono" dir="ltr" spellcheck="false" autocomplete="off" aria-label="כתובת או חיפוש"></form><button data-k="fs" aria-label="מסך מלא" title="מסך מלא (F11)"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button data-k="s" class="st" aria-label="הוסף למועדפים">${ico('star')}</button></div><div class="bmb"></div><div class="bpg"></div></div>`;
  const q=s=>o.bd.querySelector(s),url=q('.url'),box=q('.bpg');box.innerHTML='<div class="bin"></div>';const pg=box.querySelector('.bin');
  o.newTab=u=>newTab(u);
- const stamp=()=>new Date().toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'});
+ const stamp=()=>new Date().toLocaleString(LOC(),{dateStyle:'short',timeStyle:'short'});
  const hideWv=()=>{pg.style.visibility='';tabs.forEach(t=>{t.wv&&t.wv.classList.add('h');t.cv&&t.cv.el.classList.add('h')})};
  function showCv(t,u){pg.style.visibility='hidden';pg.innerHTML='';
   if(!t.cv){t.cv=CloudView('o'+Math.random().toString(36).slice(2,10),box,{nav:x=>navd(t,x),title:x=>{t.title=x;if(t===T())o.title('דפדפן — '+x);tabsR()},gone:()=>{}});t.own=true;t.wvUrl=u;t.cv.load(u)}
@@ -957,7 +1105,7 @@ function browserApp(o,arg){
   pg.innerHTML=`<div class="ext">${fav(u)}<h3 style="margin:0;font:700 22px var(--hd)">${esc(titleOf(u))}</h3><span class="mono" style="color:var(--so);word-break:break-all">${esc(u)}</span><a class="btn p" target="_blank" rel="noopener noreferrer">${ico('ext')} פתח את האתר</a><small>בגרסה הזו אתרים חיצוניים נפתחים בכרטיסייה רגילה. בגרסת GitHub Pages של Osmo OS (osmomusic.github.io/osmo-os) הם נטענים בתוך החלון, ולגלישה מלאה ב-Chrome אמיתי יש את אפליקציית "מחשב מרוחק".</small></div>`;
   pg.querySelector('a').href=u}
  function go(raw,push=true){const u=fix(raw),t=T();if(push){t.h=t.h.slice(0,t.i+1);if(t.h[t.i]!==u){t.h.push(u);t.i++}}
-  if(/^https?:/.test(u)){BH.unshift({u,t:new Date().toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'})});saveB()}render()}
+  if(/^https?:/.test(u)){BH.unshift({u,t:new Date().toLocaleString(LOC(),{dateStyle:'short',timeStyle:'short'})});saveB()}render()}
  function newTab(u){tabs.push({h:['osmo://home'],i:0});cur=tabs.length-1;if(u==='osmo://adopt')return render();if(u)go(u);else{render();setTimeout(()=>url.focus(),30)}}
  function closeTab(j){tabs[j].wv&&tabs[j].wv.remove();tabs[j].cv&&tabs[j].cv.remove();tabs.splice(j,1);if(!tabs.length)return closeWin(o.id);if(cur>=tabs.length||cur>j)cur=Math.max(0,cur-1);render()}
  q('.bnav form').addEventListener('submit',e=>{e.preventDefault();go(url.value);url.blur()});
@@ -1099,7 +1247,7 @@ function subnet(cidr){const m=String(cidr).trim().match(/^([\d.]+)\s*(?:\/\s*(\d
  const mask=pre?((0xffffffff<<(32-pre))>>>0):0,netw=(ip&mask)>>>0,bc=(netw|(~mask>>>0))>>>0,hosts=pre>=31?2**(32-pre):Math.max(0,2**(32-pre)-2);
  const cls=(ip>>>24)<128?'A':(ip>>>24)<192?'B':(ip>>>24)<224?'C':(ip>>>24)<240?'D (multicast)':'E';
  const priv=(ip>>>24)===10||((ip>>>20)===0xAC1)||((ip>>>16)===0xC0A8)?'כן (רשת פרטית)':(ip>>>24)===127?'loopback':(ip>>>16)===0xA9FE?'link-local':'לא (כתובת ציבורית)';
- return [['כתובת',ipStr(ip)],['תחילית',`/${pre}`],['מסכה',ipStr(mask)],['Wildcard',ipStr((~mask)>>>0)],['רשת',ipStr(netw)],['Broadcast',ipStr(bc)],['מארח ראשון',pre>=31?ipStr(netw):ipStr(netw+1)],['מארח אחרון',pre>=31?ipStr(bc):ipStr(bc-1)],['מספר מארחים',hosts.toLocaleString('he-IL')],['מחלקה',cls],['פרטית',priv],['בינארי',ipStr(ip).split('.').map(x=>(+x).toString(2).padStart(8,'0')).join('.')]]}
+ return [['כתובת',ipStr(ip)],['תחילית',`/${pre}`],['מסכה',ipStr(mask)],['Wildcard',ipStr((~mask)>>>0)],['רשת',ipStr(netw)],['Broadcast',ipStr(bc)],['מארח ראשון',pre>=31?ipStr(netw):ipStr(netw+1)],['מארח אחרון',pre>=31?ipStr(bc):ipStr(bc-1)],['מספר מארחים',hosts.toLocaleString(LOC())],['מחלקה',cls],['פרטית',priv],['בינארי',ipStr(ip).split('.').map(x=>(+x).toString(2).padStart(8,'0')).join('.')]]}
 async function hashes(data){const enc=typeof data==='string'?new TextEncoder().encode(data):data;const out=[];for(const a of ['SHA-1','SHA-256','SHA-384','SHA-512']){const h=await crypto.subtle.digest(a,enc);out.push([a,Array.from(new Uint8Array(h),b=>b.toString(16).padStart(2,'0')).join('')])}return out}
 const b64e=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))),b64d=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/').replace(/\s/g,'')),c=>c.charCodeAt(0)));
 function genPass(len,o){const sets=[o.l&&'abcdefghijkmnopqrstuvwxyz',o.u&&'ABCDEFGHJKLMNPQRSTUVWXYZ',o.d&&'23456789',o.s&&'!@#$%^&*()-_=+[]{};:,.?/'].filter(Boolean);if(!sets.length)return '';const all=sets.join(''),r=new Uint32Array(len);crypto.getRandomValues(r);
@@ -1132,7 +1280,7 @@ function netApp(o,arg){
      out.innerHTML=(flag?`<div class="nerr">${esc(flag)}</div>`:'')+(rows.length?`<table class="ntab nt4"><tr><th>סוג</th><th>שם</th><th>TTL</th><th>ערך</th></tr>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="mono">${esc(r[1])}</td><td class="mono">${esc(r[2])}</td><td class="mono">${esc(r[3])}</td></tr>`).join('')}</table>`:'<div class="nd">לא נמצאו רשומות.</div>')+`<p class="nd">DNSSEC: ${ad?'מאומת':'לא מאומת או לא מוגדר'}</p>`}catch(x){fail(out,x)}}},
   whois:()=>{main.innerHTML=head('WHOIS','בעלות ורישום של דומיין או כתובת IP, דרך RDAP (התחליף המודרני ל-WHOIS).')+form('example.com או 8.8.8.8');
    main.querySelector('.nf').onsubmit=async e=>{e.preventDefault();const out=main.querySelector('.nout'),q=e.target.querySelector('input').value;busy(out);
-    try{const {kind,j}=await NET.rdap(q);const ev=k=>{const x=(j.events||[]).find(v=>v.eventAction===k);return x?new Date(x.eventDate).toLocaleDateString('he-IL'):''};
+    try{const {kind,j}=await NET.rdap(q);const ev=k=>{const x=(j.events||[]).find(v=>v.eventAction===k);return x?new Date(x.eventDate).toLocaleDateString(LOC()):''};
      const ent=role=>{const en=(j.entities||[]).find(x=>(x.roles||[]).includes(role));if(!en)return '';const v=en.vcardArray&&en.vcardArray[1]&&en.vcardArray[1].find(x=>x[0]==='fn');return v?v[3]:en.handle||''};
      out.innerHTML=kind==='domain'?kv([['דומיין',j.ldhName||j.unicodeName],['רשם',ent('registrar')],['נרשם',ev('registration')],['תפוגה',ev('expiration')],['עודכן',ev('last changed')],['סטטוס',(j.status||[]).join(', ')],['שרתי שמות',(j.nameservers||[]).map(n=>n.ldhName).join(', ')],['DNSSEC',j.secureDNS&&j.secureDNS.delegationSigned?'פעיל':'לא פעיל']])
       :kv([['טווח',j.startAddress&&`${j.startAddress} – ${j.endAddress}`],['שם',j.name],['מדינה',j.country],['סוג',j.type],['בעלים',ent('registrant')||ent('administrative')],['עודכן',ev('last changed')]])}catch(x){fail(out,new Error('לא נמצא מידע RDAP. חלק מסיומות הדומיינים, כמו co.il, לא תומכות ב-RDAP.'))}}},
@@ -1154,7 +1302,7 @@ function netApp(o,arg){
    main.querySelector('.nchk').oninput=e=>{const [b,l]=strength(e.target.value);main.querySelector('.nout').innerHTML=e.target.value?`<div class="meter" style="height:8px;margin:8px 0"><i style="width:${Math.min(100,b)}%"></i></div><p class="nd">${b} ביט · ${l}</p>`:''};gen()},
   jwt:()=>{main.innerHTML=head('מפענח JWT','מציג את ה-header וה-payload של טוקן JWT. לא מאמת חתימה.')+'<textarea class="nta mono" dir="ltr" placeholder="eyJhbGciOi…" aria-label="טוקן"></textarea><div class="nout"></div>';
    main.querySelector('textarea').oninput=e=>{const out=main.querySelector('.nout'),p=e.target.value.trim().split('.');if(p.length<2){out.innerHTML='';return}
-    try{const h=JSON.parse(b64d(p[0])),pl=JSON.parse(b64d(p[1])),t=k=>pl[k]?new Date(pl[k]*1000).toLocaleString('he-IL'):'';out.innerHTML=`<h3 class="nh" style="font-size:15px">Header</h3><pre class="npre"></pre><h3 class="nh" style="font-size:15px">Payload</h3><pre class="npre"></pre>`+kv([['הונפק',t('iat')],['תוקף עד',t('exp')],['בתוקף',pl.exp?(pl.exp*1000>Date.now()?'כן':'פג תוקף'):'']]);
+    try{const h=JSON.parse(b64d(p[0])),pl=JSON.parse(b64d(p[1])),t=k=>pl[k]?new Date(pl[k]*1000).toLocaleString(LOC()):'';out.innerHTML=`<h3 class="nh" style="font-size:15px">Header</h3><pre class="npre"></pre><h3 class="nh" style="font-size:15px">Payload</h3><pre class="npre"></pre>`+kv([['הונפק',t('iat')],['תוקף עד',t('exp')],['בתוקף',pl.exp?(pl.exp*1000>Date.now()?'כן':'פג תוקף'):'']]);
      const pr=out.querySelectorAll('pre');pr[0].textContent=JSON.stringify(h,null,2);pr[1].textContent=JSON.stringify(pl,null,2)}catch(x){out.innerHTML='<div class="nerr">הטוקן לא תקין</div>'}}},
   sys:()=>{const n=navigator,c=n.connection||{};let gl='';try{const g=document.createElement('canvas').getContext('webgl'),d=g&&g.getExtension('WEBGL_debug_renderer_info');gl=d?g.getParameter(d.UNMASKED_RENDERER_WEBGL):''}catch(e){}
    main.innerHTML=head('מידע על הדפדפן','מה הדפדפן שלך חושף לאתרים, בלי לשלוח שום דבר.')+kv([['דפדפן',n.userAgent],['מערכת',n.userAgentData&&n.userAgentData.platform||n.platform],['שפות',(n.languages||[n.language]).join(', ')],['אזור זמן',Intl.DateTimeFormat().resolvedOptions().timeZone],['מסך',`${screen.width}×${screen.height} · ${devicePixelRatio}x`],['ליבות מעבד',n.hardwareConcurrency],['זיכרון (GB)',n.deviceMemory],['כרטיס מסך',gl],['חיבור',c.effectiveType?`${c.effectiveType}${c.downlink?` · ${c.downlink} Mbps`:''}`:''],['עוגיות',n.cookieEnabled?'פעילות':'חסומות'],['Do Not Track',n.doNotTrack==='1'?'פעיל':'כבוי'],['מקוון',n.onLine?'כן':'לא']])}
@@ -1180,6 +1328,8 @@ function setApp(o){
   <div><h3>רקע שולחן העבודה</h3><div class="sw wsw">${WALL.map((w,i)=>`<button class="${S.wall===i?'on':''}" data-w="${i}" title="${w.n}" aria-label="${w.n}" style="background:${(w.sw||w.v).replace(/"/g,"'")}"><span>${w.n}</span></button>`).join('')}${S.custom?`<button class="${S.wall===-1?'on':''}" data-w="-1" title="התמונה שלי" aria-label="התמונה שלי" style="background:url(${S.custom}) center/cover"><span>התמונה שלי</span></button>`:''}<button class="up" data-up="1" title="העלה תמונה משלך" aria-label="העלה תמונה משלך">${ico('upl')}<span>תמונה משלך</span></button></div><input type="file" accept="image/*" hidden class="wup"></div>
   <div><h3>שולחן העבודה</h3><div class="sw" style="gap:6px"><button class="btn ${S.widgets?'p':''}" style="width:auto;height:auto" data-t="widgets">וידג'טים</button><button class="btn ${S.icons?'p':''}" style="width:auto;height:auto" data-t="icons">סמלים בשולחן העבודה</button></div></div>
   <div><h3>מזג אוויר</h3><form class="wxf" style="display:flex;gap:8px;flex-wrap:wrap"><input placeholder="עיר" value="${esc(WX.city)}" aria-label="עיר למזג האוויר" style="flex:1;min-width:160px"><button class="btn p">עדכן</button></form></div>
+  <div><h3>שפה · Language</h3><div class="sw" style="gap:6px"><button class="btn ${LANG==='he'?'p':''}" style="width:auto;height:auto" data-lg="he">עברית</button><button class="btn ${LANG==='en'?'p':''}" style="width:auto;height:auto" data-lg="en">English</button></div></div>
+  <div><h3>ערכת נושא</h3><div class="sw" style="gap:6px">${[['fluent','Fluent בהיר'],['fluentdark','Fluent כהה'],['nebula','ערפילית']].map(([k,n])=>`<button class="btn ${S.theme===k?'p':''}" style="width:auto;height:auto" data-th="${k}">${n}</button>`).join('')}</div></div>
   <div><h3>צבע הדגשה</h3><div class="sw">${ACC.map((c,i)=>`<button class="cl ${S.acc===i?'on':''}" data-a="${i}" aria-label="צבע ${i+1}" style="background:${c}"></button>`).join('')}</div></div>
   <div><h3>מצב מאובטח</h3><p style="margin:0 0 8px;color:var(--so);font-size:14px">שום דבר לא נשמר במכשיר: קבצים, הגדרות, היסטוריה, מועדפים ואפליקציות מותקנות נמחקים כשסוגרים או מרעננים את החלון. דפדפן הענן סוגר את Chrome ומוחק כניסות לחשבונות, עוגיות והורדות כשהחלון נסגר.</p>
   <button class="btn ${KEEPCLOUD?'p':''}" style="width:auto;height:auto" data-kc="1">${KEEPCLOUD?'✓ ':''}זכור את חיבור דפדפן הענן במכשיר הזה</button><p style="margin:6px 0 10px;color:var(--mu);font-size:13px">שומר רק את כתובת ה-Codespace והמפתח שחוסם אנשים אחרים. בלי זה, בכל פתיחה צריך לקשר את דפדפן הענן מחדש.</p>
@@ -1190,6 +1340,8 @@ function setApp(o){
  o.bd.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('.wxf'))return;const d=b.dataset;
   if(d.kc){setKeepCloud(!KEEPCLOUD);toast(KEEPCLOUD?'חיבור דפדפן הענן יישמר במכשיר':'חיבור דפדפן הענן לא יישמר');r();return}
   if(d.up){o.bd.querySelector('.wup').click();return}
+  if(d.lg){if(d.lg!==LANG){if(d.lg==='he'){toast('Restarting in Hebrew…');setTimeout(()=>location.reload(),600)}else{setLang('en');refreshAll();clocks();renderTasks()}}r();return}
+  if(d.th){S.theme=d.th;const sc={fluent:'flow',fluentdark:'flowdark',nebula:'nebula'}[d.th];S.wall=Math.max(0,WALL.findIndex(w=>w.scene===sc));S.acc=0;S.widgets=d.th==='nebula';S.icons=d.th!=='nebula'}
   if(d.w)S.wall=+d.w;if(d.a)S.acc=+d.a;if(d.m)S.mode=d.m;if(d.t)S[d.t]=!S[d.t];
   if(d.r==='1'){b.textContent='לחץ שוב לאישור — הכל יימחק';b.dataset.r='2';return}
   if(d.r==='2'){FS=freshFS();save();refreshAll();toast('מערכת הקבצים אופסה')}
@@ -1198,21 +1350,25 @@ function setApp(o){
 function aboutApp(o){o.bd.innerHTML=`<div class="ab"><svg class="logo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="url(#lg)" stroke-width="6"/><circle cx="32" cy="32" r="9" fill="url(#lg)"/></svg><h2>Osmo OS</h2><span class="mono" style="color:var(--mu)">version 1.0 · web kernel</span><p style="margin:6px 0 0;color:var(--so)">מערכת הפעלה וירטואלית שרצה בדפדפן — שולחן עבודה בסגנון Windows/Linux, ומצב טלפון בסגנון אנדרואיד.</p>${NATIVE?`<span class="live">גרסת Windows</span>`:`<a class="btn p" href="${WIN_DL}" target="_blank" rel="noopener" style="text-decoration:none">${ico('down')} הורד את Osmo OS ל-Windows</a>`}<p style="margin:8px 0 0">פותח על ידי <b>Osmo Softwares</b><br><span class="mono">050-5788881</span></p></div>`}
 
 /* ---------- desktop, start menu, context menu ---------- */
-const DESK=['store','remote','web','term','files','notes','calc','paint','snake','piano','task','set','about'];
+const DESK_ALL=['store','remote','web','term','files','notes','calc','paint','snake','piano','task','set','about'],DESK_F=['files','web','net','term','store','set','about'];
+const DESK=DESK_ALL;
 function renderIcons(){const dn=node(HOME+'/Desktop');
- $('#icons').innerHTML=[...DESK,...INST.filter(k=>APPS[k])].map(k=>`<button class="di" data-app="${k}"><span class="ib">${ico(APPS[k].ic)}</span><span>${APPS[k].n}</span></button>`).join('')+
+ $('#icons').innerHTML=[...(S.theme==='nebula'?DESK_ALL:DESK_F),...INST.filter(k=>APPS[k])].map(k=>`<button class="di" data-app="${k}"><span class="ib" style="--h:${HUE[k]??215}">${ico(APPS[k].ic)}</span><span>${APPS[k].n}</span></button>`).join('')+
   (dn&&dn.t==='d'?Object.keys(dn.c).map(k=>`<button class="di" data-f="${esc(k)}"><span class="ib">${ico(fIcon(k,dn.c[k]))}</span><span>${esc(k)}</span></button>`).join(''):'')}
 const actIcon=b=>{if(b.dataset.app)openApp(b.dataset.app);else openPath(HOME+'/Desktop/'+b.dataset.f)};
 $('#icons').addEventListener('click',e=>{const b=e.target.closest('.di');document.querySelectorAll('#icons .sel').forEach(x=>x.classList.remove('sel'));if(!b)return;if(isPh())return actIcon(b);b.classList.add('sel')});
 $('#icons').addEventListener('dblclick',e=>{const b=e.target.closest('.di');if(b&&!isPh())actIcon(b)});
 $('#icons').addEventListener('keydown',e=>{const b=e.target.closest('.di');if(b&&e.key==='Enter')actIcon(b)});
-function renderStart(q){q=(q||'').trim();$('#sapps').innerHTML=Object.keys(APPS).filter(k=>!APPS[k].hide&&(!APPS[k].st||INST.includes(k))&&(!q||APPS[k].n.includes(q)||k.includes(q.toLowerCase()))).map(k=>`<button class="di" data-app="${k}"><span class="ib">${ico(APPS[k].ic)}</span><span>${APPS[k].n}</span></button>`).join('')||'<div class="empty" style="grid-column:1/-1">לא נמצאו אפליקציות</div>'}
+function renderStart(q){q=(q||'').trim();$('#sapps').innerHTML=Object.keys(APPS).filter(k=>!APPS[k].hide&&(!APPS[k].st||INST.includes(k))&&(!q||APPS[k].n.includes(q)||k.includes(q.toLowerCase()))).map(k=>`<button class="di" data-app="${k}"><span class="ib" style="--h:${HUE[k]??215}">${ico(APPS[k].ic)}</span><span>${APPS[k].n}</span></button>`).join('')||'<div class="empty" style="grid-column:1/-1">לא נמצאו אפליקציות</div>'}
+function renderRecent(){const el=$('#recl');if(!el)return;const L=RECENT.filter(p=>node(p)).slice(0,6);
+ el.innerHTML=L.length?L.map(p=>`<button data-rp="${esc(p)}">${ico(fIcon(split(p)[1],node(p)))}<span><b style="font-weight:500">${esc(split(p)[1])}</b><small>${esc(split(p)[0].replace(HOME,'~'))}</small></span></button>`).join(''):'<div class="e">ככל שתשתמש במערכת, הקבצים האחרונים שפתחת יופיעו כאן.</div>'}
 function closeStart(){$('#start').classList.remove('on');$('#stb').classList.remove('on')}
-$('#stb').onclick=()=>{const on=!$('#start').classList.contains('on');$('#start').classList.toggle('on',on);$('#stb').classList.toggle('on',on);if(on){$('#sq').value='';renderStart();setTimeout(()=>$('#sq').focus(),30)}};
+$('#stb').onclick=()=>{const on=!$('#start').classList.contains('on');$('#start').classList.toggle('on',on);$('#stb').classList.toggle('on',on);if(on){$('#sq').value='';renderStart();renderRecent();setTimeout(()=>$('#sq').focus(),30)}};
 $('#sq').addEventListener('input',e=>renderStart(e.target.value));
 $('#sq').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('#sapps .di');if(b)openApp(b.dataset.app)}if(e.key==='Escape')closeStart()});
+$('#recl').addEventListener('click',e=>{const b=e.target.closest('[data-rp]');if(b){closeStart();openPath(b.dataset.rp)}});
 $('#sapps').addEventListener('click',e=>{const b=e.target.closest('.di');if(b)openApp(b.dataset.app)});
-$('#lockb').onclick=()=>{closeStart();lock()};$('#rbt').innerHTML=ico('pow');$('#rbt').onclick=()=>{closeStart();reboot()};
+$('#lockb').onclick=()=>{closeStart();reboot()};$('#rbt').innerHTML=ico('pow');$('#rbt').onclick=()=>{closeStart();reboot()};
 
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#start,#stb,.dsearch'))closeStart();if(!e.target.closest('#npanel,#bell'))$('#npanel').classList.remove('on');if(!e.target.closest('#ctx'))$('#ctx').style.display='none'});
 $('#desk').addEventListener('contextmenu',e=>{if(e.target.closest('.win'))return;e.preventDefault();const m=$('#ctx');$('#ctx').onclick=null;
@@ -1264,7 +1420,7 @@ function sysTick(){const el=$('#sysw');if(!el)return;const nw=Object.keys(W).len
  el.querySelector('.arc').setAttribute('stroke-dasharray',`${C*tot/100} ${C}`);el.querySelector('.ring b').innerHTML=`${tot}<sup>%</sup>`;
  [['cpu',cpu],['mem',mem],['sto',sto]].forEach(([k,v])=>{el.querySelector(`[data-v=${k}]`).textContent=Math.round(v)+'%';el.querySelector(`[data-b=${k}] i`).style.width=v+'%'})}
 function runCmd(q){q=String(q||'').trim();if(!q)return;const ql=q.toLowerCase();
- if(/(מה השעה|^שעה$|what time)/i.test(q))return toast('השעה '+new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}));
+ if(/(מה השעה|^שעה$|what time)/i.test(q))return toast('השעה '+new Date().toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'}));
  if(/(מזג|weather)/i.test(q)){const c=LS.get('osmo-wxc',null);return toast(c?`${WX.city}: ${Math.round(c.d.t)}°C, ${WXT(c.d.code)[0]}`:'מזג אוויר לא זמין')}
  if(/^(נגן|תנגן|play)\b/i.test(q)&&!AMB.on)return ambPlay();
  if(/^(עצור|stop|pause)/i.test(q))return ambStop();
@@ -1294,7 +1450,7 @@ function buildWidgets(){
  evf.addEventListener('submit',e=>{e.preventDefault();const [ti,ni]=evf.querySelectorAll('input');EVS.push({id:Date.now().toString(36),d:today(),t:ti.value,n:ni.value.trim()});LS.set('osmo-events',EVS);ti.value='';ni.value='';evf.hidden=true;evRender()});
  const aif=$('#aif'),ain=aif.querySelector('input');aif.addEventListener('submit',e=>{e.preventDefault();runCmd(ain.value);ain.value=''});
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=aif.querySelector('.mic');
- if(SR){mic.hidden=false;mic.onclick=()=>{try{const r=new SR();r.lang='he-IL';r.interimResults=false;mic.classList.add('on');r.onresult=ev=>{const t=ev.results[0][0].transcript;ain.value=t;runCmd(t)};r.onend=()=>mic.classList.remove('on');r.onerror=()=>{mic.classList.remove('on');toast('הדיבור לא זמין כאן')};r.start()}catch(x){toast('הדיבור לא זמין כאן')}}}
+ if(SR){mic.hidden=false;mic.onclick=()=>{try{const r=new SR();r.lang=LOC();r.interimResults=false;mic.classList.add('on');r.onresult=ev=>{const t=ev.results[0][0].transcript;ain.value=t;runCmd(t)};r.onend=()=>mic.classList.remove('on');r.onerror=()=>{mic.classList.remove('on');toast('הדיבור לא זמין כאן')};r.start()}catch(x){toast('הדיבור לא זמין כאן')}}}
  wxRender(null);wxLoad();evRender();musRender();musTick();sysTick();setInterval(sysTick,2000);setInterval(musTick,500);setInterval(()=>wxLoad(),30*60e3)}
 /* top bar: notifications, sound, battery, network */
 const NOTI=[];let notiSeen=0;
@@ -1313,7 +1469,10 @@ $('#dq').addEventListener('keydown',e=>{if(e.key==='Enter'){const v=e.target.val
 $('#asst').onclick=()=>{if(!S.widgets){S.widgets=true;applySet()}setTimeout(()=>$('#aif input').focus(),50)};
 $('#dfull').onclick=()=>{document.fullscreenElement?document.exitFullscreen().catch(()=>{}):goFull()};
 $('#dset').innerHTML=ico('gear');$('#dset').onclick=()=>openApp('set');
-$('#pwr').innerHTML=ico('pow');$('#pwr').onclick=()=>lock();
+$('#pwr').innerHTML=ico('pow');$('#pwr').title='הפעלה מחדש';$('#pwr').onclick=()=>reboot();
+let LANGSET=false;
+$('#langp').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;LANGSET=true;$('#langp').hidden=true;
+ if(b.dataset.lang==='en'){Object.values(W).forEach(w=>closeWin(w.id));setLang('en');FS=freshFS();save();WX.city=WX.city==='קריית ביאליק'?'Kiryat Bialik':WX.city;refreshAll();clocks();renderTasks();wxLoad(true)}else setLang('he')});
 addEventListener('resize',()=>{clearTimeout(sceneT);sceneT=setTimeout(()=>{if(S.wall>=0&&(WALL[S.wall]||{}).scene)applySet()},400)});
 
 /* phone nav */
@@ -1326,8 +1485,8 @@ $('#nh').onclick=()=>{$('#rec').classList.remove('on');Object.values(W).forEach(
 $('#nr').onclick=()=>$('#rec').classList.contains('on')?$('#rec').classList.remove('on'):showRec();
 
 /* clocks, boot, lock */
-function clocks(){const d=new Date(),hm=d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}),dt=d.toLocaleDateString('he-IL');
- $('#clk').innerHTML=`${hm}<br>${dt}`;if($('#bct')){$('#bct').textContent=hm;$('#bcd').textContent=d.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}$('#sclk').textContent=hm;$('#lt').textContent=hm;$('#ld').textContent=d.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'})}
+function clocks(){const d=new Date(),hm=d.toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'}),dt=d.toLocaleDateString(LOC());
+ $('#clk').innerHTML=`${hm}<br>${dt}`;if($('#bct')){$('#bct').textContent=hm;$('#bcd').textContent=d.toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long',year:'numeric'})}$('#sclk').textContent=hm;$('#lt').textContent=hm;$('#ld').textContent=d.toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'})}
 setInterval(clocks,1000);clocks();
 /* sign-in: user "User", password "Demo" (only a SHA-256 hash of the pair is kept in the page) */
 const LOGIN_HASH='527b8fc902e84553f30a6de62ca3197916bbed0f7b1ea4d814efd4e14e8c4ac0';
@@ -1345,7 +1504,7 @@ $('#lf').addEventListener('submit',async e=>{e.preventDefault();const err=$('#le
  err.textContent='שם המשתמש או הסיסמה שגויים';$('#lpw').value='';const f=$('#lf');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');$('#lpw').focus()});
 addEventListener('keydown',e=>{if(locked())return;if(e.key==='Escape')closeStart();if(e.key==='Meta'&&!isPh())$('#stb').click()});
 function boot(){const b=$('#boot'),bp=$('#bp'),bm=$('#bm'),M=['טוען ליבה…','מאתחל מערכת קבצים…','מפעיל שירותים…','מוכן'];b.style.display='grid';$('#lock').style.display='grid';$('#lock').classList.remove('go');let i=0;
- const st=()=>{bp.style.width=(i+1)/M.length*100+'%';bm.textContent=M[i];if(++i<M.length)setTimeout(st,380);else setTimeout(()=>{b.style.display='none';$('#lu').focus()},350)};st()}
+ const st=()=>{bp.style.width=(i+1)/M.length*100+'%';bm.textContent=M[i];if(++i<M.length)setTimeout(st,380);else setTimeout(()=>{b.style.display='none';$('#lock').style.display='none';$('#lock').classList.add('go');if(!LANGSET){const lp=$('#langp');lp.hidden=false;setTimeout(()=>lp.querySelector('button').focus(),50)}},350)};st()}
 function reboot(){Object.keys(W).forEach(k=>closeWin(+k));boot()}
 
 addEventListener('resize',()=>{applyMode()});
