@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src wss://0.peerjs.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src wss://broker.emqx.io:8084 wss://test.mosquitto.org:8081; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Osmo Remote Host</title>
 <style>
@@ -70,7 +70,7 @@ label{display:flex;align-items:center;gap:8px;cursor:pointer}
     </div>
   </section>
 
-  <p class="muted">החיבור ישיר ומוצפן בין שני המחשבים (WebRTC). שרת PeerJS הציבורי משמש רק לחיבור הראשוני, והסיסמה לא עוברת ברשת. Osmo Softwares</p>
+  <p class="muted">החיבור ישיר ומוצפן בין שני המחשבים (WebRTC). שרתי MQTT ציבוריים משמשים רק לחיבור הראשוני, וההודעות אליהם מוצפנות בסיסמה. הסיסמה עצמה לא עוברת ברשת. Osmo Softwares</p>
 </main>
 <script src="rc-core.js"></script>
 <script src="host.js"></script>

@@ -76,8 +76,8 @@ app.whenReady().then(() => {
   session.defaultSession.setPermissionRequestHandler((wc, p, cb) => cb(false));
   session.defaultSession.setPermissionCheckHandler(() => false);
   session.defaultSession.webRequest.onBeforeRequest((d, cb) => {
-    // the page may load its own files and talk only to the PeerJS signaling server
-    const ok = d.url.startsWith('file:') ? d.url.startsWith(pathToFileURL(__dirname).href) : /^wss:\/\/0\.peerjs\.com\//.test(d.url) || d.url.startsWith('devtools:');
+    // the page may load its own files and talk only to the two MQTT servers used to set up connections
+    const ok = d.url.startsWith('file:') ? d.url.startsWith(pathToFileURL(__dirname).href) : /^wss:\/\/(broker\.emqx\.io:8084|test\.mosquitto\.org:8081)\/?/.test(d.url) || d.url.startsWith('devtools:');
     cb({ cancel: !ok });
   });
 

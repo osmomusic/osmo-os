@@ -22,6 +22,7 @@
   async function newOtp() {
     otp = RC.newOneTime(10); $('#otp').textContent = RC.fmtPw(otp);
     otpKey = null; otpKey = await RC.deriveKey(otp, id);
+    if (h) h.refreshKeys();
   }
   await newOtp();
   $('#newotp').onclick = () => { if (h && h.connected) return; newOtp(); };
@@ -37,9 +38,10 @@
     $('#fx1').value = $('#fx2').value = '';
     $('#fxmsg').textContent = ok ? 'הסיסמה הקבועה נשמרה מוצפנת במחשב הזה.' : 'לא ניתן להצפין את הסיסמה במחשב הזה, והיא לא נשמרה.';
     if (!ok) fixedKey = null;
+    if (h) h.refreshKeys();
     showFixed();
   };
-  $('#fixedrm').onclick = async () => { fixedKey = null; await bridge.save({ fixedKey: null }); showFixed(); $('#fxmsg').textContent = 'הסיסמה הקבועה הוסרה.'; };
+  $('#fixedrm').onclick = async () => { fixedKey = null; if (h) h.refreshKeys(); await bridge.save({ fixedKey: null }); showFixed(); $('#fxmsg').textContent = 'הסיסמה הקבועה הוסרה.'; };
   $('#ctl').onchange = () => { cfg.control = $('#ctl').checked; bridge && bridge.save({ control: cfg.control }); h && h.notify({ control: cfg.control }); };
   $('#boot').onchange = () => { bridge && bridge.save({ boot: $('#boot').checked }); };
   $('#kick').onclick = () => h && h.disconnect();
