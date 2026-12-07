@@ -172,6 +172,26 @@ a.btn{color:var(--tx)}a.btn.p{color:#0b1030}
 #langp .lpb button{width:200px;padding:22px 16px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;display:grid;gap:4px}
 #langp .lpb button:hover,#langp .lpb button:focus-visible{background:rgba(255,255,255,.2);border-color:#fff}
 #langp b{font-size:24px;font-weight:600}#langp small{color:#c9d6f2}
+.rcw{height:100%;display:flex;flex-direction:column;min-height:0}
+.rcf{padding:22px 26px;display:grid;gap:16px;overflow:auto;align-content:start}
+.rcf h2{margin:0;font-size:22px;font-weight:600}.rcf p{margin:0;color:var(--so);line-height:1.6}
+.rcform{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+.rcform label{display:grid;gap:6px;font-size:13px;color:var(--so)}
+.rcform input{font:600 18px/1.2 var(--hd);padding:10px 12px;direction:ltr;text-align:start;letter-spacing:1px}
+.rcst{min-height:22px;font-size:14px}.rcst.bad{color:var(--dg)}.rcst.ok{color:#0f7b3f}
+.rcrec{display:flex;flex-wrap:wrap;gap:8px}.rcrec button{padding:6px 12px;border:1px solid var(--line);border-radius:8px;font:14px var(--hd);direction:ltr}
+.rchelp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rchelp div{border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:8px;align-content:start}
+.rchelp b{font-weight:600}.rchelp small{color:var(--so);line-height:1.5}
+.rcbar{display:flex;align-items:center;gap:6px;padding:6px 10px;border-bottom:1px solid var(--line);flex:none}
+.rcbar b{font-weight:600;margin-inline-end:6px}.rcbar .vo[hidden]{display:none}.rcbar .sp{flex:1}
+.rcbar button{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:6px;font-size:13px}
+.rcbar button:hover{background:rgba(127,127,127,.15)}.rcbar .x{color:#fff;background:#c42b1c}.rcbar .x:hover{background:#a52517}
+.rcstage{flex:1;min-height:0;background:#000;position:relative;display:grid;place-items:center}
+.rcstage video{width:100%;height:100%;object-fit:contain;outline:none;cursor:default}
+.rcstage .msg{position:absolute;color:#fff;font-size:15px;background:rgba(0,0,0,.55);padding:8px 14px;border-radius:8px}
+.rcstage:fullscreen{background:#000}
+@media (max-width:760px){.rcform,.rchelp{grid-template-columns:1fr}}
 #lock{cursor:default}
 .lk{display:grid;justify-items:center;gap:6px}
 #lf{margin-top:28px;width:min(320px,86vw);display:grid;gap:12px;padding:22px;border-radius:22px}
@@ -560,6 +580,7 @@ up:'M12 19V5M5 12l7-7 7 7',plus:'M12 5v14M5 12h14',trash:'M3 6h18M8 6V4h8v2M6 6l
 save:'M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM7 3v6h8M7 21v-7h10v7',
 pow:'M12 2v10M18.4 6.6a9 9 0 1 1-12.8 0',phone:'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2',
 pc:'M3 4h18v12H3zM8 20h8M12 16v4',
+rc:'M3 4h18v12H3zM8 20h8M12 16v4M9.5 7.5l6 2.4-2.6.9-.9 2.6z',
 globe:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20',
 back:'M19 12H5M12 19l-7-7 7-7',fwd:'M5 12h14M12 5l7 7-7 7',rel:'M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5',
 home:'M3 11l9-8 9 8M5 10v10h14V10',star:'M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z',
@@ -579,7 +600,7 @@ function toast(m){try{NOTI.push({m:String(m),t:new Date().toLocaleTimeString(LOC
 
 /* ---------- language: Hebrew (default) or English, chosen at startup ---------- */
 let LANG='he';const LOC=()=>LANG==='en'?'en-US':'he-IL';
-const I18N=[["שום דבר לא נשמר במכשיר: קבצים, הגדרות, היסטוריה, מועדפים ואפליקציות מותקנות נמחקים כשסוגרים או מרעננים את החלון. דפדפן הענן סוגר את Chrome ומוחק כניסות לחשבונות, עוגיות והורדות כשהחלון נסגר.", "Nothing is saved on this device: files, settings, history, bookmarks and installed apps are erased when you close or refresh the window. The cloud browser closes Chrome and erases sign-ins, cookies and downloads when the window closes."], ["זו מערכת הפעלה וירטואלית שרצה בדפדפן, במצב מאובטח: שום דבר לא נשמר. כשסוגרים או מרעננים את החלון, כל הקבצים וההגדרות נמחקים.", "This is a virtual operating system running in your browser, in secure mode: nothing is saved. When you close or refresh the window, all files and settings are erased."], ["חשבון חינמי: 120 שעות ליבה בחודש (כ-60 שעות על 2 ליבות). המחשב נכבה לבד כשלא משתמשים בו, והקבצים נשמרים.", "Free account: 120 core hours a month (about 60 hours on 2 cores). The computer turns off by itself when idle, and its files are kept."], ["שומר רק את כתובת ה-Codespace והמפתח שחוסם אנשים אחרים. בלי זה, בכל פתיחה צריך לקשר את דפדפן הענן מחדש.", "Keeps only the Codespace address and the key that locks others out. Without it, you need to re-link the cloud browser every time."], ["Chrome אמיתי רץ ב-GitHub Codespaces ומוצג כאן, בתוך החלון. Beatport, יוטיוב, Gmail וכל אתר אחר.", "A real Chrome runs in GitHub Codespaces and is shown here, inside the window. Beatport, YouTube, Gmail and any other site."], ["זו הכתובת שאתרים רואים כשגולשים דרך דפדפן הענן של Osmo OS. היא שייכת לשרת של GitHub, לא לך.", "This is the address websites see when you browse through the Osmo OS cloud browser. It belongs to a GitHub server, not to you."], ["הכתובת האמיתית מוסתרת. חבר את דפדפן הענן (בדף הבית של הדפדפן) כדי לגלוש עם כתובת אנונימית.", "Your real address is hidden. Connect the cloud browser (on the browser's home page) to browse with an anonymous address."], ["הכתובת האמיתית מוסתרת. דפדפן הענן כבוי כרגע. הדלק את ה-Codespace כדי לקבל כתובת אנונימית.", "Your real address is hidden. The cloud browser is off right now. Turn on the Codespace to get an anonymous address."], ["האתר יופיע כאפליקציה בשולחן העבודה. אתרים שחוסמים הצגה בתוך מערכת אחרת לא ייטענו בחלון.", "The site will appear as an app on the desktop. Sites that block being shown inside another system won't load in the window."], ["פורט ציבורי פתוח לכל מי שיש לו את הכתובת, עם הסיסמה בלבד. החזר אותו ל-Private כשסיימת.", "A public port is open to anyone with the address, protected only by the password. Set it back to Private when you're done."], ["בעלות ורישום של דומיין או כתובת IP, דרך RDAP (התחליף המודרני ל-WHOIS).", "Ownership and registration of a domain or IP address, via RDAP (the modern replacement for WHOIS)."], ["אין אפליקציה שפותחת את הקובץ הזה. אפשר להוריד אותו מאפליקציית קבצים", "No app opens this file. You can download it from the Files app"], ["האתר הזה חוסם הצגה בתוך מערכות אחרות, ולכן הוא לא נטען בתוך החלון.", "This site blocks being shown inside other systems, so it doesn't load in the window."], ["חישוב רשת, Broadcast, מסכה וטווח מארחים מכתובת CIDR (כמו ipcalc).", "Network, broadcast, mask and host range from a CIDR address (like ipcalc)."], ["רשומות DNS של דומיין, דרך Google Public DNS (כמו dig / nslookup).", "DNS records of a domain, via Google Public DNS (like dig / nslookup)."], ["התיקייה ריקה. אפשר ליצור כאן תיקייה או קובץ, או להעלות מהמחשב.", "This folder is empty. You can create a folder or file here, or upload from your computer."], ["במחשב המרוחק אפשר להוריד ולהתקין כל תוכנת לינוקס. בטרמינל שם:", "On the remote computer you can download and install any Linux software. In its terminal:"], ["כתובת לא תקינה. דוגמה: 10.0.0.5/16 או 10.0.0.5 255.255.0.0", "Invalid address. Example: 10.0.0.5/16 or 10.0.0.5 255.255.0.0"], ["גיבוב SHA לטקסט או לקובץ. נחשב בדפדפן, שום דבר לא נשלח.", "SHA hashes for text or a file. Computed in your browser; nothing is sent."], ["מציג את ה-header וה-payload של טוקן JWT. לא מאמת חתימה.", "Shows the header and payload of a JWT token. Doesn't verify the signature."], ["האתר לא נטען? חלק מהאתרים חוסמים הצגה בתוך מערכת אחרת.", "Site not loading? Some sites block being shown inside another system."], ["הכתובת האמיתית שלך מוסתרת ולא מוצגת בשום מקום במערכת.", "Your real address is hidden and never shown anywhere in the system."], ["ככל שתשתמש במערכת, הקבצים האחרונים שפתחת יופיעו כאן.", "As you use the system, the files you opened recently will appear here."], ["ומוחק כניסות לחשבונות, עוגיות והורדות כשהחלון נסגר.", "and erases sign-ins, cookies and downloads when the window closes."], ["חלק מסיומות הדומיינים, כמו co.il, לא תומכות ב-RDAP.", "Some domain endings, like co.il, don't support RDAP."], ["מחשב לינוקס אמיתי בענן של GitHub, עם Google Chrome.", "A real Linux computer in GitHub's cloud, with Google Chrome."], ["בגרסה הזו אתרים חיצוניים נפתחים בכרטיסייה רגילה.", "In this version external sites open in a regular tab."], ["בכתובת osmomusic.github.io/osmo-os הכלים עובדים.", "At osmomusic.github.io/osmo-os the tools work."], ["כדי לקשר אותו מחדש, הרץ בטרמינל של ה-Codespace:", "To link it again, run in the Codespace terminal:"], ["עורך תמונות מלא בסגנון Photoshop, רץ בתוך חלון.", "A full Photoshop-style image editor, running in a window."], ["מה הדפדפן שלך חושף לאתרים, בלי לשלוח שום דבר.", "What your browser reveals to websites, without sending anything."], ["מחברים אריחים עם אותו מספר עד שמגיעים ל-2048.", "Merge tiles with the same number until you reach 2048."], ["שלב 2: הדבק את כתובת שולחן העבודה (פורט 6080)", "Step 2: paste the desktop address (port 6080)"], ["מיקום משוער, ספק ו-ASN של כתובת IP או דומיין.", "Approximate location, provider and ASN of an IP address or domain."], ["סיסמאות אקראיות חזקות, ובדיקת חוזק של סיסמה.", "Strong random passwords, and a password strength check."], ["הורדות מ-Chrome נשמרות בתיקיית Downloads.", "Downloads from Chrome are saved in the Downloads folder."], ["הוא נכבה לבד כשלא גולשים; כדי להדליק שוב:", "It turns off by itself when idle; to turn it on again:"], ["בגרסה הזו אפליקציות אינטרנט נפתחות בחוץ.", "In this version web apps open outside."], ["שעון עצר עם הקפות, וטיימר לספירה לאחור.", "A stopwatch with laps."], ["אמיתי יש את אפליקציית \"מחשב מרוחק\".", "real browsing there's the \"Remote computer\" app."], ["זכור את חיבור דפדפן הענן במכשיר הזה", "Remember the cloud browser link on this device"], ["דפדפן הענן הזה מקושר ל-Osmo OS אחר", "This cloud browser is linked to another Osmo OS"], ["התקנה במחשב המרוחק (לינוקס אמיתי)", "Install on the remote computer (real Linux)"], ["הדפדפן הזה לא תומך בכניסה מאובטחת", "This browser doesn't support secure sign-in"], ["הדלק את ה-Codespace שלך ב-GitHub,", "Turn on your Codespace on GitHub,"], ["טאפ טמפו והדגשה של ספירה ראשונה.", "tap tempo and an accented first beat."], ["יותר מדי ניסיונות. נסה שוב בעוד", "Too many attempts. Try again in"], ["דפדפן ענן: גלישה אמיתית בכל אתר", "Cloud browser: real browsing on any site"], ["נפתח כאן, בתוך חלון של Osmo OS.", "opens here, in an Osmo OS window."], ["כתובת ה-Codespace (…github.dev)", "Codespace address (…github.dev)"], ["שגיאה: הקלט לא תקין לפענוח הזה", "Error: the input isn't valid for this decoding"], ["חיבור דפדפן הענן יישמר במכשיר", "The cloud browser link will be saved on this device"], ["ואחרי כדקה הדף ייטען כאן לבד.", "and after about a minute the page will load here by itself."], ["כאן הוא נפתח בכרטיסייה נפרדת.", "here it opens in a separate tab."], ["חפש אפליקציות, הגדרות ומסמכים", "Search apps, settings and documents"], ["שלב 1: הפעל את המחשב ב-GitHub", "Step 1: start the computer on GitHub"], ["האנציקלופדיה החופשית בעברית.", "The free encyclopedia in Hebrew."], ["אין חיבור לשירות מזג האוויר", "No connection to the weather service"], ["כל אתר נפתח כאן, בתוך החלון", "every site opens here, inside the window"], ["ומצב טלפון בסגנון אנדרואיד.", "and an Android-style phone mode."], ["לוח שרטוט ותרשימים בכתב יד.", "A hand-drawn style whiteboard and diagrams."], ["הוסף אפליקציית אינטרנט משלך", "Add your own web app"], ["לחץ שוב לאישור — הכל יימחק", "Click again to confirm — everything will be erased"], ["שם המשתמש או הסיסמה שגויים", "Wrong username or password"], ["חיבור דפדפן הענן לא יישמר", "The cloud browser link will not be saved"], ["הוא נפתח בתוך חלון במערכת", "it opens in a window in the system"], ["נקה עכשיו את מערכת הקבצים", "Clear the file system now"], ["לא נמצאה כתובת IP לדומיין", "No IP address found for the domain"], ["בגרסה הזו אין גישה לרשת.", "This version has no network access."], ["כדי לקבל כתובת אנונימית.", "to get an anonymous address."], ["השמע לא זמין בדפדפן הזה", "Sound isn't available in this browser"], ["לא ניתן לקרוא את התמונה", "Can't read the image"], ["שחזר מועדפים ברירת מחדל", "Restore default bookmarks"], ["חצים במקלדת או הכפתורים", "Arrow keys or the buttons"], ["חפש בגוגל או הקלד כתובת", "Search Google or type an address"], ["פתח אפליקציה, חפש, נגן…", "Open an app, search, play…"], ["ומוצג כאן, בתוך החלון.", "and shown here, inside the window."], ["הכתובת האמיתית מוסתרת.", "Your real address is hidden."], ["איפה מוצאים את הכתובת?", "Where do I find the address?"], ["דף אינטרנט בדפדפן הענן", "Web page in the cloud browser"], ["הזן דומיין או כתובת IP", "Enter a domain or IP address"], ["הזן כתובת IP או דומיין", "Enter an IP address or domain"], ["example.com או 8.8.8.8", "example.com or 8.8.8.8"], ["כבר קיים פריט בשם הזה", "An item with this name already exists"], ["לא מאומת או לא מוגדר", "not validated or not configured"], ["אפשר להוריד רק קבצים", "Only files can be downloaded"], ["תיקיית היעד לא קיימת", "The target folder doesn't exist"], ["אין אפליקציות פתוחות", "No open apps"], ["איך אפשר לעזור היום?", "How can I help today?"], ["חצים במקלדת או החלקה", "Arrow keys or swipe"], ["פתח את שולחן העבודה", "Open the desktop"], ["פתח את המחשב המרוחק", "Open the remote computer"], ["סמלים בשולחן העבודה", "Desktop icons"], ["גדול מדי (עד 1.5MB)", "too large (up to 1.5MB)"], ["לא נמצא מידע RDAP.", "No RDAP data found."], ["מערכת הקבצים אופסה", "File system reset"], ["מחשב מרוחק — מחובר", "Remote computer — connected"], ["הדיבור לא זמין כאן", "Speech isn't available here"], ["לא (כתובת ציבורית)", "No (public address)"], ["לא נמצאו אפליקציות", "No apps found"], ["השתק / הפעל מוזיקה", "Mute / unmute music"], ["אין היסטוריה עדיין", "No history yet"], ["מתחבר לדפדפן הענן…", "Connecting to the cloud browser…"], ["מאתחל מערכת קבצים…", "Initializing file system…"], ["Base64, URL ו-Hex.", "Base64, URL and Hex."], ["העלה קבצים מהמחשב", "Upload files from your computer"], ["מזג אוויר לא זמין", "Weather unavailable"], ["שולחן עבודה מרוחק", "Remote desktop"], ["אפליקציות אחרונות", "Recent apps"], ["הקלד סיסמה לבדיקה", "Type a password to check"], ["אין לך Codespace?", "Don't have a Codespace?"], ["Osmo OS ל-Windows", "Osmo OS for Windows"], ["רקע שולחן העבודה", "Desktop background"], ["לא נמצאו רשומות.", "No records found."], ["כתובת דפדפן הענן", "Cloud browser address"], ["פתח במחשב המרוחק", "Open on the remote computer"], ["אין אירועים היום", "No events today"], ["צור אחד ב-GitHub", "Create one on GitHub"], ["דפדפן הענן נותק", "Cloud browser disconnected"], ["הכתובת לא תקינה", "Invalid address"], ["הדומיין לא קיים", "domain does not exist"], ["העלה תמונה משלך", "Upload your own image"], ["דפדפן הענן כבוי", "The cloud browser is off"], ["מי מחזיק בכתובת", "Address owner"], ["היסטוריית גלישה", "Browsing history"], ["עיר למזג האוויר", "City for weather"], ["כל אתר נפתח כאן", "every site opens here"], ["המוזיקה הושתקה", "Music muted"], ["כן (רשת פרטית)", "Yes (private network)"], ["הקובץ גדול מדי", "File too large"], ["אין עוד מהלכים", "No more moves"], ["בחר קובץ תמונה", "Choose an image file"], ["הוסר מהמועדפים", "Removed from bookmarks"], ["לא מאמת חתימה.", "Doesn't verify the signature."], ["כתובת אנונימית", "Anonymous address"], ["מידע על הדפדפן", "Browser info"], ["ההורדה הסתיימה", "Download finished"], ["מפעיל שירותים…", "Starting services…"], ["מדבר שני ירחים", "Two-moon desert"], ["כתובת או חיפוש", "Address or search"], ["שפה · Language", "Language"], ["קליק לפי BPM,", "Click by BPM,"], ["DNSSEC: מאומת", "DNSSEC: validated"], ["בחר קובץ קודם", "Choose a file first"], ["העיר לא נמצאה", "City not found"], ["מלא שם וכתובת", "Fill in a name and address"], ["נוסף למועדפים", "Added to bookmarks"], ["מסמך טקסט חדש", "New text document"], ["רץ בתוך חלון.", "runs in a window."], ["כל האפליקציות", "All apps"], ["סגור כרטיסייה", "Close tab"], ["הוסף למועדפים", "Add to bookmarks"], ["ניהול מועדפים", "Manage bookmarks"], ["הטוקן לא תקין", "Invalid token"], ["כרטיסייה חדשה", "New tab"], ["מחולל סיסמאות", "Password generator"], ["גלישה בכל אתר", "browsing on any site"], ["חפש אפליקציה…", "Search apps…"], ["ההעתקה נחסמה", "Copy was blocked"], ["נקה היסטוריה", "Clear history"], ["קידוד ופענוח", "Encode and decode"], ["לא נמצא מידע", "No information found"], ["אגם הערפילית", "Nebula lake"], ["שם האפליקציה", "App name"], ["קליק ימני על", "Right-click"], ["קריית ביאליק", "Kiryat Bialik"], ["ההורדה נכשלה", "Download failed"], ["ההורדה בוטלה", "Download canceled"], ["תיקייה למעלה", "Up one folder"], ["טוען את הדף…", "Loading page…"], ["ברוכים הבאים", "Welcome"], ["סיסמה לבדיקה", "Password to check"], ["שולחן העבודה", "the desktop"], ["זרימה כחולה", "Blue flow"], ["זרימה לילית", "Night flow"], ["התאמה אישית", "Personalize"], ["פתח את האתר", "Open the site"], ["מספר מארחים", "Host count"], ["פותח על ידי", "Developed by"], ["תיקייה חדשה", "New folder"], ["שולחן עבודה", "Desktop"], ["מעונן חלקית", "Partly cloudy"], ["חיפוש בחנות", "Search the store"], ["פקודה לעוזר", "Command for the assistant"], ["מנהל משימות", "Task manager"], ["טקסט לגיבוב", "Text to hash"], ["קואורדינטות", "Coordinates"], ["השמע הופעל", "Sound on"], ["הרקע הוחלף", "Background changed"], ["הוסף אירוע", "Add event"], ["אין התראות", "No notifications"], ["סופת רעמים", "Thunderstorm"], ["מארח ראשון", "First host"], ["מארח אחרון", "Last host"], ["חיבור לרשת", "Network connection"], ["בדיקת חוזק", "Strength check"], ["נתיב שמירה", "Save path"], ["זוהר צפוני", "Northern lights"], ["הקבצים שלי", "My files"], ["הורד למחשב", "Download to computer"], ["הכתובת שלי", "My IP address"], ["מחשב מרוחק", "Remote computer"], ["המשחק נגמר", "Game over"], ["דפדפן הענן", "cloud browser"], ["תמונה משלך", "Your own image"], ["הפעלה מחדש", "Restart"], ["מחשבון רשת", "Subnet calculator"], ["התמונה שלי", "My image"], ["מצב מאובטח", "Secure mode"], ["טוען ליבה…", "Loading kernel…"], ["מידע על IP", "IP info"], ["ליבות מעבד", "CPU cores"], ["רשת סייבר", "Cyber grid"], ["צבע הדגשה", "Accent color"], ["שרתי שמות", "Name servers"], ["סינתווייב", "Synthwave"], ["עוצמת שמע", "Volume"], ["ערכת נושא", "Theme"], ["חלשה מאוד", "very weak"], ["לילה כחול", "Blue night"], ["סוג רשומה", "Record type"], ["מזג אוויר", "Weather"], ["כרטיס מסך", "Graphics card"], ["שם האירוע", "Event name"], ["צור סיסמה", "Generate password"], ["בדיקת DNS", "DNS lookup"], ["מפענח JWT", "JWT decoder"], ["חזקה מאוד", "very strong"], ["זמן פעולה", "Uptime"], ["אין / זהה", "None / same"], ["ספק (ISP)", "ISP"], ["לוח משחק", "Game board"], ["סגור הכל", "Close all"], ["אזור זמן", "Time zone"], ["משחק חדש", "New game"], ["וידג'טים", "Widgets"], ["קובץ חדש", "New file"], ["היסטוריה", "History"], ["פתח בחוץ", "Open outside"], ["לא מוגדר", "not set"], ["שחור נקי", "Pure black"], ["בחר קובץ", "Choose file"], ["ויקיפדיה", "Wikipedia"], ["דרון חלל", "Space drone"], ["שעון עצר", "Stopwatch"], ["חפש הכל…", "Search everything…"], ["תוקף עד", "Valid until"], ["אמביינט", "Ambient"], ["מומלצים", "Recommended"], ["צורת גל", "Waveform"], ["נסה שוב", "Try again"], ["דף הבית", "Home page"], ["מה השעה", "What time is it"], ["מותקנות", "Installed"], ["ערפילית", "Nebula"], ["מוצמדים", "Pinned"], ["מועדפים", "Bookmarks"], ["מטרונום", "Metronome"], ["מסך מלא", "Full screen"], ["כלי רשת", "Network tools"], ["לא פעיל", "Inactive"], ["פג תוקף", "Expired"], ["מידע על", "Info about"], ["גלקסיה", "Galaxy"], ["דומיין", "Domain"], ["משחקים", "Games"], ["רשומות", "records"], ["התראות", "Notifications"], ["מסמכים", "Documents"], ["הורדות", "Downloads"], ["מוזיקה", "Music"], ["אורורה", "Aurora"], ["בינוני", "Medium"], ["פריטים", "items"], ["תחילית", "Prefix"], ["טרמינל", "Terminal"], ["יוטיוב", "YouTube"], ["בינארי", "Binary"], ["תמונות", "Pictures"], ["שנה שם", "Rename"], ["תיקייה", "Folder"], ["הגדרות", "Settings"], ["מתחבר…", "Connecting…"], ["מתקין…", "Installing…"], ["זיכרון", "Memory"], ["מחשבון", "Calculator"], ["פעילות", "enabled"], ["חסומות", "blocked"], ["מוסתרת", "hidden"], ["עוגיות", "Cookies"], ["אודות", "About"], ["תפוגה", "Expires"], ["מוריד", "Downloading"], ["מדינה", "Country"], ["שגיאה", "Error"], ["סנייק", "Snake"], ["מפענח", "Decoder"], ["עודכן", "Updated"], ["מחובר", "Connected"], ["הקודם", "Previous"], ["ניקוד", "Score"], ["נעילה", "Lock"], ["מקלדת", "Keyboard"], ["אירוע", "Event"], ["מרוחק", "Remote"], ["פקודה", "Command"], ["מחלקה", "Class"], ["סטטוס", "Status"], ["ארגון", "Organization"], ["דפדפן", "Browser"], ["כתובת", "Address"], ["תוצאה", "Result"], ["דיבור", "Speech"], ["קדימה", "Forward"], ["פסנתר", "Piano"], ["בעלים", "Owner"], ["קידוד", "Encoding"], ["אחורה", "Back"], ["אתרים", "Sites"], ["כניסה", "Sign in"], ["בתוקף", "Valid"], ["הונפק", "Issued"], ["מערכת", "System"], ["הותקן", "Installed"], ["פרטית", "Private"], ["חיפוש", "Search"], ["מעונן", "Cloudy"], ["הועלה", "Uploaded"], ["אחסון", "Storage"], ["מקוון", "Online"], ["חיבור", "Connection"], ["מועדף", "Favorite"], ["תמונה", "Image"], ["סיסמה", "Password"], ["סבירה", "fair"], ["בודק…", "Checking…"], ["קבצים", "Files"], ["מאומת", "validated"], ["למעלה", "Up"], ["מסמך", "Document"], ["עוזר", "Assistant"], ["ערפל", "Fog"], ["מעבד", "CPU"], ["הקפה", "Lap"], ["קובץ", "File"], ["העתק", "Copy"], ["בהיר", "Light"], ["הוסף", "Add"], ["העלה", "Upload"], ["כלים", "Tools"], ["מסכה", "Mask"], ["צייר", "Paint"], ["עובי", "Width"], ["טקסט", "Text"], ["סגור", "Close"], ["חזור", "Back"], ["התחל", "Start"], ["המשך", "Resume"], ["חלשה", "weak"], ["חזקה", "strong"], ["גשום", "Rainy"], ["רענן", "Refresh"], ["עצור", "Stop"], ["היום", "Today"], ["אורך", "Length"], ["נמחק", "Deleted"], ["מוכן", "Ready"], ["התקן", "Install"], ["הפעל", "Start"], ["בדוק", "Check"], ["סיים", "End"], ["מזער", "Minimize"], ["הגדל", "Maximize"], ["טוקן", "Token"], ["עדכן", "Update"], ["כבוי", "off"], ["שפות", "Languages"], ["נרשם", "Registered"], ["שמור", "Save"], ["פנקס", "Notepad"], ["הוסר", "Removed"], ["צליל", "Sound"], ["השהה", "Pause"], ["ציור", "Drawing"], ["פעיל", "Active"], ["כהה", "Dark"], ["עבה", "Thick"], ["שלי", "My"], ["רשם", "Registrar"], ["שלח", "Send"], ["שיא", "Best"], ["הבא", "Next"], ["ביט", "bits"], ["פתח", "Open"], ["אפס", "Reset"], ["לוח", "Board"], ["מזג", "Weather"], ["נתק", "Disconnect"], ["מסך", "Screen"], ["ספק", "ISP"], ["טאפ", "Tap"], ["צבע", "Color"], ["שלג", "Snow"], ["נגן", "Play"], ["שעה", "Time"], ["בית", "Home"], ["סוג", "Type"], ["הסר", "Remove"], ["רשת", "Network"], ["הכל", "All"], ["מחק", "Delete"], ["חפש", "Search"], ["נקה", "Clear"], ["ערך", "Value"], ["חבר", "Connect"], ["מפה", "Map"], ["עיר", "City"], ["אין", "None"], ["דק", "Thin"], ["שם", "Name"], ["כן", "Yes"], ["לא", "No"]];
+const I18N=[["שום דבר לא נשמר במכשיר: קבצים, הגדרות, היסטוריה, מועדפים ואפליקציות מותקנות נמחקים כשסוגרים או מרעננים את החלון. דפדפן הענן סוגר את Chrome ומוחק כניסות לחשבונות, עוגיות והורדות כשהחלון נסגר.", "Nothing is saved on this device: files, settings, history, bookmarks and installed apps are erased when you close or refresh the window. The cloud browser closes Chrome and erases sign-ins, cookies and downloads when the window closes."], ["מתקינים פעם אחת את Osmo Remote Host על המחשב שרוצים לשלוט בו. הוא מציג מספר מחשב וסיסמה חד-פעמית, ואפשר להגדיר בו סיסמה קבועה לגישה בלי מישהו ליד המחשב.", "Install Osmo Remote Host once on the computer you want to control. It shows a computer number and a one-time password, and you can set a permanent password for access when nobody is at the computer."], ["Mac, לינוקס או כל מחשב עם Chrome או Edge: פותחים את הדף הזה במחשב השני ולוחצים \"התחל שיתוף מסך\". אפשר לראות את המסך שלו, בלי שליטה.", "Mac, Linux or any computer with Chrome or Edge: open this page on the other computer and click \"Start screen sharing\". You can see its screen, without control."], ["זו מערכת הפעלה וירטואלית שרצה בדפדפן, במצב מאובטח: שום דבר לא נשמר. כשסוגרים או מרעננים את החלון, כל הקבצים וההגדרות נמחקים.", "This is a virtual operating system running in your browser, in secure mode: nothing is saved. When you close or refresh the window, all files and settings are erased."], ["חשבון חינמי: 120 שעות ליבה בחודש (כ-60 שעות על 2 ליבות). המחשב נכבה לבד כשלא משתמשים בו, והקבצים נשמרים.", "Free account: 120 core hours a month (about 60 hours on 2 cores). The computer turns off by itself when idle, and its files are kept."], ["שומר רק את כתובת ה-Codespace והמפתח שחוסם אנשים אחרים. בלי זה, בכל פתיחה צריך לקשר את דפדפן הענן מחדש.", "Keeps only the Codespace address and the key that locks others out. Without it, you need to re-link the cloud browser every time."], ["החיבור ישיר ומוצפן בין שני המחשבים. הסיסמה לא עוברת ברשת, ואם מישהו באמצע מנסה להתחזות, החיבור נחסם.", "The connection is direct and encrypted between the two computers. The password never crosses the network, and if someone in the middle tries to impersonate either side, the connection is blocked."], ["Chrome אמיתי רץ ב-GitHub Codespaces ומוצג כאן, בתוך החלון. Beatport, יוטיוב, Gmail וכל אתר אחר.", "A real Chrome runs in GitHub Codespaces and is shown here, inside the window. Beatport, YouTube, Gmail and any other site."], ["זו הכתובת שאתרים רואים כשגולשים דרך דפדפן הענן של Osmo OS. היא שייכת לשרת של GitHub, לא לך.", "This is the address websites see when you browse through the Osmo OS cloud browser. It belongs to a GitHub server, not to you."], ["הכתובת האמיתית מוסתרת. חבר את דפדפן הענן (בדף הבית של הדפדפן) כדי לגלוש עם כתובת אנונימית.", "Your real address is hidden. Connect the cloud browser (on the browser's home page) to browse with an anonymous address."], ["הכתובת האמיתית מוסתרת. דפדפן הענן כבוי כרגע. הדלק את ה-Codespace כדי לקבל כתובת אנונימית.", "Your real address is hidden. The cloud browser is off right now. Turn on the Codespace to get an anonymous address."], ["האתר יופיע כאפליקציה בשולחן העבודה. אתרים שחוסמים הצגה בתוך מערכת אחרת לא ייטענו בחלון.", "The site will appear as an app on the desktop. Sites that block being shown inside another system won't load in the window."], ["פורט ציבורי פתוח לכל מי שיש לו את הכתובת, עם הסיסמה בלבד. החזר אותו ל-Private כשסיימת.", "A public port is open to anyone with the address, protected only by the password. Set it back to Private when you're done."], ["לא ניתן ליצור חיבור ישיר בין המחשבים. ייתכן שחומת אש או רשת חסומה מונעות אותו", "A direct connection between the computers couldn't be made. A firewall or a restricted network may be blocking it"], ["בעלות ורישום של דומיין או כתובת IP, דרך RDAP (התחליף המודרני ל-WHOIS).", "Ownership and registration of a domain or IP address, via RDAP (the modern replacement for WHOIS)."], ["המחשב לא זמין. ודא ש-Osmo Remote Host פתוח במחשב השני ומחובר לאינטרנט", "The computer isn't available. Make sure Osmo Remote Host is open on the other computer and it's online"], ["המחשב לא ענה. ודא ש-Osmo Remote Host פתוח במחשב השני ומחובר לאינטרנט", "The computer didn't answer. Make sure Osmo Remote Host is open on the other computer and it's online"], ["אין אפליקציה שפותחת את הקובץ הזה. אפשר להוריד אותו מאפליקציית קבצים", "No app opens this file. You can download it from the Files app"], ["האתר הזה חוסם הצגה בתוך מערכות אחרות, ולכן הוא לא נטען בתוך החלון.", "This site blocks being shown inside other systems, so it doesn't load in the window."], ["חישוב רשת, Broadcast, מסכה וטווח מארחים מכתובת CIDR (כמו ipcalc).", "Network, broadcast, mask and host range from a CIDR address (like ipcalc)."], ["רשומות DNS של דומיין, דרך Google Public DNS (כמו dig / nslookup).", "DNS records of a domain, via Google Public DNS (like dig / nslookup)."], ["מתחברים למחשב אחר ושולטים בו בעכבר ובמקלדת, כאילו אתה יושב מולו.", "Connect to another computer and control it with your mouse and keyboard, as if you were sitting in front of it."], ["המחשב השני לא הוכיח שהוא מכיר את הסיסמה. החיבור נותק מטעמי אבטחה", "The other computer didn't prove it knows the password. The connection was closed for security"], ["התיקייה ריקה. אפשר ליצור כאן תיקייה או קובץ, או להעלות מהמחשב.", "This folder is empty. You can create a folder or file here, or upload from your computer."], ["במחשב המרוחק אפשר להוריד ולהתקין כל תוכנת לינוקס. בטרמינל שם:", "On the remote computer you can download and install any Linux software. In its terminal:"], ["כתובת לא תקינה. דוגמה: 10.0.0.5/16 או 10.0.0.5 255.255.0.0", "Invalid address. Example: 10.0.0.5/16 or 10.0.0.5 255.255.0.0"], ["גיבוב SHA לטקסט או לקובץ. נחשב בדפדפן, שום דבר לא נשלח.", "SHA hashes for text or a file. Computed in your browser; nothing is sent."], ["מציג את ה-header וה-payload של טוקן JWT. לא מאמת חתימה.", "Shows the header and payload of a JWT token. Doesn't verify the signature."], ["האתר לא נטען? חלק מהאתרים חוסמים הצגה בתוך מערכת אחרת.", "Site not loading? Some sites block being shown inside another system."], ["הכתובת האמיתית שלך מוסתרת ולא מוצגת בשום מקום במערכת.", "Your real address is hidden and never shown anywhere in the system."], ["יותר מדי ניסיונות שגויים. המחשב חסום לחיבורים לזמן מה", "Too many wrong attempts. The computer is blocking connections for a while"], ["ככל שתשתמש במערכת, הקבצים האחרונים שפתחת יופיעו כאן.", "As you use the system, the files you opened recently will appear here."], ["ומוחק כניסות לחשבונות, עוגיות והורדות כשהחלון נסגר.", "and erases sign-ins, cookies and downloads when the window closes."], ["חלק מסיומות הדומיינים, כמו co.il, לא תומכות ב-RDAP.", "Some domain endings, like co.il, don't support RDAP."], ["מחשב לינוקס אמיתי בענן של GitHub, עם Google Chrome.", "A real Linux computer in GitHub's cloud, with Google Chrome."], ["בגרסה הזו אתרים חיצוניים נפתחים בכרטיסייה רגילה.", "In this version external sites open in a regular tab."], ["בכתובת osmomusic.github.io/osmo-os הכלים עובדים.", "At osmomusic.github.io/osmo-os the tools work."], ["כדי לקשר אותו מחדש, הרץ בטרמינל של ה-Codespace:", "To link it again, run in the Codespace terminal:"], ["עורך תמונות מלא בסגנון Photoshop, רץ בתוך חלון.", "A full Photoshop-style image editor, running in a window."], ["מה הדפדפן שלך חושף לאתרים, בלי לשלוח שום דבר.", "What your browser reveals to websites, without sending anything."], ["מחברים אריחים עם אותו מספר עד שמגיעים ל-2048.", "Merge tiles with the same number until you reach 2048."], ["שלב 2: הדבק את כתובת שולחן העבודה (פורט 6080)", "Step 2: paste the desktop address (port 6080)"], ["מיקום משוער, ספק ו-ASN של כתובת IP או דומיין.", "Approximate location, provider and ASN of an IP address or domain."], ["סיסמאות אקראיות חזקות, ובדיקת חוזק של סיסמה.", "Strong random passwords, and a password strength check."], ["הורדות מ-Chrome נשמרות בתיקיית Downloads.", "Downloads from Chrome are saved in the Downloads folder."], ["הוא נכבה לבד כשלא גולשים; כדי להדליק שוב:", "It turns off by itself when idle; to turn it on again:"], ["אין חיבור לשרת החיבורים. בדוק את האינטרנט", "No connection to the connection server. Check your internet"], ["בגרסה הזו אפליקציות אינטרנט נפתחות בחוץ.", "In this version web apps open outside."], ["שעון עצר עם הקפות, וטיימר לספירה לאחור.", "A stopwatch with laps."], ["אמיתי יש את אפליקציית \"מחשב מרוחק\".", "real browsing there's the \"Remote computer\" app."], ["זכור את חיבור דפדפן הענן במכשיר הזה", "Remember the cloud browser link on this device"], ["דפדפן הענן הזה מקושר ל-Osmo OS אחר", "This cloud browser is linked to another Osmo OS"], ["התקנה במחשב המרוחק (לינוקס אמיתי)", "Install on the remote computer (real Linux)"], ["הדפדפן הזה לא תומך בכניסה מאובטחת", "This browser doesn't support secure sign-in"], ["הדלק את ה-Codespace שלך ב-GitHub,", "Turn on your Codespace on GitHub,"], ["טאפ טמפו והדגשה של ספירה ראשונה.", "tap tempo and an accented first beat."], ["יותר מדי ניסיונות. נסה שוב בעוד", "Too many attempts. Try again in"], ["דפדפן ענן: גלישה אמיתית בכל אתר", "Cloud browser: real browsing on any site"], ["נפתח כאן, בתוך חלון של Osmo OS.", "opens here, in an Osmo OS window."], ["כתובת ה-Codespace (…github.dev)", "Codespace address (…github.dev)"], ["הזן את הסיסמה שמוצגת במחשב השני", "Enter the password shown on the other computer"], ["שגיאה: הקלט לא תקין לפענוח הזה", "Error: the input isn't valid for this decoding"], ["חיבור דפדפן הענן יישמר במכשיר", "The cloud browser link will be saved on this device"], ["ואחרי כדקה הדף ייטען כאן לבד.", "and after about a minute the page will load here by itself."], ["כאן הוא נפתח בכרטיסייה נפרדת.", "here it opens in a separate tab."], ["חפש אפליקציות, הגדרות ומסמכים", "Search apps, settings and documents"], ["שלב 1: הפעל את המחשב ב-GitHub", "Step 1: start the computer on GitHub"], ["מספר המחשב צריך להיות 9 ספרות", "The computer number must be 9 digits"], ["מישהו אחר כבר מחובר למחשב הזה", "Someone else is already connected to this computer"], ["האנציקלופדיה החופשית בעברית.", "The free encyclopedia in Hebrew."], ["אין חיבור לשירות מזג האוויר", "No connection to the weather service"], ["כל אתר נפתח כאן, בתוך החלון", "every site opens here, inside the window"], ["ומצב טלפון בסגנון אנדרואיד.", "and an Android-style phone mode."], ["לוח שרטוט ותרשימים בכתב יד.", "A hand-drawn style whiteboard and diagrams."], ["הוסף אפליקציית אינטרנט משלך", "Add your own web app"], ["לחץ שוב לאישור — הכל יימחק", "Click again to confirm — everything will be erased"], ["שם המשתמש או הסיסמה שגויים", "Wrong username or password"], ["חיבור דפדפן הענן לא יישמר", "The cloud browser link will not be saved"], ["הוא נפתח בתוך חלון במערכת", "it opens in a window in the system"], ["נקה עכשיו את מערכת הקבצים", "Clear the file system now"], ["לא נמצאה כתובת IP לדומיין", "No IP address found for the domain"], ["בגרסה הזו אין גישה לרשת.", "This version has no network access."], ["כדי לקבל כתובת אנונימית.", "to get an anonymous address."], ["מחשב Windows: שליטה מלאה", "Windows computer: full control"], ["הורד את Osmo Remote Host", "Download Osmo Remote Host"], ["השמע לא זמין בדפדפן הזה", "Sound isn't available in this browser"], ["לא ניתן לקרוא את התמונה", "Can't read the image"], ["שחזר מועדפים ברירת מחדל", "Restore default bookmarks"], ["חצים במקלדת או הכפתורים", "Arrow keys or the buttons"], ["חפש בגוגל או הקלד כתובת", "Search Google or type an address"], ["פתח אפליקציה, חפש, נגן…", "Open an app, search, play…"], ["כל מחשב אחר: צפייה בלבד", "Any other computer: view only"], ["ומוצג כאן, בתוך החלון.", "and shown here, inside the window."], ["הכתובת האמיתית מוסתרת.", "Your real address is hidden."], ["איפה מוצאים את הכתובת?", "Where do I find the address?"], ["דף אינטרנט בדפדפן הענן", "Web page in the cloud browser"], ["הזן דומיין או כתובת IP", "Enter a domain or IP address"], ["הזן כתובת IP או דומיין", "Enter an IP address or domain"], ["example.com או 8.8.8.8", "example.com or 8.8.8.8"], ["כבר קיים פריט בשם הזה", "An item with this name already exists"], ["לא מאומת או לא מוגדר", "not validated or not configured"], ["אפשר להוריד רק קבצים", "Only files can be downloaded"], ["תיקיית היעד לא קיימת", "The target folder doesn't exist"], ["אין אפליקציות פתוחות", "No open apps"], ["איך אפשר לעזור היום?", "How can I help today?"], ["חצים במקלדת או החלקה", "Arrow keys or swipe"], ["ממתין לתמונה מהמחשב…", "Waiting for the picture from the computer…"], ["המסך של המחשב המרוחק", "The remote computer's screen"], ["פתח את שולחן העבודה", "Open the desktop"], ["פתח את המחשב המרוחק", "Open the remote computer"], ["סמלים בשולחן העבודה", "Desktop icons"], ["גדול מדי (עד 1.5MB)", "too large (up to 1.5MB)"], ["לא נמצא מידע RDAP.", "No RDAP data found."], ["מערכת הקבצים אופסה", "File system reset"], ["מחשב מרוחק — מחובר", "Remote computer — connected"], ["הדיבור לא זמין כאן", "Speech isn't available here"], ["לא (כתובת ציבורית)", "No (public address)"], ["לא נמצאו אפליקציות", "No apps found"], ["השתק / הפעל מוזיקה", "Mute / unmute music"], ["אין היסטוריה עדיין", "No history yet"], ["מתחבר לדפדפן הענן…", "Connecting to the cloud browser…"], ["מאתחל מערכת קבצים…", "Initializing file system…"], ["Base64, URL ו-Hex.", "Base64, URL and Hex."], ["העלה קבצים מהמחשב", "Upload files from your computer"], ["מזג אוויר לא זמין", "Weather unavailable"], ["שולחן עבודה מרוחק", "Remote desktop"], ["אפליקציות אחרונות", "Recent apps"], ["הקלד סיסמה לבדיקה", "Type a password to check"], ["אין לך Codespace?", "Don't have a Codespace?"], ["Osmo OS ל-Windows", "Osmo OS for Windows"], ["רקע שולחן העבודה", "Desktop background"], ["לא נמצאו רשומות.", "No records found."], ["כתובת דפדפן הענן", "Cloud browser address"], ["פתח במחשב המרוחק", "Open on the remote computer"], ["אין אירועים היום", "No events today"], ["צור אחד ב-GitHub", "Create one on GitHub"], ["פתח את דף השיתוף", "Open the sharing page"], ["דפדפן הענן נותק", "Cloud browser disconnected"], ["הכתובת לא תקינה", "Invalid address"], ["הדומיין לא קיים", "domain does not exist"], ["העלה תמונה משלך", "Upload your own image"], ["דפדפן הענן כבוי", "The cloud browser is off"], ["מי מחזיק בכתובת", "Address owner"], ["היסטוריית גלישה", "Browsing history"], ["עיר למזג האוויר", "City for weather"], ["כל אתר נפתח כאן", "every site opens here"], ["חיבורים אחרונים", "Recent connections"], ["בודק את הסיסמה…", "Checking the password…"], ["החיבור לא יציב…", "The connection is unstable…"], ["המוזיקה הושתקה", "Music muted"], ["כן (רשת פרטית)", "Yes (private network)"], ["הקובץ גדול מדי", "File too large"], ["אין עוד מהלכים", "No more moves"], ["בחר קובץ תמונה", "Choose an image file"], ["הוסר מהמועדפים", "Removed from bookmarks"], ["לא מאמת חתימה.", "Doesn't verify the signature."], ["כתובת אנונימית", "Anonymous address"], ["מידע על הדפדפן", "Browser info"], ["ההורדה הסתיימה", "Download finished"], ["מפעיל שירותים…", "Starting services…"], ["מדבר שני ירחים", "Two-moon desert"], ["כתובת או חיפוש", "Address or search"], ["שפה · Language", "Language"], ["קליק לפי BPM,", "Click by BPM,"], ["DNSSEC: מאומת", "DNSSEC: validated"], ["בחר קובץ קודם", "Choose a file first"], ["העיר לא נמצאה", "City not found"], ["מלא שם וכתובת", "Fill in a name and address"], ["נוסף למועדפים", "Added to bookmarks"], ["מסמך טקסט חדש", "New text document"], ["רץ בתוך חלון.", "runs in a window."], ["כל האפליקציות", "All apps"], ["סגור כרטיסייה", "Close tab"], ["הוסף למועדפים", "Add to bookmarks"], ["ניהול מועדפים", "Manage bookmarks"], ["הטוקן לא תקין", "Invalid token"], ["כרטיסייה חדשה", "New tab"], ["מחולל סיסמאות", "Password generator"], ["גלישה בכל אתר", "browsing on any site"], ["חפש אפליקציה…", "Search apps…"], ["החיבור הסתיים", "The connection ended"], ["ההעתקה נחסמה", "Copy was blocked"], ["נקה היסטוריה", "Clear history"], ["קידוד ופענוח", "Encode and decode"], ["לא נמצא מידע", "No information found"], ["אגם הערפילית", "Nebula lake"], ["שם האפליקציה", "App name"], ["קליק ימני על", "Right-click"], ["קריית ביאליק", "Kiryat Bialik"], ["ההורדה נכשלה", "Download failed"], ["ההורדה בוטלה", "Download canceled"], ["תיקייה למעלה", "Up one folder"], ["טוען את הדף…", "Loading page…"], ["ברוכים הבאים", "Welcome"], ["סיסמה לבדיקה", "Password to check"], ["שולחן העבודה", "the desktop"], ["מתחבר למחשב…", "Connecting to the computer…"], ["הסיסמה שגויה", "Wrong password"], ["זרימה כחולה", "Blue flow"], ["זרימה לילית", "Night flow"], ["התאמה אישית", "Personalize"], ["פתח את האתר", "Open the site"], ["מספר מארחים", "Host count"], ["פותח על ידי", "Developed by"], ["תיקייה חדשה", "New folder"], ["שולחן עבודה", "Desktop"], ["מעונן חלקית", "Partly cloudy"], ["חיפוש בחנות", "Search the store"], ["פקודה לעוזר", "Command for the assistant"], ["מנהל משימות", "Task manager"], ["טקסט לגיבוב", "Text to hash"], ["קואורדינטות", "Coordinates"], ["שליטה מרחוק", "Remote Control"], ["מקש Windows", "Windows key"], ["השמע הופעל", "Sound on"], ["הרקע הוחלף", "Background changed"], ["הוסף אירוע", "Add event"], ["אין התראות", "No notifications"], ["סופת רעמים", "Thunderstorm"], ["מארח ראשון", "First host"], ["מארח אחרון", "Last host"], ["חיבור לרשת", "Network connection"], ["בדיקת חוזק", "Strength check"], ["נתיב שמירה", "Save path"], ["זוהר צפוני", "Northern lights"], ["הקבצים שלי", "My files"], ["הורד למחשב", "Download to computer"], ["הכתובת שלי", "My IP address"], ["מחשב מרוחק", "Remote computer"], ["המשחק נגמר", "Game over"], ["דפדפן הענן", "cloud browser"], ["תמונה משלך", "Your own image"], ["הפעלה מחדש", "Restart"], ["מחשבון רשת", "Subnet calculator"], ["התמונה שלי", "My image"], ["מצב מאובטח", "Secure mode"], ["טוען ליבה…", "Loading kernel…"], ["מידע על IP", "IP info"], ["ליבות מעבד", "CPU cores"], ["מספר המחשב", "Computer number"], ["צפייה בלבד", "View only"], ["רשת סייבר", "Cyber grid"], ["צבע הדגשה", "Accent color"], ["שרתי שמות", "Name servers"], ["סינתווייב", "Synthwave"], ["עוצמת שמע", "Volume"], ["ערכת נושא", "Theme"], ["חלשה מאוד", "very weak"], ["לילה כחול", "Blue night"], ["סוג רשומה", "Record type"], ["מזג אוויר", "Weather"], ["כרטיס מסך", "Graphics card"], ["שם האירוע", "Event name"], ["צור סיסמה", "Generate password"], ["בדיקת DNS", "DNS lookup"], ["מפענח JWT", "JWT decoder"], ["חזקה מאוד", "very strong"], ["זמן פעולה", "Uptime"], ["אין / זהה", "None / same"], ["ספק (ISP)", "ISP"], ["לוח משחק", "Game board"], ["סגור הכל", "Close all"], ["אזור זמן", "Time zone"], ["משחק חדש", "New game"], ["וידג'טים", "Widgets"], ["קובץ חדש", "New file"], ["היסטוריה", "History"], ["פתח בחוץ", "Open outside"], ["לא מוגדר", "not set"], ["שחור נקי", "Pure black"], ["בחר קובץ", "Choose file"], ["ויקיפדיה", "Wikipedia"], ["דרון חלל", "Space drone"], ["שעון עצר", "Stopwatch"], ["חפש הכל…", "Search everything…"], ["תוקף עד", "Valid until"], ["אמביינט", "Ambient"], ["מומלצים", "Recommended"], ["צורת גל", "Waveform"], ["נסה שוב", "Try again"], ["דף הבית", "Home page"], ["מה השעה", "What time is it"], ["מותקנות", "Installed"], ["ערפילית", "Nebula"], ["מוצמדים", "Pinned"], ["מועדפים", "Bookmarks"], ["מטרונום", "Metronome"], ["מסך מלא", "Full screen"], ["כלי רשת", "Network tools"], ["לא פעיל", "Inactive"], ["פג תוקף", "Expired"], ["מידע על", "Info about"], ["גלקסיה", "Galaxy"], ["דומיין", "Domain"], ["משחקים", "Games"], ["רשומות", "records"], ["התראות", "Notifications"], ["מסמכים", "Documents"], ["הורדות", "Downloads"], ["מוזיקה", "Music"], ["אורורה", "Aurora"], ["בינוני", "Medium"], ["פריטים", "items"], ["תחילית", "Prefix"], ["טרמינל", "Terminal"], ["יוטיוב", "YouTube"], ["בינארי", "Binary"], ["תמונות", "Pictures"], ["שנה שם", "Rename"], ["תיקייה", "Folder"], ["הגדרות", "Settings"], ["מתחבר…", "Connecting…"], ["מתקין…", "Installing…"], ["זיכרון", "Memory"], ["מחשבון", "Calculator"], ["פעילות", "enabled"], ["חסומות", "blocked"], ["מוסתרת", "hidden"], ["עוגיות", "Cookies"], ["אודות", "About"], ["תפוגה", "Expires"], ["מוריד", "Downloading"], ["מדינה", "Country"], ["שגיאה", "Error"], ["סנייק", "Snake"], ["מפענח", "Decoder"], ["עודכן", "Updated"], ["מחובר", "Connected"], ["הקודם", "Previous"], ["ניקוד", "Score"], ["נעילה", "Lock"], ["מקלדת", "Keyboard"], ["אירוע", "Event"], ["מרוחק", "Remote"], ["פקודה", "Command"], ["מחלקה", "Class"], ["סטטוס", "Status"], ["ארגון", "Organization"], ["דפדפן", "Browser"], ["כתובת", "Address"], ["תוצאה", "Result"], ["דיבור", "Speech"], ["קדימה", "Forward"], ["פסנתר", "Piano"], ["בעלים", "Owner"], ["קידוד", "Encoding"], ["אחורה", "Back"], ["אתרים", "Sites"], ["כניסה", "Sign in"], ["בתוקף", "Valid"], ["הונפק", "Issued"], ["מערכת", "System"], ["הותקן", "Installed"], ["פרטית", "Private"], ["חיפוש", "Search"], ["מעונן", "Cloudy"], ["הועלה", "Uploaded"], ["אחסון", "Storage"], ["מקוון", "Online"], ["חיבור", "Connection"], ["מועדף", "Favorite"], ["תמונה", "Image"], ["סיסמה", "Password"], ["סבירה", "fair"], ["בודק…", "Checking…"], ["קבצים", "Files"], ["מאומת", "validated"], ["למעלה", "Up"], ["התחבר", "Connect"], ["שניות", "seconds"], ["מסמך", "Document"], ["עוזר", "Assistant"], ["ערפל", "Fog"], ["מעבד", "CPU"], ["הקפה", "Lap"], ["קובץ", "File"], ["העתק", "Copy"], ["בהיר", "Light"], ["הוסף", "Add"], ["העלה", "Upload"], ["כלים", "Tools"], ["מסכה", "Mask"], ["צייר", "Paint"], ["עובי", "Width"], ["טקסט", "Text"], ["סגור", "Close"], ["חזור", "Back"], ["התחל", "Start"], ["המשך", "Resume"], ["חלשה", "weak"], ["חזקה", "strong"], ["גשום", "Rainy"], ["רענן", "Refresh"], ["עצור", "Stop"], ["היום", "Today"], ["אורך", "Length"], ["נמחק", "Deleted"], ["מוכן", "Ready"], ["התקן", "Install"], ["הפעל", "Start"], ["בדוק", "Check"], ["סיים", "End"], ["מזער", "Minimize"], ["הגדל", "Maximize"], ["טוקן", "Token"], ["עדכן", "Update"], ["כבוי", "off"], ["שפות", "Languages"], ["נרשם", "Registered"], ["שמור", "Save"], ["פנקס", "Notepad"], ["הוסר", "Removed"], ["צליל", "Sound"], ["השהה", "Pause"], ["ציור", "Drawing"], ["פעיל", "Active"], ["כהה", "Dark"], ["עבה", "Thick"], ["שלי", "My"], ["רשם", "Registrar"], ["שלח", "Send"], ["שיא", "Best"], ["הבא", "Next"], ["ביט", "bits"], ["פתח", "Open"], ["אפס", "Reset"], ["לוח", "Board"], ["מזג", "Weather"], ["נתק", "Disconnect"], ["מסך", "Screen"], ["ספק", "ISP"], ["טאפ", "Tap"], ["צבע", "Color"], ["שלג", "Snow"], ["נגן", "Play"], ["שעה", "Time"], ["בית", "Home"], ["סוג", "Type"], ["הסר", "Remove"], ["רשת", "Network"], ["הכל", "All"], ["מחק", "Delete"], ["חפש", "Search"], ["נקה", "Clear"], ["ערך", "Value"], ["חבר", "Connect"], ["מפה", "Map"], ["עיר", "City"], ["אין", "None"], ["דק", "Thin"], ["שם", "Name"], ["כן", "Yes"], ["לא", "No"]];
 const I18M=new Map(I18N);
 const I18R=new RegExp('(?<![\\u0590-\\u05FF])('+I18N.map(p=>p[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\u0590-\\u05FF])','g');
 const HEB=/[\u0590-\u05FF]/;
@@ -592,6 +613,254 @@ let trObs=null;
 function setLang(l){LANG=l;document.documentElement.lang=l==='en'?'en':'he';document.documentElement.dir=l==='en'?'ltr':'rtl';
  if(l==='en'){trNode(document.body);if(!trObs){trObs=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData'){const n=m.target;if(n.parentNode&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)&&HEB.test(n.nodeValue)){const v=trS(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}}else if(m.type==='attributes'){trNode(m.target)}else m.addedNodes.forEach(n=>{if(n.nodeType===3){if(HEB.test(n.nodeValue)&&n.parentNode&&n.parentNode.nodeName!=='TEXTAREA'){const t=trS(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t}}else if(n.nodeType===1)trNode(n)})}});trObs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']})}}
  else{if(trObs){trObs.disconnect();trObs=null}}}
+/* ---------- Osmo Remote connection core (copy of remote-host/rc-core.js) ---------- */
+/* Osmo Remote — connection core (Osmo Softwares)
+ * Shared by the viewer inside Osmo OS (a copy is inlined in index.html) and by Osmo Remote Host.
+ *
+ * How a connection works
+ *  1. Both sides meet through a public PeerJS signaling server, which only passes the WebRTC
+ *     connection offer between them. After that, video and control travel directly between the
+ *     two computers, encrypted by WebRTC (DTLS-SRTP).
+ *  2. The password is never sent. The host sends a random challenge; the viewer answers with
+ *     HMAC-SHA256(key, challenge + both DTLS fingerprints), where key = PBKDF2(password, host ID).
+ *     Binding the fingerprints means a man in the middle (even the signaling server) cannot relay
+ *     the login. The host then proves it knows the password too, so a fake host is detected.
+ *  3. Only after a successful login does the host add its screen to the connection.
+ */
+(function (root) {
+  'use strict';
+  const SIG_URL = root.OSMO_RC_SIG || 'wss://0.peerjs.com/peerjs?key=peerjs'; // override only for local tests
+  const ICE = [
+    { urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] },
+    { urls: 'stun:stun.cloudflare.com:3478' }
+  ];
+  const PREFIX = 'osmorc-';
+  const KDF_ITER = 310000;
+  const enc = new TextEncoder();
+  const b64 = (u8) => btoa(String.fromCharCode(...new Uint8Array(u8)));
+  const unb64 = (s) => Uint8Array.from(atob(String(s)), (c) => c.charCodeAt(0));
+  const rand = (n) => crypto.getRandomValues(new Uint8Array(n));
+  function randInt(n) { const lim = Math.floor(4294967296 / n) * n, b = new Uint32Array(1); do crypto.getRandomValues(b); while (b[0] >= lim); return b[0] % n; }
+
+  /* ---------- IDs and passwords ---------- */
+  const PW_ABC = 'abcdefghjkmnpqrstuvwxyz23456789'; // no look-alike characters (0/o, 1/l/i)
+  function newId() { let s = String(1 + randInt(9)); for (let i = 0; i < 8; i++) s += randInt(10); return s; }
+  function newOneTime(len = 10) { let s = ''; for (let i = 0; i < len; i++) s += PW_ABC[randInt(PW_ABC.length)]; return s; }
+  const cleanId = (v) => String(v || '').replace(/\D/g, '');
+  const fmtId = (id) => cleanId(id).replace(/(\d{3})(?=\d)/g, '$1 ');
+  const fmtPw = (p) => String(p).replace(/(.{5})(?=.)/g, '$1-');
+  const normPw = (p) => String(p || '').trim();
+
+  async function deriveKey(password, id) {
+    const base = await crypto.subtle.importKey('raw', enc.encode(normPw(password)), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode('osmo-remote:' + cleanId(id)), iterations: KDF_ITER }, base, 256);
+    return new Uint8Array(bits);
+  }
+  async function hmac(keyBytes, ...parts) {
+    const k = await crypto.subtle.importKey('raw', keyBytes, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+    return new Uint8Array(await crypto.subtle.sign('HMAC', k, enc.encode(parts.join('|'))));
+  }
+  function same(a, b) { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a[i] ^ b[i]; return d === 0; }
+  const fp = (sdp) => { const m = /a=fingerprint:(\S+) ([0-9A-Fa-f:]+)/.exec(sdp || ''); return m ? (m[1] + ' ' + m[2]).toLowerCase() : ''; };
+  const bind = (pc) => [fp(pc.localDescription && pc.localDescription.sdp), fp(pc.remoteDescription && pc.remoteDescription.sdp)].sort().join('/');
+
+  /* ---------- signaling (PeerJS server protocol) ---------- */
+  class Signal {
+    constructor(peerId, { onMessage, onState, reconnect = false } = {}) {
+      this.id = peerId; this.onMessage = onMessage || (() => {}); this.onState = onState || (() => {});
+      this.reconnect = reconnect; this.closed = false; this.tries = 0; this.open();
+    }
+    open() {
+      if (this.closed) return;
+      const token = b64(rand(9)).replace(/[^a-z0-9]/gi, '');
+      const ws = this.ws = new WebSocket(`${SIG_URL}&id=${encodeURIComponent(this.id)}&token=${token}`);
+      this.onState('connecting');
+      ws.onmessage = (e) => {
+        let m; try { m = JSON.parse(e.data); } catch (x) { return; }
+        if (!m || typeof m.type !== 'string') return;
+        if (m.type === 'OPEN') { this.tries = 0; this.onState('open'); }
+        else if (m.type === 'ID-TAKEN') this.onState('taken');
+        else if (m.type === 'ERROR' || m.type === 'INVALID-KEY') this.onState('error');
+        else this.onMessage(m);
+      };
+      ws.onclose = () => {
+        clearInterval(this.hb);
+        if (this.closed) return;
+        this.onState('closed');
+        if (this.reconnect) setTimeout(() => this.open(), Math.min(30000, 1500 * 2 ** this.tries++));
+      };
+      ws.onerror = () => {};
+      this.hb = setInterval(() => this.raw({ type: 'HEARTBEAT' }), 5000);
+    }
+    raw(o) { if (this.ws && this.ws.readyState === 1) this.ws.send(JSON.stringify(o)); }
+    send(type, dst, payload) { this.raw({ type, dst, payload }); }
+    close() { this.closed = true; clearInterval(this.hb); try { this.ws.close(); } catch (e) {} }
+  }
+
+  /* ---------- viewer: connect to a host ---------- */
+  // events: onState(state, detail), onStream(MediaStream), onInfo(info)
+  function connect(hostId, password, ev = {}) {
+    const id = cleanId(hostId), me = PREFIX + 'v' + b64(rand(12)).replace(/[^a-z0-9]/gi, '').slice(0, 14);
+    const st = (s, d) => ev.onState && ev.onState(s, d);
+    if (id.length !== 9) { st('bad-id'); return null; }
+    const pc = new RTCPeerConnection({ iceServers: ICE });
+    const dc = pc.createDataChannel('osmo', { ordered: true });
+    let sig, key, authed = false, done = false, vn = b64(rand(16));
+    const fail = (s, d) => { if (done) return; done = true; st(s, d); api.close(true); };
+    const timer = setTimeout(() => fail('timeout'), 30000);
+    const keyP = deriveKey(password, id);
+    pc.ontrack = (e) => { ev.onStream && ev.onStream(e.streams[0] || new MediaStream([e.track])); };
+    pc.onicecandidate = (e) => { if (e.candidate && !authed) sig && sig.send('CANDIDATE', PREFIX + id, { c: e.candidate.toJSON(), from: me }); };
+    pc.onconnectionstatechange = () => { if (/failed|closed/.test(pc.connectionState)) fail(authed ? 'ended' : 'unreachable'); else if (pc.connectionState === 'disconnected' && authed) st('unstable'); else if (pc.connectionState === 'connected' && authed) st('connected'); };
+    dc.onmessage = async (e) => {
+      let m; try { m = JSON.parse(e.data); } catch (x) { return; }
+      if (m.t === 'hello' && typeof m.nonce === 'string') {
+        st('auth');
+        key = await keyP;
+        const mac = await hmac(key, 'viewer', m.nonce, vn, bind(pc));
+        dc.send(JSON.stringify({ t: 'auth', vn, mac: b64(mac) }));
+      } else if (m.t === 'ok') {
+        const want = await hmac(key, 'host', vn, bind(pc));
+        if (!same(want, unb64(m.mac || ''))) return fail('fake-host'); // the other side does not know the password
+        authed = true; clearTimeout(timer); sig && sig.close();
+        ev.onInfo && ev.onInfo({ name: String(m.name || '').slice(0, 60), control: !!m.control, w: m.w | 0, h: m.h | 0 });
+        st('connected');
+      } else if (m.t === 'sdp' && authed && m.sdp && m.sdp.type === 'offer') {
+        await pc.setRemoteDescription(m.sdp);
+        await pc.setLocalDescription(await pc.createAnswer());
+        dc.send(JSON.stringify({ t: 'sdp', sdp: pc.localDescription }));
+      } else if (m.t === 'ice' && authed && m.c) { pc.addIceCandidate(m.c).catch(() => {}); }
+      else if (m.t === 'denied') fail('denied', m.wait | 0);
+      else if (m.t === 'busy') fail('busy');
+      else if (m.t === 'locked') fail('locked', m.wait | 0);
+      else if (m.t === 'bye') fail('ended');
+      else if (m.t === 'info' && authed) ev.onInfo && ev.onInfo({ name: String(m.name || '').slice(0, 60), control: !!m.control, w: m.w | 0, h: m.h | 0 });
+    };
+    pc.onnegotiationneeded = null;
+    const api = {
+      send(o) { if (authed && dc.readyState === 'open') dc.send(JSON.stringify(o)); },
+      close(silent) { clearTimeout(timer); done = true; try { if (dc.readyState === 'open') dc.send(JSON.stringify({ t: 'bye' })); } catch (e) {} try { sig && sig.close(); } catch (e) {} try { pc.close(); } catch (e) {} if (!silent) st('closed'); },
+      get authed() { return authed; }
+    };
+    sig = new Signal(me, {
+      onState: async (s) => {
+        if (s === 'open') {
+          st('calling');
+          pc.addTransceiver('video', { direction: 'recvonly' });
+          await pc.setLocalDescription(await pc.createOffer());
+          sig.send('OFFER', PREFIX + id, { sdp: pc.localDescription, from: me });
+        } else if (s === 'error' || s === 'taken') fail('signal');
+      },
+      onMessage: async (m) => {
+        const p = m.payload || {};
+        if (m.type === 'ANSWER' && p.sdp && !pc.currentRemoteDescription) await pc.setRemoteDescription(p.sdp).catch(() => fail('unreachable'));
+        else if (m.type === 'CANDIDATE' && p.c) pc.addIceCandidate(p.c).catch(() => {});
+        else if (m.type === 'EXPIRE' || m.type === 'LEAVE') fail('offline');
+        else if (m.type === 'REJECT') fail(p.reason === 'busy' ? 'busy' : 'locked', p.wait | 0);
+      }
+    });
+    return api;
+  }
+
+  /* ---------- host: accept connections ---------- */
+  // opts: id, keys() -> [Uint8Array...] (one-time and fixed password keys), name, control(),
+  //       getStream() -> Promise<MediaStream>, onInput(msg), onState(state, detail), onFail()
+  function host(opts) {
+    const id = cleanId(opts.id), st = (s, d) => opts.onState && opts.onState(s, d);
+    let session = null, fails = 0, lockUntil = 0;
+    const sig = new Signal(PREFIX + id, {
+      reconnect: true,
+      onState: (s) => st('signal-' + s),
+      onMessage: (m) => {
+        const p = m.payload || {}, from = String(m.src || '');
+        if (!from.startsWith(PREFIX + 'v')) return;
+        if (m.type === 'OFFER' && p.sdp) {
+          if (Date.now() < lockUntil) return sig.send('REJECT', from, { reason: 'locked', wait: Math.ceil((lockUntil - Date.now()) / 1000) });
+          if (session && session.authed) return sig.send('REJECT', from, { reason: 'busy' });
+          if (session) session.end(true);
+          session = accept(from, p.sdp);
+        } else if (m.type === 'CANDIDATE' && p.c && session && session.peer === from && !session.authed) session.pc.addIceCandidate(p.c).catch(() => {});
+      }
+    });
+
+    function accept(peer, offer) {
+      const pc = new RTCPeerConnection({ iceServers: ICE });
+      const s = { peer, pc, authed: false, nonce: b64(rand(32)), dc: null, stream: null, ended: false };
+      const unauthTimer = setTimeout(() => { if (!s.authed) s.end(true); }, 25000);
+      pc.onicecandidate = (e) => {
+        if (!e.candidate) return;
+        if (!s.authed) sig.send('CANDIDATE', peer, { c: e.candidate.toJSON() });
+        else s.dc && s.dc.readyState === 'open' && s.dc.send(JSON.stringify({ t: 'ice', c: e.candidate.toJSON() }));
+      };
+      pc.onconnectionstatechange = () => { if (/failed|closed/.test(pc.connectionState)) s.end(); };
+      pc.ondatachannel = (e) => {
+        const dc = s.dc = e.channel;
+        dc.onopen = () => dc.send(JSON.stringify({ t: 'hello', nonce: s.nonce, v: 1 }));
+        dc.onmessage = async (ev) => {
+          if (typeof ev.data !== 'string' || ev.data.length > 8192) return;
+          let m; try { m = JSON.parse(ev.data); } catch (x) { return; }
+          if (!s.authed) {
+            if (m.t !== 'auth' || s.tried) return;
+            s.tried = true; // one attempt per connection
+            const mac = unb64(m.mac || ''), vn = String(m.vn || '').slice(0, 64), b = bind(pc);
+            let good = null;
+            for (const k of opts.keys()) { if (k && same(await hmac(k, 'viewer', s.nonce, vn, b), mac)) good = k; }
+            if (!good) {
+              fails++;
+              const wait = fails >= 3 ? Math.min(3600, 15 * 2 ** (fails - 3)) : 0;
+              if (wait) lockUntil = Date.now() + wait * 1000;
+              dc.send(JSON.stringify(wait ? { t: 'locked', wait } : { t: 'denied' }));
+              st('denied', { fails, wait });
+              opts.onFail && opts.onFail(fails);
+              return setTimeout(() => s.end(true), 300);
+            }
+            fails = 0; s.authed = true; clearTimeout(unauthTimer);
+            const info = opts.info ? opts.info() : {};
+            dc.send(JSON.stringify({ t: 'ok', mac: b64(await hmac(good, 'host', vn, b)), name: opts.name || '', control: opts.control(), ...info }));
+            st('connected', { peer });
+            try {
+              s.stream = await opts.getStream();
+              if (s.ended) return s.stream.getTracks().forEach((t) => t.stop());
+              s.stream.getTracks().forEach((t) => { t.contentHint = 'detail'; const snd = pc.addTrack(t, s.stream); const pr = snd.getParameters(); pr.degradationPreference = 'maintain-resolution'; pr.encodings = pr.encodings && pr.encodings.length ? pr.encodings : [{}]; pr.encodings[0].maxBitrate = 6e6; snd.setParameters(pr).catch(() => {}); t.onended = () => s.end(); });
+              await pc.setLocalDescription(await pc.createOffer());
+              dc.send(JSON.stringify({ t: 'sdp', sdp: pc.localDescription }));
+            } catch (err) { st('capture-failed', String(err && err.message || err)); s.end(); }
+            return;
+          }
+          if (m.t === 'sdp' && m.sdp && m.sdp.type === 'answer') return pc.setRemoteDescription(m.sdp).catch(() => {});
+          if (m.t === 'ice' && m.c) return pc.addIceCandidate(m.c).catch(() => {});
+          if (m.t === 'bye') return s.end();
+          if (opts.control()) opts.onInput && opts.onInput(m);
+        };
+        dc.onclose = () => s.end();
+      };
+      s.end = (quiet) => {
+        if (s.ended) return; s.ended = true; clearTimeout(unauthTimer);
+        try { s.dc && s.dc.readyState === 'open' && s.dc.send(JSON.stringify({ t: 'bye' })); } catch (e) {}
+        if (s.stream) s.stream.getTracks().forEach((t) => t.stop());
+        try { pc.close(); } catch (e) {}
+        if (session === s) session = null;
+        if (s.authed && !quiet) st('ended'); else if (s.authed) st('ended');
+      };
+      (async () => {
+        await pc.setRemoteDescription(offer);
+        await pc.setLocalDescription(await pc.createAnswer());
+        sig.send('ANSWER', peer, { sdp: pc.localDescription });
+      })().catch(() => s.end(true));
+      return s;
+    }
+
+    return {
+      disconnect() { if (session) session.end(); },
+      notify(o) { if (session && session.authed && session.dc && session.dc.readyState === 'open') session.dc.send(JSON.stringify({ t: 'info', ...o })); },
+      close() { if (session) session.end(); sig.close(); },
+      get connected() { return !!(session && session.authed); }
+    };
+  }
+
+  root.OsmoRC = { connect, host, deriveKey, newId, newOneTime, fmtId, fmtPw, cleanId, normPw, b64, unb64 };
+})(typeof window !== 'undefined' ? window : globalThis);
+
 /* ---------- virtual file system ---------- */
 const HOME='/home/rafi';
 const D=c=>({t:'d',c:c||{}}),F=d=>({t:'f',d:d||''});
@@ -781,7 +1050,7 @@ function focus(id){for(const k in W)W[k].el.classList.toggle('fo',+k===id);const
 function closeWin(id){const w=W[id];if(!w)return;w.off.forEach(f=>f());w.el.remove();delete W[id];const top=Object.values(W).filter(x=>!x.el.classList.contains('mn')).sort((a,b)=>b.el.style.zIndex-a.el.style.zIndex)[0];if(top)focus(top.id);renderTasks();if($('#rec').classList.contains('on'))showRec()}
 const focused=()=>Object.values(W).find(w=>w.el.classList.contains('fo'));
 const PIN=['files','web','net','piano','paint','notes','store'];
-const HUE={net:170,files:205,web:235,piano:265,paint:290,notes:215,store:250,term:200,calc:225,snake:160,set:240,task:190,about:230,remote:210,img:300};
+const HUE={rc:195,net:170,files:205,web:235,piano:265,paint:290,notes:215,store:250,term:200,calc:225,snake:160,set:240,task:190,about:230,remote:210,img:300};
 function renderTasks(){document.body.classList.toggle('maxed',[...document.querySelectorAll('.win.mx')].some(w=>!w.classList.contains('mn')));const ws=Object.values(W),run=new Set(ws.map(w=>w.app)),f=focused(),extra=[...run].filter(a=>!PIN.includes(a));
  const b=a=>APPS[a]?`<button class="dk${run.has(a)?' run':''}${f&&f.app===a&&!f.el.classList.contains('mn')?' fo':''}" data-app="${a}" title="${esc(APPS[a].n)}" aria-label="${esc(APPS[a].n)}" style="--h:${HUE[a]??(a.length*37%360)}">${ico(APPS[a].ic)}</button>`:'';
  $('#tasks').innerHTML=PIN.map(b).join('')+(extra.length?'<span class="dsep"></span>'+extra.map(b).join(''):'')}
@@ -805,7 +1074,8 @@ set:{n:'הגדרות',ic:'gear',w:520,h:500,one:1,run:setApp},
 about:{n:'אודות',ic:'info',w:400,h:380,one:1,run:aboutApp},
 img:{n:'תמונה',ic:'img',w:560,h:440,hide:1,run:imgApp},
 store:{n:'Osmo Store',ic:'store',w:760,h:560,one:1,run:storeApp},
-net:{n:'כלי רשת',ic:'shield',w:900,h:620,run:netApp}};
+net:{n:'כלי רשת',ic:'shield',w:900,h:620,run:netApp},
+rc:{n:'שליטה מרחוק',ic:'rc',w:1000,h:680,run:rcApp}};
 
 function termApp(o,arg){
  let cwd=arg||HOME,hist=[],hi=0;
@@ -1366,7 +1636,7 @@ function setApp(o){
 function aboutApp(o){o.bd.innerHTML=`<div class="ab"><svg class="logo" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="url(#lg)" stroke-width="6"/><circle cx="32" cy="32" r="9" fill="url(#lg)"/></svg><h2>Osmo OS</h2><span class="mono" style="color:var(--mu)">version 1.0 · web kernel</span><p style="margin:6px 0 0;color:var(--so)">מערכת הפעלה וירטואלית שרצה בדפדפן — שולחן עבודה בסגנון Windows/Linux, ומצב טלפון בסגנון אנדרואיד.</p>${NATIVE?`<span class="live">גרסת Windows</span>`:`<a class="btn p" href="${WIN_DL}" target="_blank" rel="noopener noreferrer" style="text-decoration:none">${ico('down')} הורד את Osmo OS ל-Windows</a>`}<p style="margin:8px 0 0">פותח על ידי <b>Osmo Softwares</b><br><span class="mono">050-5788881</span></p></div>`}
 
 /* ---------- desktop, start menu, context menu ---------- */
-const DESK_ALL=['store','remote','web','term','files','notes','calc','paint','snake','piano','task','set','about'],DESK_F=['files','web','net','term','store','set','about'];
+const DESK_ALL=['store','rc','remote','web','term','files','notes','calc','paint','snake','piano','task','set','about'],DESK_F=['files','web','rc','net','term','store','set','about'];
 const DESK=DESK_ALL;
 function renderIcons(){const dn=node(HOME+'/Desktop');
  $('#icons').innerHTML=[...(S.theme==='nebula'?DESK_ALL:DESK_F),...INST.filter(k=>APPS[k])].map(k=>`<button class="di" data-app="${esc(k)}"><span class="ib" style="--h:${HUE[k]??215}">${ico(APPS[k].ic)}</span><span>${esc(APPS[k].n)}</span></button>`).join('')+
@@ -1393,6 +1663,74 @@ $('#desk').addEventListener('contextmenu',e=>{if(e.target.closest('.win'))return
 $('#ctx').addEventListener('click',e=>{const c=e.target.closest('button')?.dataset.c;$('#ctx').style.display='none';const d=HOME+'/Desktop';
  if(c==='nd')put(uniq(d,'תיקייה חדשה',''),D());if(c==='nf')put(uniq(d,'מסמך חדש','.txt'),F());if(c==='t')openApp('term',d);if(c==='s')openApp('set')});
 
+/* ---------- Remote Control: connect to computers running Osmo Remote Host ---------- */
+const RC_RECENT=[]; // this session only (secure mode)
+const RC_MSG={'bad-id':'מספר המחשב צריך להיות 9 ספרות',calling:'מתחבר למחשב…',auth:'בודק את הסיסמה…',denied:'הסיסמה שגויה',locked:'יותר מדי ניסיונות שגויים. המחשב חסום לחיבורים לזמן מה',busy:'מישהו אחר כבר מחובר למחשב הזה',offline:'המחשב לא זמין. ודא ש-Osmo Remote Host פתוח במחשב השני ומחובר לאינטרנט',timeout:'המחשב לא ענה. ודא ש-Osmo Remote Host פתוח במחשב השני ומחובר לאינטרנט',unreachable:'לא ניתן ליצור חיבור ישיר בין המחשבים. ייתכן שחומת אש או רשת חסומה מונעות אותו',fake:'המחשב השני לא הוכיח שהוא מכיר את הסיסמה. החיבור נותק מטעמי אבטחה',signal:'אין חיבור לשרת החיבורים. בדוק את האינטרנט',ended:'החיבור הסתיים',closed:'החיבור הסתיים',unstable:'החיבור לא יציב…'};
+function rcApp(o){
+ let conn=null,info={},held=new Set(),stage=null;
+ const end=()=>{if(conn){held.forEach(c=>conn.send({t:'k',c,d:false}));held.clear();conn.close(true);conn=null}try{navigator.keyboard&&navigator.keyboard.unlock()}catch(e){}};
+ o.off.push(end);
+ const form=(msg,bad,pre)=>{end();o.title('שליטה מרחוק');
+  o.bd.innerHTML=`<div class="rcw"><div class="rcf">
+   <div style="display:flex;gap:14px;align-items:center"><span class="di" style="width:auto;height:auto;padding:0"><span class="ib" style="width:52px;height:52px;--h:195">${ico('rc')}</span></span><div><h2>שליטה מרחוק</h2><p>מתחברים למחשב אחר ושולטים בו בעכבר ובמקלדת, כאילו אתה יושב מולו.</p></div></div>
+   <form class="rcform"><label>מספר המחשב<input name="id" inputmode="numeric" autocomplete="off" placeholder="123 456 789" maxlength="11" required></label><label>סיסמה<input name="pw" type="password" autocomplete="off" placeholder="••••••••••" maxlength="128" required></label><button class="btn p" style="min-height:46px;padding:0 22px">התחבר</button></form>
+   <div class="rcst ${bad?'bad':''}">${esc(msg||'')}</div>
+   ${RC_RECENT.length?`<div><div style="color:var(--so);font-size:13px;margin-bottom:6px">חיבורים אחרונים</div><div class="rcrec">${RC_RECENT.map(r=>`<button data-id="${esc(r.id)}">${esc(OsmoRC.fmtId(r.id))}${r.name?' · '+esc(r.name):''}</button>`).join('')}</div></div>`:''}
+   <div class="rchelp">
+    <div><b>${ico('down')} מחשב Windows: שליטה מלאה</b><small>מתקינים פעם אחת את Osmo Remote Host על המחשב שרוצים לשלוט בו. הוא מציג מספר מחשב וסיסמה חד-פעמית, ואפשר להגדיר בו סיסמה קבועה לגישה בלי מישהו ליד המחשב.</small><a class="btn" style="justify-content:center;text-decoration:none" href="https://github.com/${REPO}/releases/latest/download/Osmo-Remote-Host-Setup.exe" target="_blank" rel="noopener noreferrer">הורד את Osmo Remote Host</a></div>
+    <div><b>${ico('globe')} כל מחשב אחר: צפייה בלבד</b><small>Mac, לינוקס או כל מחשב עם Chrome או Edge: פותחים את הדף הזה במחשב השני ולוחצים "התחל שיתוף מסך". אפשר לראות את המסך שלו, בלי שליטה.</small><a class="btn" style="justify-content:center;text-decoration:none" href="https://osmomusic.github.io/osmo-os/remote-host/host.html" target="_blank" rel="noopener noreferrer">פתח את דף השיתוף</a></div>
+   </div>
+   <small style="color:var(--so)">החיבור ישיר ומוצפן בין שני המחשבים. הסיסמה לא עוברת ברשת, ואם מישהו באמצע מנסה להתחזות, החיבור נחסם.</small>
+  </div></div>`;
+  const f=o.bd.querySelector('form');if(pre)f.id.value=OsmoRC.fmtId(pre);
+  f.id.addEventListener('input',()=>{const d=OsmoRC.cleanId(f.id.value).slice(0,9);f.id.value=OsmoRC.fmtId(d)});
+  f.onsubmit=e=>{e.preventDefault();go(OsmoRC.cleanId(f.id.value),f.pw.value)};
+  o.bd.querySelectorAll('.rcrec button').forEach(b=>b.onclick=()=>{f.id.value=OsmoRC.fmtId(b.dataset.id);f.pw.focus()});
+  setTimeout(()=>(pre?f.pw:f.id).focus(),30)};
+ const say=(m,cls)=>{const el=o.bd.querySelector('.rcst');if(el){el.textContent=m;el.className='rcst '+(cls||'')}};
+ function go(id,pw){
+  if(id.length!==9)return say(RC_MSG['bad-id'],'bad');
+  if(!pw.trim())return say('הזן את הסיסמה שמוצגת במחשב השני','bad');
+  o.bd.querySelector('form button').disabled=true;say(RC_MSG.calling);
+  let shown=false;
+  conn=OsmoRC.connect(id,pw,{
+   onState:(s,d)=>{
+    if(s==='connected'){if(!shown){shown=true;view(id)}else rcMsg('');return}
+    if(s==='unstable')return rcMsg(RC_MSG.unstable);
+    if(s==='auth'||s==='calling')return say(RC_MSG[s]);
+    const k=s==='fake-host'?'fake':s;let m=RC_MSG[k]||RC_MSG.ended;
+    if(s==='locked'&&d)m+=` (${d} שניות)`;
+    conn=null;form(m,!['ended','closed'].includes(s),id)},
+   onStream:st=>{const v=o.bd.querySelector('video');if(v){v.srcObject=st;v.play().catch(()=>{})}rcMsg('')},
+   onInfo:i=>{info=i;const n=o.bd.querySelector('.rcbar b');if(n)n.textContent=i.name||OsmoRC.fmtId(id);const vo=o.bd.querySelector('.vo');if(vo)vo.hidden=!!i.control;const r=RC_RECENT.find(x=>x.id===id);if(r)r.name=i.name;else{RC_RECENT.unshift({id,name:i.name});RC_RECENT.length=Math.min(RC_RECENT.length,6)}}
+  })}
+ const rcMsg=m=>{const el=o.bd.querySelector('.rcstage .msg');if(el){el.textContent=m;el.hidden=!m}};
+ function view(id){
+  o.title('שליטה מרחוק · '+OsmoRC.fmtId(id));
+  o.bd.innerHTML=`<div class="rcw"><div class="rcbar"><b>${esc(info.name||OsmoRC.fmtId(id))}</b><span class="live vo" ${info.control?'hidden':''}>צפייה בלבד</span><span class="sp"></span>
+   <button data-k="win" title="מקש Windows">${ico('grid')} Win</button><button data-k="fs" title="מסך מלא">${ico('max')} מסך מלא</button><button class="x" data-k="x">${ico('x')} נתק</button></div>
+   <div class="rcstage"><video autoplay playsinline muted tabindex="0" aria-label="המסך של המחשב המרוחק"></video><div class="msg">ממתין לתמונה מהמחשב…</div></div></div>`;
+  stage=o.bd.querySelector('.rcstage');const v=stage.querySelector('video');
+  const pos=e=>{const r=v.getBoundingClientRect(),vw=v.videoWidth||16,vh=v.videoHeight||9,s=Math.min(r.width/vw,r.height/vh),cw=vw*s,ch=vh*s,ox=(r.width-cw)/2,oy=(r.height-ch)/2;
+   return{x:Math.min(1,Math.max(0,(e.clientX-r.left-ox)/cw)),y:Math.min(1,Math.max(0,(e.clientY-r.top-oy)/ch))}};
+  let pend=null,raf=0;
+  const send=m=>conn&&conn.send(m);
+  v.addEventListener('pointermove',e=>{pend=pos(e);if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(pend)send({t:'m',...pend});pend=null})});
+  v.addEventListener('pointerdown',e=>{v.focus();e.preventDefault();v.setPointerCapture(e.pointerId);send({t:'m',...pos(e)});send({t:'d',b:e.button===2?2:e.button===1?1:0})});
+  v.addEventListener('pointerup',e=>{send({t:'m',...pos(e)});send({t:'u',b:e.button===2?2:e.button===1?1:0})});
+  v.addEventListener('contextmenu',e=>e.preventDefault());
+  v.addEventListener('wheel',e=>{e.preventDefault();const k=e.deltaMode===1?40:e.deltaMode===2?400:1;if(e.deltaY)send({t:'w',dy:Math.round(e.deltaY*k*1.2)});if(e.deltaX)send({t:'h',dx:Math.round(e.deltaX*k*1.2)})},{passive:false});
+  const key=d=>e=>{e.preventDefault();e.stopPropagation();if(!e.code)return;if(d)held.add(e.code);else held.delete(e.code);send({t:'k',c:e.code,d})};
+  v.addEventListener('keydown',key(true));v.addEventListener('keyup',key(false));
+  v.addEventListener('blur',()=>{held.forEach(c=>send({t:'k',c,d:false}));held.clear()});
+  o.bd.querySelector('.rcbar').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
+   if(k==='x'){end();form(RC_MSG.ended,false,id)}
+   else if(k==='win'){send({t:'k',c:'MetaLeft',d:true});send({t:'k',c:'MetaLeft',d:false});v.focus()}
+   else if(k==='fs'){try{await stage.requestFullscreen();if(navigator.keyboard&&navigator.keyboard.lock)await navigator.keyboard.lock()}catch(err){}v.focus()}};
+  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)try{navigator.keyboard&&navigator.keyboard.unlock()}catch(e){}});
+  setTimeout(()=>v.focus(),50)}
+ form();
+}
 /* ---------- desktop widgets ---------- */
 const WX=Object.assign({city:'קריית ביאליק',lat:32.8275,lon:35.0858},LS.get('osmo-wx',{}));
 const WXT=c=>c===0?['בהיר','sun']:c<=2?['מעונן חלקית','part']:c===3?['מעונן','cloud']:c<=48?['ערפל','cloud']:c<=67||(c>=80&&c<=82)?['גשום','rain']:c<=86?['שלג','rain']:['סופת רעמים','rain'];

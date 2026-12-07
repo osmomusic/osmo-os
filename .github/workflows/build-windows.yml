@@ -6,6 +6,7 @@ on:
     paths:
       - 'index.html'
       - 'desktop/**'
+      - 'remote-host/**'
       - '.github/workflows/build-windows.yml'
   workflow_dispatch:
 
@@ -17,7 +18,45 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  host:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check that the input helper compiles on Windows
+        working-directory: remote-host
+        shell: pwsh
+        run: |
+          $cs = node -e "process.stdout.write(require('./input.js').CSHARP)"
+          Add-Type -TypeDefinition ($cs -join "`n")
+          if (-not ([type]'OsmoInput')) { throw 'OsmoInput did not compile' }
+          Write-Host 'OsmoInput compiled'
+
+      - name: Install
+        working-directory: remote-host
+        run: npm install --no-audit --no-fund
+
+      - name: Build Osmo Remote Host
+        working-directory: remote-host
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npx electron-builder --win nsis --publish never
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: remote-host
+          path: remote-host/dist/Osmo-Remote-Host-Setup.exe
+          retention-days: 3
+
   build:
+    needs: host
     runs-on: windows-latest
     timeout-minutes: 40
     permissions:
@@ -47,6 +86,11 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
         run: npx electron-builder --win nsis --publish never
 
+      - uses: actions/download-artifact@v4
+        with:
+          name: remote-host
+          path: desktop/dist
+
       - name: Publish the installer as a GitHub release
         uses: softprops/action-gh-release@v2
         with:
@@ -59,6 +103,11 @@ jobs:
             Download **Osmo-OS-Setup.exe**, run it, and Osmo OS opens on your desktop.
             The built-in browser opens any website inside the system (Beatport, YouTube, Gmail…).
 
+            **Osmo Remote Host** — install **Osmo-Remote-Host-Setup.exe** on a computer you want to control from Osmo OS.
+            It shows the computer's number and a one-time password; enter them in Osmo OS → Remote Control.
+
             Windows may show "Windows protected your PC" because the installer is not code-signed:
             click **More info** → **Run anyway**.
-          files: desktop/dist/Osmo-OS-Setup.exe
+          files: |
+            desktop/dist/Osmo-OS-Setup.exe
+            desktop/dist/Osmo-Remote-Host-Setup.exe

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src wss://0.peerjs.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Osmo Remote Host</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--tx:#1b1b1f;--mu:#5d6470;--line:#dfe4ee;--ac:#0067c0;--ok:#0f7b3f;--dg:#c42b1c;font-family:'Segoe UI Variable','Segoe UI',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--tx);display:flex;flex-direction:column;font-size:14px}
+header{display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--card);border-bottom:1px solid var(--line)}
+header b{font-size:16px}header small{color:var(--mu);margin-inline-start:auto}
+.logo{width:26px;height:26px}
+main{flex:1;overflow:auto;padding:16px 18px;display:grid;gap:14px;align-content:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+h2{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--mu)}
+.big{font:600 30px/1.2 'Cascadia Mono',Consolas,monospace;letter-spacing:1px;direction:ltr;text-align:start;user-select:all}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;background:#eef1f6;color:var(--mu);font-size:12.5px}
+.pill i{width:8px;height:8px;border-radius:50%;background:#9aa3b2}.pill.on i{background:var(--ok)}.pill.bad i{background:var(--dg)}
+button{font:inherit;border:1px solid var(--line);background:#fbfcfe;color:var(--tx);border-radius:6px;padding:7px 14px;cursor:pointer}
+button:hover{background:#f0f3f8}button.p{background:var(--ac);border-color:var(--ac);color:#fff}button.p:hover{background:#005aa8}
+button.d{background:var(--dg);border-color:var(--dg);color:#fff}
+input[type=password],input[type=text]{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:6px;min-width:0;flex:1}
+label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.muted{color:var(--mu);font-size:12.5px;line-height:1.5}
+#live{display:none;background:#fff4f2;border-color:#f3c2bc}
+#live.on{display:block}
+#live b{color:var(--dg)}
+[hidden]{display:none!important}
+.mono{font-family:'Cascadia Mono',Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<header>
+  <svg class="logo" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4cc2ff"/><stop offset="1" stop-color="#0067c0"/></linearGradient></defs><circle cx="32" cy="32" r="25" fill="none" stroke="url(#g)" stroke-width="7"/><circle cx="32" cy="32" r="9" fill="url(#g)"/></svg>
+  <b>Osmo Remote Host</b>
+  <small id="mode"></small>
+</header>
+<main>
+  <section class="card" id="live">
+    <div class="row"><b>⚠ מחשב מרוחק מחובר למחשב הזה</b><span class="muted" id="liveinfo"></span><button class="d" id="kick" style="margin-inline-start:auto">נתק עכשיו</button></div>
+  </section>
+
+  <section class="card">
+    <h2>מספר המחשב הזה</h2>
+    <div class="row"><div class="big" id="id">--- --- ---</div><span class="pill" id="net"><i></i><span>מתחבר…</span></span></div>
+  </section>
+
+  <section class="card">
+    <h2>סיסמה חד-פעמית</h2>
+    <div class="row"><div class="big" id="otp"></div><button id="newotp">סיסמה חדשה</button></div>
+    <p class="muted">מוסרים את המספר והסיסמה למי שמתחבר מ-Osmo OS. הסיסמה מתחלפת בכל הפעלה ואחרי כל חיבור.</p>
+  </section>
+
+  <section class="card" id="fixedc">
+    <h2>סיסמה קבועה (גישה בלי מישהו ליד המחשב)</h2>
+    <div class="row" id="fixedset" hidden><span class="pill on"><i></i><span>מוגדרת</span></span><button id="fixedrm">הסר סיסמה קבועה</button></div>
+    <form class="row" id="fixedform"><input type="password" id="fx1" placeholder="סיסמה (12 תווים לפחות)" autocomplete="new-password" minlength="12" maxlength="128"><input type="password" id="fx2" placeholder="שוב, לאימות" autocomplete="new-password" maxlength="128"><button class="p">שמור</button></form>
+    <p class="muted" id="fxmsg">נשמרת מוצפנת במחשב הזה בלבד (Windows DPAPI). אפשר להתחבר איתה גם כשאין אף אחד ליד המחשב.</p>
+  </section>
+
+  <section class="card">
+    <h2>הגדרות</h2>
+    <div style="display:grid;gap:10px">
+      <label id="ctlw"><input type="checkbox" id="ctl" checked> לאפשר שליטה בעכבר ובמקלדת (בלי זה: צפייה בלבד)</label>
+      <label id="bootw"><input type="checkbox" id="boot"> להפעיל עם Windows (מומלץ רק עם סיסמה קבועה)</label>
+    </div>
+  </section>
+
+  <p class="muted">החיבור ישיר ומוצפן בין שני המחשבים (WebRTC). שרת PeerJS הציבורי משמש רק לחיבור הראשוני, והסיסמה לא עוברת ברשת. Osmo Softwares</p>
+</main>
+<script src="rc-core.js"></script>
+<script src="host.js"></script>
+</body>
+</html>

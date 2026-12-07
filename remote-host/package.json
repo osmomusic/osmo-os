@@ -1,0 +1,43 @@
+{
+  "name": "osmo-remote-host",
+  "productName": "Osmo Remote Host",
+  "version": "1.0.0",
+  "description": "Osmo Remote Host — lets Osmo OS connect to and control this computer. By Osmo Softwares.",
+  "author": "Osmo Softwares",
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "check-input": "node -e \"process.stdout.write(require('./input.js').CSHARP)\"",
+    "dist": "electron-builder --win nsis --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.3.3",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.osmosoftwares.remotehost",
+    "productName": "Osmo Remote Host",
+    "copyright": "Osmo Softwares",
+    "files": ["main.js", "preload.js", "input.js", "host.html", "host.js", "rc-core.js", "icon.png"],
+    "asar": true,
+    "directories": { "output": "dist" },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
+    "win": { "target": "nsis", "icon": "icon.png" },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Osmo-Remote-Host-Setup.${ext}",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Osmo Remote Host"
+    }
+  }
+}
