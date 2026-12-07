@@ -113,7 +113,7 @@ a.btn{color:var(--tx)}a.btn.p{color:#0b1030}
 :root[data-ot^=fluent] .di .ib{background:transparent;border:0;box-shadow:none;color:hsl(var(--h,215),75%,var(--l))}
 :root[data-ot^=fluent] .di .ib svg.i{width:30px;height:30px}
 :root[data-ot^=fluent] .di span{text-shadow:none}
-:root[data-ot^=fluent] #icons{top:12px;bottom:60px;inset-inline-start:8px!important;grid-template-rows:repeat(auto-fill,92px);gap:2px}
+:root[data-ot^=fluent] #icons{top:12px;bottom:60px;grid-template-rows:repeat(auto-fill,92px);gap:2px}
 :root[data-ot^=fluent] #icons .di{width:82px;height:86px;border-radius:4px}
 :root[data-ot^=fluent] #icons .di:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.3)}
 :root[data-ot^=fluent] #icons .di .ib{width:46px;height:46px;border-radius:10px;background:rgba(255,255,255,.92);box-shadow:0 2px 6px rgba(0,0,0,.18)}
@@ -133,6 +133,17 @@ a.btn{color:var(--tx)}a.btn.p{color:#0b1030}
 :root[data-ot=fluent] .nerr{color:#a4262c;background:#fde7e9;border-color:#f1bbbc}
 :root[data-ot=fluent] .npre{background:#f3f3f3}
 :root[data-ot^=fluent] .wclock .t,:root[data-ot^=fluent] .wclock .d{color:#fff}
+/* widgets in the Windows-style themes: readable on the light cards and wallpaper */
+:root[data-ot=fluent] .wclock .t{color:#0b2a6b;text-shadow:0 2px 18px rgba(255,255,255,.7)}
+:root[data-ot=fluent] .wclock .d{color:#14306e;text-shadow:0 1px 8px rgba(255,255,255,.7)}
+:root[data-ot=fluent] .wh{color:#1b1b1f}
+:root[data-ot=fluent] .wh button:hover,:root[data-ot=fluent] .mus .ctl button:not(.pp):hover,:root[data-ot=fluent] .ai form button:hover{background:rgba(0,0,0,.06)}
+:root[data-ot=fluent] .mus .ctl button{color:#1b1b1f}
+:root[data-ot=fluent] .mus .ctl .pp{color:#fff;box-shadow:0 4px 14px rgba(0,95,184,.35)}
+:root[data-ot=fluent] .mus .bar,:root[data-ot=fluent] .met2 .mb{background:rgba(0,0,0,.1)}
+:root[data-ot=fluent] .ring .trk{stroke:rgba(0,0,0,.08)}
+:root[data-ot=fluent] .ai form{background:#fff;border-color:rgba(0,0,0,.12)}
+:root[data-ot^=fluent] .wclock{padding:0 6px}
 :root[data-ot^=fluent] .sc,:root[data-ot^=fluent] .met div,:root[data-ot^=fluent] .cloudbox{background:var(--card)}
 :root[data-ot^=fluent] .live::before{background:#107c10}
 </style>
@@ -735,7 +746,7 @@ function applySet(){document.documentElement.dataset.ot=S.theme;ACC=ACCS[S.theme
  if(S.custom&&S.wall===-1){d.style.background=`#0a0e2e url(${S.custom}) center/cover no-repeat`;$('#lock').style.backgroundImage=`url(${S.custom})`}
  else if(w.scene){const u=sceneBg(w.scene);d.style.background=`${S.theme==='fluent'?'#cfe2f7':'#0a0e2e'} url(${u}) center/cover no-repeat`;$('#lock').style.backgroundImage=`url(${u})`}else{d.style.background=w.v;$('#lock').style.backgroundImage=''}
  document.documentElement.style.setProperty('--ac',ACC[S.acc]||ACC[0]);
- $('#wgl').hidden=$('#wgr').hidden=!S.widgets;$('#icons').classList.toggle('off',S.widgets&&!S.icons);$('#icons').style.insetInlineStart=S.widgets&&S.theme==='nebula'?'':'24px';renderIcons();
+ $('#wgl').hidden=$('#wgr').hidden=!S.widgets;$('#icons').classList.toggle('off',S.widgets&&!S.icons);$('#icons').style.insetInlineStart=S.widgets?'380px':S.theme==='nebula'?'24px':'8px';renderIcons();
  LS.set('osmo-os-set',S);applyMode()}
 function isPh(){return false}
 function applyMode(){document.body.classList.remove('ph');$('#rec').classList.remove('on')}
@@ -1419,11 +1430,13 @@ function musTick(){const el=$('#mus');if(!el)return;const ms=AMB.acc+(AMB.on?per
 const T00=Date.now();
 function sysTick(){const el=$('#sysw');if(!el)return;const nw=Object.keys(W).length;
  const cpu=Math.min(95,6+nw*7+(AMB.on?9:0)+(Math.random()*8|0));
- const pm=performance.memory;const mem=pm?Math.round(pm.usedJSHeapSize/pm.jsHeapSizeLimit*1000)/10:Math.min(90,22+nw*6);
- let used=0;MEM.forEach((v,k)=>{used+=(k.length+v.length)*2});const sto=Math.min(100,Math.round(used/5e6*1000)/10);
+ const pm=performance.memory;const mem=pm&&pm.usedJSHeapSize?Math.min(99,Math.max(1,Math.round(pm.usedJSHeapSize/268435456*100))):Math.min(90,22+nw*6);
+ // storage: size of everything in the virtual disk (files, settings) against the 50 MB session disk
+ let used=0;try{used=JSON.stringify(FS).length;MEM.forEach((v,k)=>{if(k!=='osmo-fs')used+=k.length+String(v).length})}catch(e){}
+ const sto=Math.min(100,Math.max(1,Math.round(used/50e6*100))),stoTxt=used<1e6?Math.max(1,Math.round(used/1024))+' KB':(used/1e6).toFixed(1)+' MB';
  const tot=Math.round((cpu+mem+sto)/3),C=2*Math.PI*52;
  el.querySelector('.arc').setAttribute('stroke-dasharray',`${C*tot/100} ${C}`);el.querySelector('.ring b').innerHTML=`${tot}<sup>%</sup>`;
- [['cpu',cpu],['mem',mem],['sto',sto]].forEach(([k,v])=>{el.querySelector(`[data-v=${k}]`).textContent=Math.round(v)+'%';el.querySelector(`[data-b=${k}] i`).style.width=v+'%'})}
+ [['cpu',cpu],['mem',mem],['sto',sto]].forEach(([k,v])=>{el.querySelector(`[data-v=${k}]`).textContent=k==='sto'?stoTxt:Math.round(v)+'%';el.querySelector(`[data-b=${k}] i`).style.width=v+'%'})}
 function runCmd(q){q=String(q||'').trim();if(!q)return;const ql=q.toLowerCase();
  if(/(מה השעה|^שעה$|what time)/i.test(q))return toast('השעה '+new Date().toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'}));
  if(/(מזג|weather)/i.test(q)){const c=LS.get('osmo-wxc',null);return toast(c?`${WX.city}: ${Math.round(c.d.t)}°C, ${WXT(c.d.code)[0]}`:'מזג אוויר לא זמין')}
@@ -1440,7 +1453,7 @@ function buildWidgets(){
  <div class="wcard glass mus" id="mus"><div class="row"><div class="cov"></div><div><b></b><small></small></div><button class="hrt" aria-label="מועדף"><svg class="i" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></button></div>
   <div class="bar"><i></i></div><div class="mtm"></div>
   <div class="ctl"><button data-m="prev" aria-label="הקודם"><svg class="i" viewBox="0 0 24 24"><path d="M19 20L9 12l10-8zM5 19V5" stroke-width="2"/></svg></button><button class="pp" data-m="pp"></button><button data-m="next" aria-label="הבא"><svg class="i" viewBox="0 0 24 24"><path d="M5 4l10 8-10 8zM19 5v14" stroke-width="2"/></svg></button></div></div>`;
- $('#wgr').innerHTML=`<div class="wcard glass sysw" id="sysw"><div class="ring"><svg viewBox="0 0 120 120"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EE7FF"/><stop offset="1" stop-color="#A78BFA"/></linearGradient></defs><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9"/><circle class="arc" cx="60" cy="60" r="52" fill="none" stroke="url(#rg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 400"/></svg><div><b>0<sup>%</sup></b><small>מערכת</small></div></div>
+ $('#wgr').innerHTML=`<div class="wcard glass sysw" id="sysw"><div class="ring"><svg viewBox="0 0 120 120"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EE7FF"/><stop offset="1" stop-color="#A78BFA"/></linearGradient></defs><circle class="trk" cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9"/><circle class="arc" cx="60" cy="60" r="52" fill="none" stroke="url(#rg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 400"/></svg><div><b>0<sup>%</sup></b><small>מערכת</small></div></div>
   <div class="mets">${[['cpu','מעבד','M9 3v2M15 3v2M9 19v2M15 19v2M3 9h2M3 15h2M19 9h2M19 15h2M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM9 9h6v6H9z'],['mem','זיכרון','M4 7h16v10H4zM8 7v10M12 7v10M16 7v10M4 20h16'],['sto','אחסון','M4 6h16v5H4zM4 13h16v5H4zM7 8.5h.01M7 15.5h.01']].map(([k,n,d])=>`<div class="met2"><svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg><span>${n}</span><span data-v="${k}" class="mono">0%</span><div class="mb" data-b="${k}"><i style="width:0"></i></div></div>`).join('')}</div></div>
  <div class="wcard glass ntw"><div class="wh">${ico('shield')}כלי רשת</div><div class="ntg">${NTOOLS.slice(0,6).map(([k,n,i])=>`<button data-nt="${k}">${ico(i)}<span>${n}</span></button>`).join('')}</div></div>
  <div class="wcard glass ai"><div class="hd"><div class="orb"></div><div><b>Osmo Assistant</b><small>איך אפשר לעזור היום?</small></div></div>
